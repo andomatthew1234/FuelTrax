@@ -1,4 +1,4 @@
-# FuelTrax
+# FuelTrax app
 
 When I took a drive down to the local supermarket, I was left wondering: "what did that drive cost me in fuel?". We found out that our car tells us excactly how much fuel we used in L. We went through a series of calculations to find one drive to a supermarket cost us A$2.74. This eye-opening experience truly showed us how much our trips costed.
 
@@ -27,12 +27,28 @@ We also support a list of optimised veichles. These veichles:
 
 We continually grow this car list overtime. If you have any cars you'd like on the list, let us know by contacting us!
 
+### Fully supported + additional feature cars from the optimised/preset car list 
+
+Some cars like the Toyota Prado 250 are fully supported with additional features and testing. Not all cars are like this as this takes significant time.
+Perks of this include:
+* Reviewed designs and options
+* More accurate fuel efficency from real-world testing
+* More customisation options
+
+The Prado 250:
+* Adds ten selectable accessories: bull bar, roof rack, snorkel, side steps, roof basket, LED light bar, side awning, rear ladder, rear spare wheel and tow hitch. 
+* Prado owners can also choose ride height look, headlight tint, trim finish, rim design, wheel size and road or all-terrain tyre look. 
+* The factory Prado artwork shows paint changes, stronger animated accessory silhouettes, and illustrative changes for windows, lamps, trim, wheels, tyres, ride height and bonnet stripe. 
+* Tapping gear highlights its position on the car and names it under the preview; rear equipment is marked at the tailgate edge in this front-angle view. 
+* Reduced-motion settings shorten the accessory transition. 
+* The towing preview offers a caravan or box trailer; the selected style appears in the illustrative 3D sketch and as a lightweight convoy mark during a Towing drive. 
+
 ### Optimised/preset car list
 
 <details>
 <summary><strong>Toyota</strong> (6 models)</summary>
 
-* Toyota Prado 250 (2025) (**full support with accessories**)
+* Toyota Prado 250 (2025) (**fully supported + tested**)
 * Toyota HiLux Double Cab (2022)
 * Toyota LandCruiser 79 Double Cab (2024)
 * Toyota Corolla Hatch (2023)
@@ -134,11 +150,56 @@ We continually grow this car list overtime. If you have any cars you'd like on t
 
 </details>
 
-the 2017–2020 Audi Q5, the 2022 Subaru Impreza hatch and sedan, HiLux, Ranger, RAV4, CX-5, Corolla Hatch and Prado. Choose the variant and exterior colour before saving. The same picker is available during onboarding. [Models and specification sources](Documentation/Vehicle-catalogue.md)
+ [Models and specification sources](Documentation/Vehicle-catalogue.md)
 
-Every catalogue vehicle has a rotatable 3D studio miniature with body proportions for its model and body style. In **Customise car**, choose the exterior colour, wheels, window tint, bonnet stripe and accent finish, and add a short plate label. The editor opens with the realistic Prado artwork or the catalogue car's side-profile illustration; the studio model remains available from Details. Your saved photo remains available as a separate preview choice. These previews are not manufacturer CAD or an accessory fitment guide; trip and fuel data are unaffected by appearance changes.
+ ### Adding cars
+ You can add a car:
+ * **On the onboarding:** select "Add Car" and choose your car.
+ * **After the onvoarding:** on the Garage page, scroll across the Veichle carosel and select Add Car. Choose your car, cick "Add to my garage", and enjoy!
 
-The Prado's **Customise car** screen adds ten selectable accessories: bull bar, roof rack, snorkel, side steps, roof basket, LED light bar, side awning, rear ladder, rear spare wheel and tow hitch. Prado owners can also choose ride height look, headlight tint, trim finish, rim design, wheel size and road or all-terrain tyre look. The factory Prado artwork shows paint changes, stronger animated accessory silhouettes, and illustrative changes for windows, lamps, trim, wheels, tyres, ride height and bonnet stripe. Tapping gear highlights its position on the car and names it under the preview; rear equipment is marked at the tailgate edge in this front-angle view. Reduced-motion settings shorten the accessory transition. The towing preview offers a caravan or box trailer; the selected style appears in the illustrative 3D sketch and as a lightweight convoy mark during a Towing drive. These are visual preferences only and do not certify accessory or wheel fitment or change the fuel estimate.
+### Customising your car
+
+If you have added a car from the optimised/preset car list, there are a variety of customisation options to personlise your car. 
+Head to Garage and select your car. Then, select Apearance and Customisation.
+Here, you can edit your car! Here are some options to choose from (this gets updated frequently):
+
+* Customise your **exterior color** from the colors that were included stock with the car. 
+* **Window Tint**, **Bonnet stripe**, and **Accent Finish** options availible on the Finish tab.
+* **Wheel color**
+* **Wheel style** on supported car models
+* **Accessories** like roof racks, side steps, roof basket, LED light bar, side awning, and tow hitch. This varies by car.
+* **Towing** customisation to change and customise the trailer that shows when you are driving with TOWING mode on. Choose your caravan from Touring Caravan, Pop-top caravan, Teardrop camper, Off-road caravan, and family tandem caravan. Choose your trailer from Box Trailer, Cage trailer, and Enclosed cargo trailer. On each of these you can also customise the Body color and Wheel Rims.
+* Customised **number plate** that shows on the car
+* **Veichle photo** to show in the garage.
+
+### Archived veichles
+Archived veichles appear under your main veichles in an Archived tab. You can restore the veichle if you wish.
+
+## Tools
+
+### About tools
+Tools are features to improve your day and life with FuelTrax. You can access these tools in the Garage tab. 
+
+### Trip Planner
+Choose a car and enter the distance you plan to drive. You'll get an estimate of how much it will cost you in fuel based on your saved fuel average and pump price.
+### Fuel Budgets
+Choose a car (or the whold garage) and set a monthly fuel limit to follow your spenidng.
+### Commutes
+Compare the price of fuel commutes and repeated routes easily. To use this feature, give repeated journeys the same trip tag. Your commutes will show in a comparsion view on this page!
+### Learn my car
+Learn My Car measures fuel usage more accurately over time.
+It calculates your car's real-world fuel economy (L/100 km) between your actual fill-ups instead of relying on the manufacturer's quoted figure. To use this tool, we reccomend you turn on FuelTrax on every time for accurate readings.
+
+### Scan Reciept
+Scan your fuel reciet to auto-fill the pump price, L filled up, and total price.
+
+### OBD-II Dongle
+Pair your OBD-II Dongle for your car if you wish to use one.
+
+
+
+
+
 
 Every other catalogue car also has a Gear page. HiLux and Ranger offer eight options; Q5, RAV4 and CX-5 offer six; Impreza and Corolla offer five. Choices appear on the side-profile illustration and in the optional studio model, with the same short addition animation. The saved accessory IDs continue to use the original garage encoding so existing Prado selections remain intact. Check real-world fitment and towing limits separately.
 
@@ -226,3 +287,8 @@ The [Phase 1 verification report and simulator screenshots](Documentation/Phase1
 | Upgrade from an earlier simulator garage | Opened Today without a trial. The existing vehicle, fill-up and trip records matched their pre-upgrade contents. |
 | Device SDK, deployment target iOS 26 | Built the normal Release app and the optional CarPlay configuration, including the widget extension, with signing disabled. |
 | Physical iPhone and Prado | Field verification is outstanding for Veepeak sensors, locked/background tracking, camera capture and the CarPlay head unit. Actual storefront purchases require owner configuration. |
+
+# AI usage declaration
+I used Google Antigravity as a coding assistant to build some parts of the FuelTrax app, including some app sections, features, text, and code throughout the app. Most of the main features (eg. the algorithm) were partly generated by AI agents.
+
+This is a continuation of an existing project, and only new tracked hours are submitted. I personally designed the app features, tested and debugged the code on device/simulator, and made manual edits to the UI layout, readme, text, and changes to the app (eg. the fuel map and APIs). I am unable to have an entire list of the things that were partly generated by AI, but I can guarentee that I understand how the app works, I brainstormed, understood, planned, and partly implemented the changes (it was not autonomous AI or vibecoding), and the design and text are almost entirely my own. Use of AI did **not** change the output of what was made in the app, and AI text and features are gradually being replaced by me and rolled out.
