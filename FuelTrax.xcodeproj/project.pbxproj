@@ -1,0 +1,1301 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0204B8C2BA8418766245797B /* FuelReports in Frameworks */ = {isa = PBXBuildFile; productRef = 233F3D4FF389805E99EFAB07 /* FuelReports */; };
+		061CF568AFE1F424A62D6A0F /* TripPlayerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8258A5E8FB8DC934F024F7 /* TripPlayerUITests.swift */; };
+		08CA86EA1FB0EA0219E71F3A /* GarageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E8B736793AE91561A29B0D2 /* GarageStore.swift */; };
+		0C93FFB0B3B428ED1E666FB8 /* VehicleStoreAppearanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0571590F05C24C5D7A7A04A5 /* VehicleStoreAppearanceTests.swift */; };
+		0D5331AC592D61AE806B47B6 /* TripDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2110136B8FB080A022BD48A4 /* TripDetail.swift */; };
+		0EC1D3928E3FA2D0BEA2081F /* GuidedTour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B85AA3E771360DE359F3BCD /* GuidedTour.swift */; };
+		14465E1F48022EEE143A62A8 /* TripsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8693F21FF589DD404DD02B0B /* TripsView.swift */; };
+		164FB81579D5D3DB7B06218C /* ProOfferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9E7D9FA057FEA1112C05126 /* ProOfferView.swift */; };
+		17CAD6ACC33615270EFB9CC1 /* FuelStoreKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60BADC701C981EFAE5C3BDCB /* FuelStoreKitTests.swift */; };
+		18B2748670477FD014B6AD9A /* OnboardingProStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9BC87873A5AA3614FA621B /* OnboardingProStep.swift */; };
+		192FA4DC5F52105FB36A903D /* FillUpHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8990362BC2DCB72F146BC144 /* FillUpHistoryView.swift */; };
+		1E9D4901B15D3546D2AA170D /* SpendTrendChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4D1FA9B8913147EA0EE06AF /* SpendTrendChart.swift */; };
+		1FDCA3A7D56F036C3A4E4CA4 /* FuelTracking in Frameworks */ = {isa = PBXBuildFile; productRef = E94763B88D310B4302DD513B /* FuelTracking */; };
+		22A709806CA54AB7143B9ABE /* OnboardingTrialAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6125BDCB4F9D275342FB83 /* OnboardingTrialAccessTests.swift */; };
+		25CA320151157B09B666E589 /* FuelReports in Frameworks */ = {isa = PBXBuildFile; productRef = 085C9392EFAC117BEFC61A78 /* FuelReports */; };
+		2CDEBF3D56D98B53BF3E8B8E /* ReportsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E32D22A5FCEEF057053B479 /* ReportsUITests.swift */; };
+		322451FE963793EBB4E1C77B /* BluetoothAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12970EA53852B4F99CFC15C1 /* BluetoothAdapter.swift */; };
+		41C29B1975D47FD4692CBB74 /* VehicleIdentityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F47BF8539E6DF36C755F69C9 /* VehicleIdentityUITests.swift */; };
+		4492B17802FA47460C64C073 /* VehiclePhotoEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F92C4D731BCA2FF93D68A1E /* VehiclePhotoEditor.swift */; };
+		49DA827426EF7A90239868FE /* FuelIntegrations in Frameworks */ = {isa = PBXBuildFile; productRef = 3CD296D46324FC8033584C9A /* FuelIntegrations */; };
+		4C75BCF45DBD0B98B614E683 /* ReportsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C584E56613BE21682D96D0D8 /* ReportsView.swift */; };
+		4CA8707EDB7AF586A676E569 /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35D894C6EA333E050ECBBACC /* ToolsView.swift */; };
+		4F37D41CDCE7380F5D45A73F /* FuelLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D54C545A34F9D2C5E8816E /* FuelLiveActivity.swift */; };
+		50D9C148654002BBB8B8CD54 /* JourneyPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E9C96885B2CBD67CD1F3D81 /* JourneyPresentation.swift */; };
+		51C9107CBF1BCEC4C6CF9942 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4D1C4CD9696B7547DDE092AD /* Assets.xcassets */; };
+		A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */; };
+		B1C2D3E4F5061728394A5B6C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5061728394A5B6D /* PrivacyInfo.xcprivacy */; };
+		57BBB019060B705494F121F1 /* FuelTrax.storekit in Resources */ = {isa = PBXBuildFile; fileRef = DB7656E721058A1B13E81B7A /* FuelTrax.storekit */; };
+		5A2081D9B48A2E13C3DC4CA2 /* AppThemeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5BA48AD883144746448FD46 /* AppThemeUITests.swift */; };
+		5CB3A47155F76CBDEEBF3525 /* AppThemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453D706446C52933AD93E717 /* AppThemeView.swift */; };
+		6484A01C27C8453B994212D6 /* StopDisplayedDriveIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EA95FAA37D1E4DAA53250B3 /* StopDisplayedDriveIntent.swift */; };
+		64A4F36CE0370B43AEAD42DA /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD6170790324140529008B91 /* Design.swift */; };
+		65649359A3DF41182002D4B8 /* CarAndPriceSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7CCE009BD7DA0C1CBCE6FF /* CarAndPriceSetup.swift */; };
+		6790C48ED9C24B61B24A8A10 /* FuelTodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4740355DA92BA892F8E8DC07 /* FuelTodayWidget.swift */; };
+		68D18669093EDA52B97918B2 /* OnboardingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00D2E480938DFBAF9B948B8C /* OnboardingUITests.swift */; };
+		70ACA205BEF1787F640E7FE5 /* PurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5803D83C63240F5087126209 /* PurchaseStore.swift */; };
+		763FFCD5866BF2F1ECBAFEC5 /* FuelCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6C52F551EB1759AD24F71A6F /* FuelCore */; };
+		7BB6534D14DAC105D21E526F /* JournalUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA9018A20C05E9E678EA635A /* JournalUITests.swift */; };
+		7E8C2D847789FA90A5868DDB /* JourneyMapUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C21605A9028AF55478AD17E /* JourneyMapUITests.swift */; };
+		828C9137385FBE54EA77398F /* ReceiptRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21588FF49FAE97119F1436ED /* ReceiptRoute.swift */; };
+		70A1BADA674141C48EA5E501 /* CompactDriveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7E4546072E9485698D8CF5F /* CompactDriveActivity.swift */; };
+		837A02A43FBA15C322111BCF /* FuelTodayGlance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F0442F5AC7F85EA9B4FD85 /* FuelTodayGlance.swift */; };
+		8382DC70C4E2D1467885EB1A /* ReceiptOCRTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC198037FF49C5695D2597C9 /* ReceiptOCRTests.swift */; };
+		8ADA478F8022DB34F432F623 /* DrivingMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B53F74CE952769DAFC8B270 /* DrivingMode.swift */; };
+		8ADC93D6911EAAACFE2D3E93 /* VehicleStudioPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97E3993D695DA85ED93A9BDD /* VehicleStudioPreview.swift */; };
+		8FA5092300C232A95DBCF8A1 /* GarageStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B33F80595DF8BB3C382EF1F7 /* GarageStorageTests.swift */; };
+		9168071BE8A5DE42F0E141E1 /* DriveTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E0BB052F5FB5E25D6B88508 /* DriveTools.swift */; };
+		94DDB74B81934AC63EE057B2 /* DisplayBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F22872BD3179A4845DE0F36 /* DisplayBridge.swift */; };
+		96A9A098EFF0ED11540894C7 /* FuelCore in Frameworks */ = {isa = PBXBuildFile; productRef = DAB0A72F793DD9B23932E6D8 /* FuelCore */; };
+		979A9F115CB0D26D3F62A94E /* FuelLaunchPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6B1E8325DD4824951C6319 /* FuelLaunchPresentation.swift */; };
+		9C6CB891F9E4FC8E63213FC9 /* FuelIntegrations in Frameworks */ = {isa = PBXBuildFile; productRef = F2BBCB8F10CD9F97256F074D /* FuelIntegrations */; };
+		9DED23F76734D46C2244FE54 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F08D507DDA9335A1187BE1DA /* OnboardingFlow.swift */; };
+		9F9D88AA7E770F54A9855015 /* FuelRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = C060EB879DEB29811CE5A8D2 /* FuelRuntime.swift */; };
+		A07C0227F6A5730F0C4570E6 /* TodayDashboardUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A3BE9BFCAB84FDCA9151538 /* TodayDashboardUITests.swift */; };
+		A1C7D90F0F265FD82E994E38 /* TrackingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 752AB069BD2E0D1DE5FDCDF5 /* TrackingController.swift */; };
+		A9B079E6DB3A41EDB00A695E /* VehicleForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3DEB89405CCBB567EF4CEE /* VehicleForm.swift */; };
+		B239F4564260DB8008304690 /* FillUpForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B00D567B976A8BC407F40A5 /* FillUpForm.swift */; };
+		B4BABB10293B547BB9644D67 /* FirstLaunchStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2D0A5A87C68505BD5E2F99 /* FirstLaunchStateTests.swift */; };
+		B71CCAC7E93426686408DF92 /* TrackingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0CA530FB74B9C4F3550FBE /* TrackingUITests.swift */; };
+		B7C6D8F62C11368DFF5F41F0 /* OnboardingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA881498FC2236F418311DCB /* OnboardingState.swift */; };
+		B8F1053615400B6FB8CE1E21 /* ShareableTripReceipt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03DE236F9991A8636BD93F87 /* ShareableTripReceipt.swift */; };
+		C0EECEAEDEBD2B245764592D /* FuelTraxWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F76ABF865E98FFDD51038292 /* FuelTraxWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C4D83585E94EFB69485BF05D /* VehiclePhotoProcessing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC9074D8E2E6C22D581DCED /* VehiclePhotoProcessing.swift */; };
+		C620363C802AFA7D6D40D9A2 /* CarPlayScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = B609C4D472B0F1E78E4DB01E /* CarPlayScene.swift */; };
+		C86E25398AD3E02215E77F77 /* TripReceiptPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB2CCA5E511B41E59367CCE /* TripReceiptPresentationTests.swift */; };
+		C9C46EC6D23CB71196180E7C /* ReportStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43215D3E652AC8C1C499AD81 /* ReportStyle.swift */; };
+		D04D6BBC161EC30C9E32C0F6 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9F84C24028C7C25CBCC4D3CA /* LaunchScreen.storyboard */; };
+		D5A50D5DA3117149F3F16D3C /* ReceiptSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 645D46F6F8CDD426307B9DCC /* ReceiptSummary.swift */; };
+		D75881D4CD85A26E17FF461C /* Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A516659A2820C0B2F95D7A81 /* Alerts.swift */; };
+		D79008852DC52A3661EF29BA /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAB9A52FFA617A914F099187 /* TodayView.swift */; };
+		F1A2B3C4D5E6F708192A3B4C /* NearbyFuelStationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F708192A3B4D /* NearbyFuelStationsView.swift */; };
+		E1F2A3B4C5D6E7F8091A2B3C /* FuelStationNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F8091A2B3D /* FuelStationNavigationView.swift */; };
+		E1F2A3B4C5D6E7F8091A2B4C /* SocialsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F8091A2B4D /* SocialsViews.swift */; };
+		E1F2A3B4C5D6E7F8091A2B4E /* TripSplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F8091A2B4F /* TripSplitView.swift */; };
+		D7C3898568FC31734C0ACFDD /* FuelTracking in Frameworks */ = {isa = PBXBuildFile; productRef = 44446C8AB248C69710E7295F /* FuelTracking */; };
+		DD48BFE9A6960F014827BE4C /* ToolsAndReportsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D81ADA5E299717A3DDC488 /* ToolsAndReportsUITests.swift */; };
+		DD71A82D4225F46194FD1B6A /* ReceiptManagementUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375D91C4EFFAC643F00E9928 /* ReceiptManagementUITests.swift */; };
+		DF5ECCEC684876A8E79C7B8F /* TrackingViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42A18708C7493DCB8268192 /* TrackingViews.swift */; };
+		E2D5F0AFFA4C3E2A6BC2108D /* VehicleArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F88B67A018ED33AB7C4DE44 /* VehicleArtwork.swift */; };
+		E38560444324373EE9B3A1E6 /* FuelTraxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C6C752B16B8FFCCDE709445 /* FuelTraxApp.swift */; };
+		E52EEC13C069D912D6A84F41 /* StopDisplayedDriveIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EA95FAA37D1E4DAA53250B3 /* StopDisplayedDriveIntent.swift */; };
+		E635EC0946E68B845721731F /* VehiclePhotoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DEC6B270EFEF38A6433A449 /* VehiclePhotoTests.swift */; };
+		EB0C584F3908B8745755F86B /* TripIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8524882EC8D87C79AA0766E7 /* TripIntents.swift */; };
+		ED4C1DCA7112AD77A0F85EF8 /* JourneyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6FB09B6DAA067766488C36D /* JourneyMap.swift */; };
+		F199C07126BE502987B0B2B4 /* FuelIntegrations in Frameworks */ = {isa = PBXBuildFile; productRef = 2C64251FA929AE7FFB4D6473 /* FuelIntegrations */; };
+		F3D01E12A2599FF412E54BA7 /* GarageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81381A747FFC33872A3C1A3 /* GarageView.swift */; };
+		FEE24A855DEA6D0CDEBB487E /* FuelCore in Frameworks */ = {isa = PBXBuildFile; productRef = CA73B2F5DED822337A012C7A /* FuelCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		53D42BA9483040E5682AC80B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9C6A994C34D83F1E7DA60904 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1FBE60B6DC69643242601DB5;
+			remoteInfo = FuelTraxWidget;
+		};
+		96CE1D22A35F98E814F16EFF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9C6A994C34D83F1E7DA60904 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CBA7AF4AE038DFB87AA82306;
+			remoteInfo = FuelTrax;
+		};
+		BF58BD402B0854D784AE4E7F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9C6A994C34D83F1E7DA60904 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CBA7AF4AE038DFB87AA82306;
+			remoteInfo = FuelTrax;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3423ADF899009F751F078844 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0EECEAEDEBD2B245764592D /* FuelTraxWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00D2E480938DFBAF9B948B8C /* OnboardingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingUITests.swift; sourceTree = "<group>"; };
+		03DE236F9991A8636BD93F87 /* ShareableTripReceipt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareableTripReceipt.swift; sourceTree = "<group>"; };
+		0571590F05C24C5D7A7A04A5 /* VehicleStoreAppearanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleStoreAppearanceTests.swift; sourceTree = "<group>"; };
+		0CC9074D8E2E6C22D581DCED /* VehiclePhotoProcessing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclePhotoProcessing.swift; sourceTree = "<group>"; };
+		12970EA53852B4F99CFC15C1 /* BluetoothAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothAdapter.swift; sourceTree = "<group>"; };
+		1A3BE9BFCAB84FDCA9151538 /* TodayDashboardUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayDashboardUITests.swift; sourceTree = "<group>"; };
+		1E0BB052F5FB5E25D6B88508 /* DriveTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveTools.swift; sourceTree = "<group>"; };
+		2110136B8FB080A022BD48A4 /* TripDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripDetail.swift; sourceTree = "<group>"; };
+		21588FF49FAE97119F1436ED /* ReceiptRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptRoute.swift; sourceTree = "<group>"; };
+		2B85AA3E771360DE359F3BCD /* GuidedTour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedTour.swift; sourceTree = "<group>"; };
+		2F22872BD3179A4845DE0F36 /* DisplayBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayBridge.swift; sourceTree = "<group>"; };
+		2F88B67A018ED33AB7C4DE44 /* VehicleArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleArtwork.swift; sourceTree = "<group>"; };
+		35D894C6EA333E050ECBBACC /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
+		375D91C4EFFAC643F00E9928 /* ReceiptManagementUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptManagementUITests.swift; sourceTree = "<group>"; };
+		3DEC6B270EFEF38A6433A449 /* VehiclePhotoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclePhotoTests.swift; sourceTree = "<group>"; };
+		3E8B736793AE91561A29B0D2 /* GarageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageStore.swift; sourceTree = "<group>"; };
+		3EA95FAA37D1E4DAA53250B3 /* StopDisplayedDriveIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopDisplayedDriveIntent.swift; sourceTree = "<group>"; };
+		42D54C545A34F9D2C5E8816E /* FuelLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelLiveActivity.swift; sourceTree = "<group>"; };
+		43215D3E652AC8C1C499AD81 /* ReportStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportStyle.swift; sourceTree = "<group>"; };
+		453D706446C52933AD93E717 /* AppThemeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppThemeView.swift; sourceTree = "<group>"; };
+		4740355DA92BA892F8E8DC07 /* FuelTodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelTodayWidget.swift; sourceTree = "<group>"; };
+		4B00D567B976A8BC407F40A5 /* FillUpForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillUpForm.swift; sourceTree = "<group>"; };
+		4B6125BDCB4F9D275342FB83 /* OnboardingTrialAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingTrialAccessTests.swift; sourceTree = "<group>"; };
+		4D1C4CD9696B7547DDE092AD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B1C2D3E4F5061728394A5B6D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4E32D22A5FCEEF057053B479 /* ReportsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsUITests.swift; sourceTree = "<group>"; };
+		51D81ADA5E299717A3DDC488 /* ToolsAndReportsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsAndReportsUITests.swift; sourceTree = "<group>"; };
+		5803D83C63240F5087126209 /* PurchaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseStore.swift; sourceTree = "<group>"; };
+		5E9C96885B2CBD67CD1F3D81 /* JourneyPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyPresentation.swift; sourceTree = "<group>"; };
+		60BADC701C981EFAE5C3BDCB /* FuelStoreKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelStoreKitTests.swift; sourceTree = "<group>"; };
+		645D46F6F8CDD426307B9DCC /* ReceiptSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptSummary.swift; sourceTree = "<group>"; };
+		6C6C752B16B8FFCCDE709445 /* FuelTraxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelTraxApp.swift; sourceTree = "<group>"; };
+		74385B39F29BA454B03592BB /* FuelTrax.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FuelTrax.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		752AB069BD2E0D1DE5FDCDF5 /* TrackingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingController.swift; sourceTree = "<group>"; };
+		7626D801981DDE0FE36312D2 /* FuelTrax */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FuelTrax; path = .; sourceTree = SOURCE_ROOT; };
+		7B53F74CE952769DAFC8B270 /* DrivingMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrivingMode.swift; sourceTree = "<group>"; };
+		7CB2CCA5E511B41E59367CCE /* TripReceiptPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripReceiptPresentationTests.swift; sourceTree = "<group>"; };
+		7F92C4D731BCA2FF93D68A1E /* VehiclePhotoEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclePhotoEditor.swift; sourceTree = "<group>"; };
+		8524882EC8D87C79AA0766E7 /* TripIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripIntents.swift; sourceTree = "<group>"; };
+		8689557B771143979464FC70 /* FuelTraxTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FuelTraxTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8693F21FF589DD404DD02B0B /* TripsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripsView.swift; sourceTree = "<group>"; };
+		8990362BC2DCB72F146BC144 /* FillUpHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillUpHistoryView.swift; sourceTree = "<group>"; };
+		8C7CCE009BD7DA0C1CBCE6FF /* CarAndPriceSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarAndPriceSetup.swift; sourceTree = "<group>"; };
+		F7E4546072E9485698D8CF5F /* CompactDriveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactDriveActivity.swift; sourceTree = "<group>"; };
+		95F0442F5AC7F85EA9B4FD85 /* FuelTodayGlance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelTodayGlance.swift; sourceTree = "<group>"; };
+		97E3993D695DA85ED93A9BDD /* VehicleStudioPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleStudioPreview.swift; sourceTree = "<group>"; };
+		9C21605A9028AF55478AD17E /* JourneyMapUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyMapUITests.swift; sourceTree = "<group>"; };
+		9F84C24028C7C25CBCC4D3CA /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		A516659A2820C0B2F95D7A81 /* Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alerts.swift; sourceTree = "<group>"; };
+		A5BA48AD883144746448FD46 /* AppThemeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppThemeUITests.swift; sourceTree = "<group>"; };
+		AA9018A20C05E9E678EA635A /* JournalUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalUITests.swift; sourceTree = "<group>"; };
+		AE2D0A5A87C68505BD5E2F99 /* FirstLaunchStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstLaunchStateTests.swift; sourceTree = "<group>"; };
+		B33F80595DF8BB3C382EF1F7 /* GarageStorageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageStorageTests.swift; sourceTree = "<group>"; };
+		B609C4D472B0F1E78E4DB01E /* CarPlayScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayScene.swift; sourceTree = "<group>"; };
+		B6FB09B6DAA067766488C36D /* JourneyMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyMap.swift; sourceTree = "<group>"; };
+		BB0CA530FB74B9C4F3550FBE /* TrackingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingUITests.swift; sourceTree = "<group>"; };
+		C060EB879DEB29811CE5A8D2 /* FuelRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelRuntime.swift; sourceTree = "<group>"; };
+		C584E56613BE21682D96D0D8 /* ReportsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsView.swift; sourceTree = "<group>"; };
+		C81381A747FFC33872A3C1A3 /* GarageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageView.swift; sourceTree = "<group>"; };
+		C9E7D9FA057FEA1112C05126 /* ProOfferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProOfferView.swift; sourceTree = "<group>"; };
+		CB9BC87873A5AA3614FA621B /* OnboardingProStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingProStep.swift; sourceTree = "<group>"; };
+		DA881498FC2236F418311DCB /* OnboardingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingState.swift; sourceTree = "<group>"; };
+		DB7656E721058A1B13E81B7A /* FuelTrax.storekit */ = {isa = PBXFileReference; path = FuelTrax.storekit; sourceTree = "<group>"; };
+		DB8258A5E8FB8DC934F024F7 /* TripPlayerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripPlayerUITests.swift; sourceTree = "<group>"; };
+		E42A18708C7493DCB8268192 /* TrackingViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingViews.swift; sourceTree = "<group>"; };
+		EAB9A52FFA617A914F099187 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F708192A3B4D /* NearbyFuelStationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyFuelStationsView.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F8091A2B3D /* FuelStationNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelStationNavigationView.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F8091A2B4D /* SocialsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialsViews.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F8091A2B4F /* TripSplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripSplitView.swift; sourceTree = "<group>"; };
+		EC198037FF49C5695D2597C9 /* ReceiptOCRTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptOCRTests.swift; sourceTree = "<group>"; };
+		EC3DEB89405CCBB567EF4CEE /* VehicleForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleForm.swift; sourceTree = "<group>"; };
+		EC6B1E8325DD4824951C6319 /* FuelLaunchPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelLaunchPresentation.swift; sourceTree = "<group>"; };
+		F08D507DDA9335A1187BE1DA /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlow.swift; sourceTree = "<group>"; };
+		F197A46D10ED6106D578CFA3 /* FuelTraxUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FuelTraxUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F47BF8539E6DF36C755F69C9 /* VehicleIdentityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleIdentityUITests.swift; sourceTree = "<group>"; };
+		F4D1FA9B8913147EA0EE06AF /* SpendTrendChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendTrendChart.swift; sourceTree = "<group>"; };
+		F76ABF865E98FFDD51038292 /* FuelTraxWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FuelTraxWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD6170790324140529008B91 /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		27FBE168A36537DCD3054E03 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				763FFCD5866BF2F1ECBAFEC5 /* FuelCore in Frameworks */,
+				F199C07126BE502987B0B2B4 /* FuelIntegrations in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47C6A3C45C1DF64974CE053C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96A9A098EFF0ED11540894C7 /* FuelCore in Frameworks */,
+				49DA827426EF7A90239868FE /* FuelIntegrations in Frameworks */,
+				1FDCA3A7D56F036C3A4E4CA4 /* FuelTracking in Frameworks */,
+				25CA320151157B09B666E589 /* FuelReports in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4DB7D2896AB85B02CE37B134 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEE24A855DEA6D0CDEBB487E /* FuelCore in Frameworks */,
+				9C6CB891F9E4FC8E63213FC9 /* FuelIntegrations in Frameworks */,
+				D7C3898568FC31734C0ACFDD /* FuelTracking in Frameworks */,
+				0204B8C2BA8418766245797B /* FuelReports in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00D2D3788C6EF3C4562C1CD8 /* Driving */ = {
+			isa = PBXGroup;
+			children = (
+				7B53F74CE952769DAFC8B270 /* DrivingMode.swift */,
+				B6FB09B6DAA067766488C36D /* JourneyMap.swift */,
+				5E9C96885B2CBD67CD1F3D81 /* JourneyPresentation.swift */,
+			);
+			path = Driving;
+			sourceTree = "<group>";
+		};
+		146794C31D75C58957185A77 /* Tracking */ = {
+			isa = PBXGroup;
+			children = (
+				12970EA53852B4F99CFC15C1 /* BluetoothAdapter.swift */,
+				752AB069BD2E0D1DE5FDCDF5 /* TrackingController.swift */,
+				E42A18708C7493DCB8268192 /* TrackingViews.swift */,
+			);
+			path = Tracking;
+			sourceTree = "<group>";
+		};
+		19661359884C12FE20FFA42C /* StoreKitDeviceTests */ = {
+			isa = PBXGroup;
+			children = (
+				AE2D0A5A87C68505BD5E2F99 /* FirstLaunchStateTests.swift */,
+				60BADC701C981EFAE5C3BDCB /* FuelStoreKitTests.swift */,
+				B33F80595DF8BB3C382EF1F7 /* GarageStorageTests.swift */,
+				4B6125BDCB4F9D275342FB83 /* OnboardingTrialAccessTests.swift */,
+				7CB2CCA5E511B41E59367CCE /* TripReceiptPresentationTests.swift */,
+				3DEC6B270EFEF38A6433A449 /* VehiclePhotoTests.swift */,
+				0571590F05C24C5D7A7A04A5 /* VehicleStoreAppearanceTests.swift */,
+			);
+			path = StoreKitDeviceTests;
+			sourceTree = "<group>";
+		};
+		3A458B15E2FCAB9638309E9E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				74385B39F29BA454B03592BB /* FuelTrax.app */,
+				8689557B771143979464FC70 /* FuelTraxTests.xctest */,
+				F197A46D10ED6106D578CFA3 /* FuelTraxUITests.xctest */,
+				F76ABF865E98FFDD51038292 /* FuelTraxWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3E2FC32DBB47FA2C5B2237EB /* StoreKit */ = {
+			isa = PBXGroup;
+			children = (
+				DB7656E721058A1B13E81B7A /* FuelTrax.storekit */,
+			);
+			path = StoreKit;
+			sourceTree = "<group>";
+		};
+		478A1A670FD5791B3D1E47DA /* Integrations */ = {
+			isa = PBXGroup;
+			children = (
+				B609C4D472B0F1E78E4DB01E /* CarPlayScene.swift */,
+				2F22872BD3179A4845DE0F36 /* DisplayBridge.swift */,
+				C9E7D9FA057FEA1112C05126 /* ProOfferView.swift */,
+				5803D83C63240F5087126209 /* PurchaseStore.swift */,
+				3EA95FAA37D1E4DAA53250B3 /* StopDisplayedDriveIntent.swift */,
+			);
+			path = Integrations;
+			sourceTree = "<group>";
+		};
+		4C0E5371FB5A026338574B69 /* VehicleIdentity */ = {
+			isa = PBXGroup;
+			children = (
+				2F88B67A018ED33AB7C4DE44 /* VehicleArtwork.swift */,
+				7F92C4D731BCA2FF93D68A1E /* VehiclePhotoEditor.swift */,
+				0CC9074D8E2E6C22D581DCED /* VehiclePhotoProcessing.swift */,
+				97E3993D695DA85ED93A9BDD /* VehicleStudioPreview.swift */,
+			);
+			path = VehicleIdentity;
+			sourceTree = "<group>";
+		};
+		55384CBB57BE7C9AD0620C53 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				00D2D3788C6EF3C4562C1CD8 /* Driving */,
+				EAC9243BCC6249D8175504D0 /* Garage */,
+				478A1A670FD5791B3D1E47DA /* Integrations */,
+				7CB03B3CEDC564AC1A9A90B6 /* Journal */,
+				78D49F2FD25F697D5D536551 /* Onboarding */,
+				B5BCC4DB804D11A900FA7747 /* Reports */,
+				146794C31D75C58957185A77 /* Tracking */,
+				4C0E5371FB5A026338574B69 /* VehicleIdentity */,
+				4D1C4CD9696B7547DDE092AD /* Assets.xcassets */,
+				A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */,
+				FD6170790324140529008B91 /* Design.swift */,
+				EC6B1E8325DD4824951C6319 /* FuelLaunchPresentation.swift */,
+				C060EB879DEB29811CE5A8D2 /* FuelRuntime.swift */,
+				6C6C752B16B8FFCCDE709445 /* FuelTraxApp.swift */,
+				9F84C24028C7C25CBCC4D3CA /* LaunchScreen.storyboard */,
+				8524882EC8D87C79AA0766E7 /* TripIntents.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		693FDD5C7527F8A5EEBD349A /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				761D5078433EA9E6AF10EBFC /* FuelReportsTests */,
+				19661359884C12FE20FFA42C /* StoreKitDeviceTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		761D5078433EA9E6AF10EBFC /* FuelReportsTests */ = {
+			isa = PBXGroup;
+			children = (
+				EC198037FF49C5695D2597C9 /* ReceiptOCRTests.swift */,
+			);
+			path = FuelReportsTests;
+			sourceTree = "<group>";
+		};
+		78D49F2FD25F697D5D536551 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				8C7CCE009BD7DA0C1CBCE6FF /* CarAndPriceSetup.swift */,
+				2B85AA3E771360DE359F3BCD /* GuidedTour.swift */,
+				F08D507DDA9335A1187BE1DA /* OnboardingFlow.swift */,
+				CB9BC87873A5AA3614FA621B /* OnboardingProStep.swift */,
+				DA881498FC2236F418311DCB /* OnboardingState.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		7A512F03D425CC8E026ACF69 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				7626D801981DDE0FE36312D2 /* FuelTrax */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		7CB03B3CEDC564AC1A9A90B6 /* Journal */ = {
+			isa = PBXGroup;
+			children = (
+				21588FF49FAE97119F1436ED /* ReceiptRoute.swift */,
+				645D46F6F8CDD426307B9DCC /* ReceiptSummary.swift */,
+				03DE236F9991A8636BD93F87 /* ShareableTripReceipt.swift */,
+				EAB9A52FFA617A914F099187 /* TodayView.swift */,
+				F1A2B3C4D5E6F708192A3B4D /* NearbyFuelStationsView.swift */,
+				E1F2A3B4C5D6E7F8091A2B3D /* FuelStationNavigationView.swift */,
+				E1F2A3B4C5D6E7F8091A2B4D /* SocialsViews.swift */,
+				E1F2A3B4C5D6E7F8091A2B4F /* TripSplitView.swift */,
+				2110136B8FB080A022BD48A4 /* TripDetail.swift */,
+				8693F21FF589DD404DD02B0B /* TripsView.swift */,
+			);
+			path = Journal;
+			sourceTree = "<group>";
+		};
+		7D8110CD62F96604E18A94F3 = {
+			isa = PBXGroup;
+			children = (
+				55384CBB57BE7C9AD0620C53 /* App */,
+				CFCC8E074201947CFBBD5903 /* Configuration */,
+				7A512F03D425CC8E026ACF69 /* Packages */,
+				693FDD5C7527F8A5EEBD349A /* Tests */,
+				FC7504D654E43964AB994E06 /* UITests */,
+				CDF888E870754877069FF42D /* Widget */,
+				3A458B15E2FCAB9638309E9E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B5BCC4DB804D11A900FA7747 /* Reports */ = {
+			isa = PBXGroup;
+			children = (
+				1E0BB052F5FB5E25D6B88508 /* DriveTools.swift */,
+				4B00D567B976A8BC407F40A5 /* FillUpForm.swift */,
+				8990362BC2DCB72F146BC144 /* FillUpHistoryView.swift */,
+				43215D3E652AC8C1C499AD81 /* ReportStyle.swift */,
+				C584E56613BE21682D96D0D8 /* ReportsView.swift */,
+				F4D1FA9B8913147EA0EE06AF /* SpendTrendChart.swift */,
+				35D894C6EA333E050ECBBACC /* ToolsView.swift */,
+			);
+			path = Reports;
+			sourceTree = "<group>";
+		};
+		CDF888E870754877069FF42D /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				42D54C545A34F9D2C5E8816E /* FuelLiveActivity.swift */,
+				F7E4546072E9485698D8CF5F /* CompactDriveActivity.swift */,
+				95F0442F5AC7F85EA9B4FD85 /* FuelTodayGlance.swift */,
+				4740355DA92BA892F8E8DC07 /* FuelTodayWidget.swift */,
+				B1C2D3E4F5061728394A5B6D /* PrivacyInfo.xcprivacy */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		CFCC8E074201947CFBBD5903 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				3E2FC32DBB47FA2C5B2237EB /* StoreKit */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		EAC9243BCC6249D8175504D0 /* Garage */ = {
+			isa = PBXGroup;
+			children = (
+				A516659A2820C0B2F95D7A81 /* Alerts.swift */,
+				453D706446C52933AD93E717 /* AppThemeView.swift */,
+				3E8B736793AE91561A29B0D2 /* GarageStore.swift */,
+				C81381A747FFC33872A3C1A3 /* GarageView.swift */,
+				EC3DEB89405CCBB567EF4CEE /* VehicleForm.swift */,
+			);
+			path = Garage;
+			sourceTree = "<group>";
+		};
+		FC7504D654E43964AB994E06 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				A5BA48AD883144746448FD46 /* AppThemeUITests.swift */,
+				AA9018A20C05E9E678EA635A /* JournalUITests.swift */,
+				9C21605A9028AF55478AD17E /* JourneyMapUITests.swift */,
+				00D2E480938DFBAF9B948B8C /* OnboardingUITests.swift */,
+				375D91C4EFFAC643F00E9928 /* ReceiptManagementUITests.swift */,
+				4E32D22A5FCEEF057053B479 /* ReportsUITests.swift */,
+				1A3BE9BFCAB84FDCA9151538 /* TodayDashboardUITests.swift */,
+				51D81ADA5E299717A3DDC488 /* ToolsAndReportsUITests.swift */,
+				BB0CA530FB74B9C4F3550FBE /* TrackingUITests.swift */,
+				DB8258A5E8FB8DC934F024F7 /* TripPlayerUITests.swift */,
+				F47BF8539E6DF36C755F69C9 /* VehicleIdentityUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1FBE60B6DC69643242601DB5 /* FuelTraxWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B71FFEA284CD72344B2279D4 /* Build configuration list for PBXNativeTarget "FuelTraxWidget" */;
+			buildPhases = (
+				F1EDBFF14322D4706CB0EF99 /* Sources */,
+				27FBE168A36537DCD3054E03 /* Frameworks */,
+				C1D2E3F405162738495A6B7C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FuelTraxWidget;
+			packageProductDependencies = (
+				6C52F551EB1759AD24F71A6F /* FuelCore */,
+				2C64251FA929AE7FFB4D6473 /* FuelIntegrations */,
+			);
+			productName = FuelTraxWidget;
+			productReference = F76ABF865E98FFDD51038292 /* FuelTraxWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		2DF695129EDF2EB0FA232299 /* FuelTraxUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B09019E677855D9D022F9922 /* Build configuration list for PBXNativeTarget "FuelTraxUITests" */;
+			buildPhases = (
+				9EA5549A614565C9437B9C8B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B4F439B6E2A330B7B65E88A5 /* PBXTargetDependency */,
+			);
+			name = FuelTraxUITests;
+			packageProductDependencies = (
+			);
+			productName = FuelTraxUITests;
+			productReference = F197A46D10ED6106D578CFA3 /* FuelTraxUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		93F283DABB86DF4F4A63A94D /* FuelTraxTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F553B2274D416F93CC0EE77A /* Build configuration list for PBXNativeTarget "FuelTraxTests" */;
+			buildPhases = (
+				457C569DE7F1F96D22EDDEDD /* Sources */,
+				786C533B8598772DC6780E96 /* Resources */,
+				4DB7D2896AB85B02CE37B134 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				474B1E8B46F43FD353E71336 /* PBXTargetDependency */,
+			);
+			name = FuelTraxTests;
+			packageProductDependencies = (
+				CA73B2F5DED822337A012C7A /* FuelCore */,
+				F2BBCB8F10CD9F97256F074D /* FuelIntegrations */,
+				44446C8AB248C69710E7295F /* FuelTracking */,
+				233F3D4FF389805E99EFAB07 /* FuelReports */,
+			);
+			productName = FuelTraxTests;
+			productReference = 8689557B771143979464FC70 /* FuelTraxTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CBA7AF4AE038DFB87AA82306 /* FuelTrax */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 43DF1FD35F0AD911B66B7EEF /* Build configuration list for PBXNativeTarget "FuelTrax" */;
+			buildPhases = (
+				A2F889EF0CEF28F3B197140B /* Sources */,
+				26E7539CA3D6AC87B74E32F1 /* Resources */,
+				47C6A3C45C1DF64974CE053C /* Frameworks */,
+				3423ADF899009F751F078844 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				102B2BDAE081BF5F52D1F318 /* PBXTargetDependency */,
+			);
+			name = FuelTrax;
+			packageProductDependencies = (
+				DAB0A72F793DD9B23932E6D8 /* FuelCore */,
+				3CD296D46324FC8033584C9A /* FuelIntegrations */,
+				E94763B88D310B4302DD513B /* FuelTracking */,
+				085C9392EFAC117BEFC61A78 /* FuelReports */,
+			);
+			productName = FuelTrax;
+			productReference = 74385B39F29BA454B03592BB /* FuelTrax.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9C6A994C34D83F1E7DA60904 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1FBE60B6DC69643242601DB5 = {
+						DevelopmentTeam = 773Z2GLAJW;
+						ProvisioningStyle = Automatic;
+					};
+					2DF695129EDF2EB0FA232299 = {
+						DevelopmentTeam = 773Z2GLAJW;
+						ProvisioningStyle = Automatic;
+						TestTargetID = CBA7AF4AE038DFB87AA82306;
+					};
+					93F283DABB86DF4F4A63A94D = {
+						DevelopmentTeam = 773Z2GLAJW;
+						ProvisioningStyle = Automatic;
+					};
+					CBA7AF4AE038DFB87AA82306 = {
+						DevelopmentTeam = 773Z2GLAJW;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EB6654791E2C2B422B8D0F38 /* Build configuration list for PBXProject "FuelTrax" */;
+			developmentRegion = "en-AU";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"en-AU",
+			);
+			mainGroup = 7D8110CD62F96604E18A94F3;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9A5859A0662BEB99ADDB719D /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3A458B15E2FCAB9638309E9E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CBA7AF4AE038DFB87AA82306 /* FuelTrax */,
+				1FBE60B6DC69643242601DB5 /* FuelTraxWidget */,
+				93F283DABB86DF4F4A63A94D /* FuelTraxTests */,
+				2DF695129EDF2EB0FA232299 /* FuelTraxUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		26E7539CA3D6AC87B74E32F1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51C9107CBF1BCEC4C6CF9942 /* Assets.xcassets in Resources */,
+				D04D6BBC161EC30C9E32C0F6 /* LaunchScreen.storyboard in Resources */,
+				A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1D2E3F405162738495A6B7C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1C2D3E4F5061728394A5B6C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		786C533B8598772DC6780E96 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57BBB019060B705494F121F1 /* FuelTrax.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		457C569DE7F1F96D22EDDEDD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4BABB10293B547BB9644D67 /* FirstLaunchStateTests.swift in Sources */,
+				17CAD6ACC33615270EFB9CC1 /* FuelStoreKitTests.swift in Sources */,
+				8FA5092300C232A95DBCF8A1 /* GarageStorageTests.swift in Sources */,
+				22A709806CA54AB7143B9ABE /* OnboardingTrialAccessTests.swift in Sources */,
+				8382DC70C4E2D1467885EB1A /* ReceiptOCRTests.swift in Sources */,
+				C86E25398AD3E02215E77F77 /* TripReceiptPresentationTests.swift in Sources */,
+				E635EC0946E68B845721731F /* VehiclePhotoTests.swift in Sources */,
+				0C93FFB0B3B428ED1E666FB8 /* VehicleStoreAppearanceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EA5549A614565C9437B9C8B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A2081D9B48A2E13C3DC4CA2 /* AppThemeUITests.swift in Sources */,
+				7BB6534D14DAC105D21E526F /* JournalUITests.swift in Sources */,
+				7E8C2D847789FA90A5868DDB /* JourneyMapUITests.swift in Sources */,
+				68D18669093EDA52B97918B2 /* OnboardingUITests.swift in Sources */,
+				DD71A82D4225F46194FD1B6A /* ReceiptManagementUITests.swift in Sources */,
+				2CDEBF3D56D98B53BF3E8B8E /* ReportsUITests.swift in Sources */,
+				A07C0227F6A5730F0C4570E6 /* TodayDashboardUITests.swift in Sources */,
+				DD48BFE9A6960F014827BE4C /* ToolsAndReportsUITests.swift in Sources */,
+				B71CCAC7E93426686408DF92 /* TrackingUITests.swift in Sources */,
+				061CF568AFE1F424A62D6A0F /* TripPlayerUITests.swift in Sources */,
+				41C29B1975D47FD4692CBB74 /* VehicleIdentityUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2F889EF0CEF28F3B197140B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D75881D4CD85A26E17FF461C /* Alerts.swift in Sources */,
+				5CB3A47155F76CBDEEBF3525 /* AppThemeView.swift in Sources */,
+				322451FE963793EBB4E1C77B /* BluetoothAdapter.swift in Sources */,
+				65649359A3DF41182002D4B8 /* CarAndPriceSetup.swift in Sources */,
+				C620363C802AFA7D6D40D9A2 /* CarPlayScene.swift in Sources */,
+				64A4F36CE0370B43AEAD42DA /* Design.swift in Sources */,
+				94DDB74B81934AC63EE057B2 /* DisplayBridge.swift in Sources */,
+				9168071BE8A5DE42F0E141E1 /* DriveTools.swift in Sources */,
+				8ADA478F8022DB34F432F623 /* DrivingMode.swift in Sources */,
+				B239F4564260DB8008304690 /* FillUpForm.swift in Sources */,
+				192FA4DC5F52105FB36A903D /* FillUpHistoryView.swift in Sources */,
+				979A9F115CB0D26D3F62A94E /* FuelLaunchPresentation.swift in Sources */,
+				9F9D88AA7E770F54A9855015 /* FuelRuntime.swift in Sources */,
+				E38560444324373EE9B3A1E6 /* FuelTraxApp.swift in Sources */,
+				08CA86EA1FB0EA0219E71F3A /* GarageStore.swift in Sources */,
+				F3D01E12A2599FF412E54BA7 /* GarageView.swift in Sources */,
+				0EC1D3928E3FA2D0BEA2081F /* GuidedTour.swift in Sources */,
+				ED4C1DCA7112AD77A0F85EF8 /* JourneyMap.swift in Sources */,
+				50D9C148654002BBB8B8CD54 /* JourneyPresentation.swift in Sources */,
+				9DED23F76734D46C2244FE54 /* OnboardingFlow.swift in Sources */,
+				18B2748670477FD014B6AD9A /* OnboardingProStep.swift in Sources */,
+				B7C6D8F62C11368DFF5F41F0 /* OnboardingState.swift in Sources */,
+				164FB81579D5D3DB7B06218C /* ProOfferView.swift in Sources */,
+				70ACA205BEF1787F640E7FE5 /* PurchaseStore.swift in Sources */,
+				828C9137385FBE54EA77398F /* ReceiptRoute.swift in Sources */,
+				D5A50D5DA3117149F3F16D3C /* ReceiptSummary.swift in Sources */,
+				C9C46EC6D23CB71196180E7C /* ReportStyle.swift in Sources */,
+				4C75BCF45DBD0B98B614E683 /* ReportsView.swift in Sources */,
+				B8F1053615400B6FB8CE1E21 /* ShareableTripReceipt.swift in Sources */,
+				1E9D4901B15D3546D2AA170D /* SpendTrendChart.swift in Sources */,
+				6484A01C27C8453B994212D6 /* StopDisplayedDriveIntent.swift in Sources */,
+				D79008852DC52A3661EF29BA /* TodayView.swift in Sources */,
+				F1A2B3C4D5E6F708192A3B4C /* NearbyFuelStationsView.swift in Sources */,
+				E1F2A3B4C5D6E7F8091A2B3C /* FuelStationNavigationView.swift in Sources */,
+				E1F2A3B4C5D6E7F8091A2B4C /* SocialsViews.swift in Sources */,
+				E1F2A3B4C5D6E7F8091A2B4E /* TripSplitView.swift in Sources */,
+				4CA8707EDB7AF586A676E569 /* ToolsView.swift in Sources */,
+				A1C7D90F0F265FD82E994E38 /* TrackingController.swift in Sources */,
+				DF5ECCEC684876A8E79C7B8F /* TrackingViews.swift in Sources */,
+				0D5331AC592D61AE806B47B6 /* TripDetail.swift in Sources */,
+				EB0C584F3908B8745755F86B /* TripIntents.swift in Sources */,
+				14465E1F48022EEE143A62A8 /* TripsView.swift in Sources */,
+				E2D5F0AFFA4C3E2A6BC2108D /* VehicleArtwork.swift in Sources */,
+				A9B079E6DB3A41EDB00A695E /* VehicleForm.swift in Sources */,
+				4492B17802FA47460C64C073 /* VehiclePhotoEditor.swift in Sources */,
+				C4D83585E94EFB69485BF05D /* VehiclePhotoProcessing.swift in Sources */,
+				8ADC93D6911EAAACFE2D3E93 /* VehicleStudioPreview.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1EDBFF14322D4706CB0EF99 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F37D41CDCE7380F5D45A73F /* FuelLiveActivity.swift in Sources */,
+				70A1BADA674141C48EA5E501 /* CompactDriveActivity.swift in Sources */,
+				837A02A43FBA15C322111BCF /* FuelTodayGlance.swift in Sources */,
+				6790C48ED9C24B61B24A8A10 /* FuelTodayWidget.swift in Sources */,
+				E52EEC13C069D912D6A84F41 /* StopDisplayedDriveIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		102B2BDAE081BF5F52D1F318 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1FBE60B6DC69643242601DB5 /* FuelTraxWidget */;
+			targetProxy = 53D42BA9483040E5682AC80B /* PBXContainerItemProxy */;
+		};
+		474B1E8B46F43FD353E71336 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CBA7AF4AE038DFB87AA82306 /* FuelTrax */;
+			targetProxy = BF58BD402B0854D784AE4E7F /* PBXContainerItemProxy */;
+		};
+		B4F439B6E2A330B7B65E88A5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CBA7AF4AE038DFB87AA82306 /* FuelTrax */;
+			targetProxy = 96CE1D22A35F98E814F16EFF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		246861C8D628E0272BB39993 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FuelTrax.app/FuelTrax";
+			};
+			name = Debug;
+		};
+		309CECFB86262565A48E135E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Shared.entitlements;
+				INFOPLIST_FILE = Configuration/Widget.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.ios.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FUELTRAX_WIDGET";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		35B243ADCA22D05D71522902 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FuelTrax;
+			};
+			name = Release;
+		};
+		3E4F7EBDDB8BB8EE74B22718 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "Gauge ServiceStation Switchback Rally Reserve";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Shared.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Configuration/App.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4D00D51F63605559CA94AE47 /* CarPlay */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FuelTrax;
+			};
+			name = CarPlay;
+		};
+		57F99F5A978E2BFDA5DD247A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 773Z2GLAJW;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				FUELTRAX_APP_GROUP = group.dev.fueltrax.shared;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		62CB620A4F9580BE813A13BD /* CarPlay */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 773Z2GLAJW;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				FUELTRAX_APP_GROUP = group.dev.fueltrax.shared;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = CarPlay;
+		};
+		85730356FB1D2BCB0E6E5693 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "Gauge ServiceStation Switchback Rally Reserve";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Shared.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Configuration/App.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A07A1EE8F8E0BCAC8B724E3B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 773Z2GLAJW;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				FUELTRAX_APP_GROUP = group.dev.fueltrax.shared;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A8EB1D1A3695B7ACEF2F6C6F /* CarPlay */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Shared.entitlements;
+				INFOPLIST_FILE = Configuration/Widget.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.ios.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FUELTRAX_WIDGET";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = CarPlay;
+		};
+		B00EC61EFB36C99CD6A06910 /* CarPlay */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "Gauge ServiceStation Switchback Rally Reserve";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Configuration/CarPlay/FuelTrax-CarPlay.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Configuration/CarPlay/App.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = CarPlay;
+		};
+		C11FBA61393A99E1F206B20A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FuelTrax.app/FuelTrax";
+			};
+			name = Release;
+		};
+		C4A7F7DFE560C20B0F638C72 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FuelTrax;
+			};
+			name = Debug;
+		};
+		FD2A62115A3124689DAE4368 /* CarPlay */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FuelTrax.app/FuelTrax";
+			};
+			name = CarPlay;
+		};
+		FD4C50CBC3CD853EE146BBB8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Shared.entitlements;
+				INFOPLIST_FILE = Configuration/Widget.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fueltrax.ios.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) FUELTRAX_WIDGET";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		43DF1FD35F0AD911B66B7EEF /* Build configuration list for PBXNativeTarget "FuelTrax" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B00EC61EFB36C99CD6A06910 /* CarPlay */,
+				3E4F7EBDDB8BB8EE74B22718 /* Debug */,
+				85730356FB1D2BCB0E6E5693 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = CarPlay;
+		};
+		B09019E677855D9D022F9922 /* Build configuration list for PBXNativeTarget "FuelTraxUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D00D51F63605559CA94AE47 /* CarPlay */,
+				C4A7F7DFE560C20B0F638C72 /* Debug */,
+				35B243ADCA22D05D71522902 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = CarPlay;
+		};
+		B71FFEA284CD72344B2279D4 /* Build configuration list for PBXNativeTarget "FuelTraxWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8EB1D1A3695B7ACEF2F6C6F /* CarPlay */,
+				FD4C50CBC3CD853EE146BBB8 /* Debug */,
+				309CECFB86262565A48E135E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = CarPlay;
+		};
+		EB6654791E2C2B422B8D0F38 /* Build configuration list for PBXProject "FuelTrax" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62CB620A4F9580BE813A13BD /* CarPlay */,
+				57F99F5A978E2BFDA5DD247A /* Debug */,
+				A07A1EE8F8E0BCAC8B724E3B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = CarPlay;
+		};
+		F553B2274D416F93CC0EE77A /* Build configuration list for PBXNativeTarget "FuelTraxTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD2A62115A3124689DAE4368 /* CarPlay */,
+				246861C8D628E0272BB39993 /* Debug */,
+				C11FBA61393A99E1F206B20A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = CarPlay;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9A5859A0662BEB99ADDB719D /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		085C9392EFAC117BEFC61A78 /* FuelReports */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelReports;
+		};
+		233F3D4FF389805E99EFAB07 /* FuelReports */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelReports;
+		};
+		2C64251FA929AE7FFB4D6473 /* FuelIntegrations */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelIntegrations;
+		};
+		3CD296D46324FC8033584C9A /* FuelIntegrations */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelIntegrations;
+		};
+		44446C8AB248C69710E7295F /* FuelTracking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelTracking;
+		};
+		6C52F551EB1759AD24F71A6F /* FuelCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelCore;
+		};
+		CA73B2F5DED822337A012C7A /* FuelCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelCore;
+		};
+		DAB0A72F793DD9B23932E6D8 /* FuelCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelCore;
+		};
+		E94763B88D310B4302DD513B /* FuelTracking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelTracking;
+		};
+		F2BBCB8F10CD9F97256F074D /* FuelIntegrations */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FuelIntegrations;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 9C6A994C34D83F1E7DA60904 /* Project object */;
+}

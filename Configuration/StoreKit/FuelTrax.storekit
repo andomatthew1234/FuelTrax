@@ -1,0 +1,201 @@
+{
+  "identifier": "402D7AC6",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "1000000",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v6. Covers v1–v6.",
+          "displayName": "FuelTrax Pro v1–v6",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v6. Covers v1–v6.",
+          "displayName": "FuelTrax Pro v1–v6",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.pro.v1.v6",
+      "referenceName": "FuelTrax Pro v1–v6",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "1000001",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v9. Covers v4–v9.",
+          "displayName": "FuelTrax Pro v4–v9",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v9. Covers v4–v9.",
+          "displayName": "FuelTrax Pro v4–v9",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.pro.v4.v9",
+      "referenceName": "FuelTrax Pro v4–v9",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "1000002",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v8. Covers v7–v8.",
+          "displayName": "FuelTrax Extension v7–v8",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v8. Covers v7–v8.",
+          "displayName": "FuelTrax Extension v7–v8",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.extend.v7.v8",
+      "referenceName": "FuelTrax Extension v7–v8",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "1000003",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v10. Covers v9–v10.",
+          "displayName": "FuelTrax Extension v9–v10",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v10. Covers v9–v10.",
+          "displayName": "FuelTrax Extension v9–v10",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.extend.v9.v10",
+      "referenceName": "FuelTrax Extension v9–v10",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "1000004",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v11. Covers v10–v11.",
+          "displayName": "FuelTrax Extension v10–v11",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v11. Covers v10–v11.",
+          "displayName": "FuelTrax Extension v10–v11",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.extend.v10.v11",
+      "referenceName": "FuelTrax Extension v10–v11",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "1000005",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v12. Covers v11–v12.",
+          "displayName": "FuelTrax Extension v11–v12",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v12. Covers v11–v12.",
+          "displayName": "FuelTrax Extension v11–v12",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.extend.v11.v12",
+      "referenceName": "FuelTrax Extension v11–v12",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "1000006",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v13. Covers v12–v13.",
+          "displayName": "FuelTrax Extension v12–v13",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v13. Covers v12–v13.",
+          "displayName": "FuelTrax Extension v12–v13",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.extend.v12.v13",
+      "referenceName": "FuelTrax Extension v12–v13",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "1000007",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v14. Covers v13–v14.",
+          "displayName": "FuelTrax Extension v13–v14",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v14. Covers v13–v14.",
+          "displayName": "FuelTrax Extension v13–v14",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.extend.v13.v14",
+      "referenceName": "FuelTrax Extension v13–v14",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "1000008",
+      "localizations": [
+        {
+          "description": "Permanent access to Pro features through v15. Covers v14–v15.",
+          "displayName": "FuelTrax Extension v14–v15",
+          "locale": "en_US"
+        },
+        {
+          "description": "Permanent access to Pro features through v15. Covers v14–v15.",
+          "displayName": "FuelTrax Extension v14–v15",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "dev.fueltrax.pro.extend.v14.v15",
+      "referenceName": "FuelTrax Extension v14–v15",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_askToBuyEnabled": false,
+    "_billingIssuesEnabled": false,
+    "_disableDialogs": false,
+    "_failTransactionsEnabled": false,
+    "_locale": "en_AU",
+    "_storefront": "AUS",
+    "_storeKitErrors": [],
+    "_timeRate": 0
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 5,
+    "minor": 0
+  }
+}
