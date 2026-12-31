@@ -29,54 +29,110 @@ We continually grow this car list overtime. If you have any cars you'd like on t
 
 ### Optimised/preset car list
 
-#### **Toyota**
+<details>
+<summary><strong>Toyota</strong> (6 models)</summary>
+
 * Toyota Prado 250 (2025) (**full support with accessories**)
 * Toyota HiLux Double Cab (2022)
 * Toyota LandCruiser 79 Double Cab (2024)
 * Toyota Corolla Hatch (2023)
-* Toyota Land-Cruiser 300 (2023)
-* Toyota RAV-4 (2022)
+* Toyota LandCruiser 300 (2023)
+* Toyota RAV4 (2022)
 
-#### **Audi**
-* AUDI Q5 (2017, 2018, 2019, 2020 models) (**partial support**)
+</details>
 
-#### **Subaru**
+<details>
+<summary><strong>Audi</strong> (1 model)</summary>
+
+* Audi Q5 (2017, 2018, 2019, 2020 models) (**partial support**)
+
+</details>
+
+<details>
+<summary><strong>Subaru</strong> (2 models)</summary>
+
 * Subaru Impreza (2022) (Hatch + Sedan models)
 * Subaru Outback (2023)
 
-#### **Ford**
+</details>
+
+<details>
+<summary><strong>Ford</strong> (2 models)</summary>
+
 * Ford Ranger (2020, 2022 models)
 * Ford Everest Next-Gen (2023)
 
-#### **IZUZU**
-* IZUZU D-MAX Dual Cab (2023)
+</details>
 
-#### **Mitsubishi**
+<details>
+<summary><strong>Isuzu</strong> (1 model)</summary>
+
+* Isuzu D-MAX Dual Cab (2023)
+
+</details>
+
+<details>
+<summary><strong>Mitsubishi</strong> (1 model)</summary>
+
 * Mitsubishi Triton MV Double Cab (2024)
 
-#### **Kia**
-* Kia Carniaval KA4 (2023)
+</details>
 
-#### **Hyundai**
+<details>
+<summary><strong>Kia</strong> (1 model)</summary>
+
+* Kia Carnival KA4 (2023)
+
+</details>
+
+<details>
+<summary><strong>Hyundai</strong> (1 model)</summary>
+
 * Hyundai i30 PD Hatch (2023)
 
-#### **MINI**
+</details>
+
+<details>
+<summary><strong>MINI</strong> (1 model)</summary>
+
 * MINI Cooper S 3-Door F56 (2022)
 
-#### **Suzuki**
-* Suzuki Jimny 3-Door 2023
+</details>
 
-#### **Holden**
+<details>
+<summary><strong>Suzuki</strong> (1 model)</summary>
+
+* Suzuki Jimny 3-Door (2023)
+
+</details>
+
+<details>
+<summary><strong>Holden</strong> (1 model)</summary>
+
 * Holden Commodore (2017)
 
-#### **Voltswagen**
-* Voltswagen Golf GTI MK7.5 (2019)
+</details>
 
-#### **BYD**
+<details>
+<summary><strong>Volkswagen</strong> (1 model)</summary>
+
+* Volkswagen Golf GTI MK7.5 (2019)
+
+</details>
+
+<details>
+<summary><strong>BYD</strong> (1 model)</summary>
+
 * BYD Shark 6 (2025)
 
-#### **Mazda**
+</details>
+
+<details>
+<summary><strong>Mazda</strong> (1 model)</summary>
+
 * Mazda CX-5 (2022)
+
+</details>
 
 the 2017–2020 Audi Q5, the 2022 Subaru Impreza hatch and sedan, HiLux, Ranger, RAV4, CX-5, Corolla Hatch and Prado. Choose the variant and exterior colour before saving. The same picker is available during onboarding. [Models and specification sources](Documentation/Vehicle-catalogue.md)
 
