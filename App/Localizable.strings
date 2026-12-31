@@ -1,0 +1,1981 @@
+/*
+  Localizable.strings — FuelTrax Master Text & Copy File
+  ======================================================
+  Every user-facing text string in FuelTrax lives here, grouped by screen.
+
+  HOW TO EDIT:
+  - Each line has the format:  "Original Key" = "Displayed Text";
+  - ONLY edit the text on the RIGHT side of the '=' sign.
+  - Keep the left side (the key) unchanged so SwiftUI matches it automatically.
+  - Keep the quotes "..." and the trailing semicolon ; intact.
+  - Rebuild & install the app and your new text appears everywhere immediately.
+*/
+
+// ============================================================================
+// MARK: - 1. App Shell, Tabs & Launch Screen (23 strings)
+// ============================================================================
+
+/* Label / text display — Used in: FuelLaunchPresentation.swift */
+"0.00 L" = "0.00 L";
+
+/* Label / text display — Used in: FuelLaunchPresentation.swift */
+"1.89 $/L" = "1.89 $/L";
+
+/* Label / text display — Used in: FuelLaunchPresentation.swift, GarageView.swift, VehicleForm.swift, TripDetail.swift */
+"Fuel" = "Fuel";
+
+/* Label / text display — Used in: FuelLaunchPresentation.swift */
+"Trax" = "Trax";
+
+/* Option / tab / category label — Used in: FuelRuntime.swift */
+"Feed" = "Feed";
+
+/* Option / tab / category label — Used in: FuelRuntime.swift */
+"Socials" = "Socials";
+
+/* Option / tab / category label — Used in: FuelRuntime.swift */
+"ShareDrive" = "ShareDrive";
+
+/* Option / tab / category label — Used in: FuelRuntime.swift, FuelTraxApp.swift, FillUpHistoryView.swift */
+"History" = "History";
+
+/* Label / text display — Used in: FuelTraxApp.swift */
+"CARPLAY WIDGET PREVIEW" = "CARPLAY WIDGET PREVIEW";
+
+/* Label / text display — Used in: FuelTraxApp.swift */
+"Log a fill-up?" = "Log a fill-up?";
+
+/* Label / text display — Used in: FuelTraxApp.swift, FillUpForm.swift */
+"We've detected a possible fuel fill-up here." = "We've detected a possible fuel fill-up here.";
+
+/* Label / text display — Used in: FuelTraxApp.swift */
+"Continue on iPhone" = "Continue on iPhone";
+
+/* Label / text display — Used in: FuelTraxApp.swift, FillUpForm.swift */
+"All good!" = "All good!";
+
+/* Button label — Used in: FuelTraxApp.swift, AppThemeView.swift, FillUpForm.swift */
+"OK" = "OK";
+
+/* Button label — Used in: FuelTraxApp.swift, GarageView.swift, VehicleForm.swift, NearbyFuelStationsView.swift... */
+"Cancel" = "Cancel";
+
+/* Button label — Used in: FuelTraxApp.swift, TodayView.swift */
+"Exit demo" = "Exit demo";
+
+/* Icon + text label — Used in: FuelTraxApp.swift, TodayView.swift */
+"Today" = "Today";
+
+/* Icon + text label — Used in: FuelTraxApp.swift, NearbyFuelStationsView.swift */
+"Fuel Map" = "Fuel Map";
+
+/* Icon + text label — Used in: FuelTraxApp.swift, GarageView.swift */
+"Garage" = "Garage";
+
+/* Icon + text label — Used in: FuelTraxApp.swift */
+"Simulate Servo Stop" = "Simulate Servo Stop";
+
+/* Picker label — Used in: FuelTraxApp.swift */
+"History section" = "History section";
+
+/* Navigation bar title — Used in: FuelTraxApp.swift, ReportStyle.swift */
+"Choose a vehicle" = "Choose a vehicle";
+
+/* Alert dialog title — Used in: FuelTraxApp.swift */
+"Garage storage" = "Garage storage";
+
+// ============================================================================
+// MARK: - 2. Today (Home Screen) (31 strings)
+// ============================================================================
+
+/* Label / text display — Used in: TodayView.swift */
+"Assign after drive" = "Assign after drive";
+
+/* Label / text display — Used in: TodayView.swift */
+"Back to today" = "Back to today";
+
+/* Label / text display — Used in: TodayView.swift */
+"Receipt or manual" = "Receipt or manual";
+
+/* Label / text display — Used in: TodayView.swift */
+"Last Trip" = "Last Trip";
+
+/* Label / text display — Used in: TodayView.swift */
+"Add a Trip" = "Add a Trip";
+
+/* Label / text display — Used in: TodayView.swift */
+"Log a past drive" = "Log a past drive";
+
+/* Label / text display — Used in: TodayView.swift */
+"This week" = "This week";
+
+/* Label / text display — Used in: TodayView.swift, ReportsView.swift */
+"Reports" = "Reports";
+
+/* Label / text display — Used in: TodayView.swift */
+"Recent trips" = "Recent trips";
+
+/* Label / text display — Used in: TodayView.swift */
+"No trips yet" = "No trips yet";
+
+/* Label / text display — Used in: TodayView.swift */
+"Your completed drives will appear here." = "Your completed drives will appear here.";
+
+/* Label / text display — Used in: TodayView.swift */
+"LIVE TRIP" = "LIVE TRIP";
+
+/* Label / text display — Used in: TodayView.swift, TripSplitView.swift */
+"Open" = "Open";
+
+/* Label / text display — Used in: TodayView.swift */
+"No vehicle\nselected" = "No vehicle\nselected";
+
+/* Label / text display — Used in: TodayView.swift */
+"Where are you driving?" = "Where are you driving?";
+
+/* Label / text display — Used in: TodayView.swift */
+"BEST VALUE" = "BEST VALUE";
+
+/* Label / text display — Used in: TodayView.swift */
+"Finding nearby prices…" = "Finding nearby prices…";
+
+/* Label / text display — Used in: TodayView.swift */
+"Nearby Fuel" = "Nearby Fuel";
+
+/* Label / text display — Used in: TodayView.swift */
+"View live pump prices" = "View live pump prices";
+
+/* Label / text display — Used in: TodayView.swift */
+"Open Map" = "Open Map";
+
+/* Label / text display — Used in: TodayView.swift */
+"kg" = "kg";
+
+/* Label / text display — Used in: TodayView.swift */
+"Use the limit for your exact vehicle, towbar and trailer setup. FuelTrax does not check legal towing limits." = "Use the limit for your exact vehicle, towbar and trailer setup. FuelTrax does not check legal towing limits.";
+
+/* Label / text display — Used in: TodayView.swift */
+"Choose the loaded trailer weight, including its contents. Towing adjusts the Automatic estimate for added load and an assumed trailer profile." = "Choose the loaded trailer weight, including its contents. Towing adjusts the Automatic estimate for added load and an assumed trailer profile.";
+
+/* Button label — Used in: TodayView.swift, TripsView.swift */
+"See all" = "See all";
+
+/* Button label — Used in: TodayView.swift, ToolsView.swift */
+"Add Vehicle" = "Add Vehicle";
+
+/* Button label — Used in: TodayView.swift */
+"Try Demo" = "Try Demo";
+
+/* Icon + text label — Used in: TodayView.swift, TripsView.swift */
+"Split fuel bill" = "Split fuel bill";
+
+/* Icon + text label — Used in: TodayView.swift */
+"Start Driving" = "Start Driving";
+
+/* Text input placeholder — Used in: TodayView.swift, DriveTools.swift */
+"Required" = "Required";
+
+/* Detail row label — Used in: TodayView.swift */
+"Rated braked tow limit" = "Rated braked tow limit";
+
+/* Dropdown menu label — Used in: TodayView.swift */
+"More Modes" = "More Modes";
+
+// ============================================================================
+// MARK: - 3. Fuel Map & Turn-by-Turn Navigation (31 strings)
+// ============================================================================
+
+/* Label / text display — Used in: FuelStationNavigationView.swift */
+"Calculating route..." = "Calculating route...";
+
+/* Label / text display — Used in: FuelStationNavigationView.swift */
+"End" = "End";
+
+/* Icon + text label — Used in: FuelStationNavigationView.swift */
+"Arrived — Log Fill-Up" = "Arrived — Log Fill-Up";
+
+/* Icon + text label — Used in: FuelStationNavigationView.swift */
+"Start Trip" = "Start Trip";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Which car would you like to start the destination in?" = "Which car would you like to start the destination in?";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Search this area" = "Search this area";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"List" = "List";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Loading nearby fuel stations..." = "Loading nearby fuel stations...";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Best Value" = "Best Value";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Calculating..." = "Calculating...";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Nearby Stations" = "Nearby Stations";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Map" = "Map";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Cheapest" = "Cheapest";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Show on map" = "Show on map";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"P" = "P";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Available" = "Available";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"No confirmed fuel prices reported for this station." = "No confirmed fuel prices reported for this station.";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"FuelTrax Turn-by-turn" = "FuelTrax Turn-by-turn";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Apple Maps Preview" = "Apple Maps Preview";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Loading Apple Maps imagery..." = "Loading Apple Maps imagery...";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Street imagery unavailable for this location." = "Street imagery unavailable for this location.";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"Unchanged" = "Unchanged";
+
+/* Label / text display — Used in: NearbyFuelStationsView.swift */
+"No recent price history available for this grade." = "No recent price history available for this grade.";
+
+/* Button label — Used in: NearbyFuelStationsView.swift */
+"Melbourne" = "Melbourne";
+
+/* Icon + text label — Used in: NearbyFuelStationsView.swift */
+"Best Value Nearby" = "Best Value Nearby";
+
+/* Icon + text label — Used in: NearbyFuelStationsView.swift */
+"Cheapest in View" = "Cheapest in View";
+
+/* Icon + text label — Used in: NearbyFuelStationsView.swift, TodayView.swift, TripsView.swift, FillUpHistoryView.swift */
+"Log Fill-Up" = "Log Fill-Up";
+
+/* Icon + text label — Used in: NearbyFuelStationsView.swift */
+"Directions" = "Directions";
+
+/* Picker label — Used in: NearbyFuelStationsView.swift */
+"Sort by" = "Sort by";
+
+/* Empty state title — Used in: NearbyFuelStationsView.swift */
+"No Fuel Stations Found" = "No Fuel Stations Found";
+
+/* Option / tab / category label — Used in: NearbyFuelStationsView.swift */
+"Nearest" = "Nearest";
+
+// ============================================================================
+// MARK: - 4. Socials & ShareDrive (44 strings)
+// ============================================================================
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Profile" = "Profile";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"FuelTrax Socials" = "FuelTrax Socials";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Share drives, comment & cruise with ShareDrive" = "Share drives, comment & cruise with ShareDrive";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Create Account" = "Create Account";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Log In" = "Log In";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"See More" = "See More";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"PROFILE" = "PROFILE";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Comments" = "Comments";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"No comments yet" = "No comments yet";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Be the first to say something!" = "Be the first to say something!";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"+ FOLLOW" = "+ FOLLOW";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Double-tap to like · Triple-tap to reply" = "Double-tap to like · Triple-tap to reply";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Post something" = "Post something";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Share a drive update, fuel tip, or road trip..." = "Share a drive update, fuel tip, or road trip...";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Attach a recent drive (optional)" = "Attach a recent drive (optional)";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"ACTIVITY" = "ACTIVITY";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Leave" = "Leave";
+
+/* Label / text display — Used in: SocialsViews.swift, TodayView.swift, TripsView.swift */
+"Add" = "Add";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"FUEL COST" = "FUEL COST";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Your live spend" = "Your live spend";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"CONVOY" = "CONVOY";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"Join my FuelTrax ShareDrive" = "Join my FuelTrax ShareDrive";
+
+/* Label / text display — Used in: SocialsViews.swift */
+"No shared posts yet." = "No shared posts yet.";
+
+/* Button label — Used in: SocialsViews.swift */
+"Reply" = "Reply";
+
+/* Button label — Used in: SocialsViews.swift, TripsView.swift */
+"Share" = "Share";
+
+/* Button label — Used in: SocialsViews.swift */
+"Sign Out" = "Sign Out";
+
+/* Icon + text label — Used in: SocialsViews.swift */
+"Invite / QR" = "Invite / QR";
+
+/* Icon + text label — Used in: SocialsViews.swift */
+"Split Bill" = "Split Bill";
+
+/* Icon + text label — Used in: SocialsViews.swift */
+"AirDrop / Share Invite" = "AirDrop / Share Invite";
+
+/* Icon + text label — Used in: SocialsViews.swift */
+"Added" = "Added";
+
+/* List section header — Used in: SocialsViews.swift */
+"Scan QR or AirDrop" = "Scan QR or AirDrop";
+
+/* List section header — Used in: SocialsViews.swift */
+"Invite Friends (up to 4)" = "Invite Friends (up to 4)";
+
+/* List section header — Used in: SocialsViews.swift */
+"Recent Activity" = "Recent Activity";
+
+/* List section header — Used in: SocialsViews.swift */
+"Account" = "Account";
+
+/* Picker label — Used in: SocialsViews.swift */
+"Account Mode" = "Account Mode";
+
+/* Text input placeholder — Used in: SocialsViews.swift */
+"Write a comment..." = "Write a comment...";
+
+/* Detail row label — Used in: SocialsViews.swift, TripSplitView.swift */
+"Name" = "Name";
+
+/* Detail row label — Used in: SocialsViews.swift */
+"Email" = "Email";
+
+/* Detail row label — Used in: SocialsViews.swift */
+"Backend" = "Backend";
+
+/* Navigation bar title — Used in: SocialsViews.swift */
+"Add to ShareDrive" = "Add to ShareDrive";
+
+/* Navigation bar title — Used in: SocialsViews.swift */
+"Find Friends" = "Find Friends";
+
+/* Navigation bar title — Used in: SocialsViews.swift */
+"Manage Friends" = "Manage Friends";
+
+/* Navigation bar title — Used in: SocialsViews.swift */
+"Settings & Privacy" = "Settings & Privacy";
+
+/* Navigation bar title — Used in: SocialsViews.swift */
+"Post Details" = "Post Details";
+
+// ============================================================================
+// MARK: - 5. Split Fuel Bill & Balances (75 strings)
+// ============================================================================
+
+/* Label / text display — Used in: TripSplitView.swift */
+"FUELTRAX SPLIT" = "FUELTRAX SPLIT";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"PAID" = "PAID";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"SETTLED" = "SETTLED";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Split this drive" = "Split this drive";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Split" = "Split";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Settle All" = "Settle All";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Modes · Extras · Perks · PayID" = "Modes · Extras · Perks · PayID";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Reuse this group in 1 tap on future drives." = "Reuse this group in 1 tap on future drives.";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"TOTAL TO SPLIT" = "TOTAL TO SPLIT";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"PAID BY" = "PAID BY";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Fuel ($)" = "Fuel ($)";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"×2" = "×2";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Return" = "Return";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Extras" = "Extras";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Split between" = "Split between";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Extras & Tolls" = "Extras & Tolls";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Everyone pays" = "Everyone pays";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Tap a name for options" = "Tap a name for options";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Tap someone above to start splitting this drive." = "Tap someone above to start splitting this drive.";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Settlement summary" = "Settlement summary";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Include my PayID / BSB" = "Include my PayID / BSB";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Post split recap to Socials" = "Post split recap to Socials";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Settle" = "Settle";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Balances" = "Balances";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"All settled up!" = "All settled up!";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"No unsettled fuel splits with anyone right now." = "No unsettled fuel splits with anyone right now.";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Settle up" = "Settle up";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Split drives" = "Split drives";
+
+/* Label / text display — Used in: TripSplitView.swift */
+"Split Combined" = "Split Combined";
+
+/* Button label — Used in: TripSplitView.swift */
+"Undo" = "Undo";
+
+/* Button label — Used in: TripSplitView.swift, FillUpHistoryView.swift */
+"Delete" = "Delete";
+
+/* Button label — Used in: TripSplitView.swift */
+"Save as Default Carpool" = "Save as Default Carpool";
+
+/* Button label — Used in: TripSplitView.swift */
+"Save Crew" = "Save Crew";
+
+/* Button label — Used in: TripSplitView.swift */
+"Auto-balance" = "Auto-balance";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"Settled" = "Settled";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"Record Partial Payment..." = "Record Partial Payment...";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"Copy Reminder & PayID" = "Copy Reminder & PayID";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"Text" = "Text";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"Card" = "Card";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"Remove from Split" = "Remove from Split";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"Combine" = "Combine";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"PayID" = "PayID";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"CSV" = "CSV";
+
+/* Icon + text label — Used in: TripSplitView.swift */
+"Simplified Debts" = "Simplified Debts";
+
+/* List section header — Used in: TripSplitView.swift */
+"Payment method" = "Payment method";
+
+/* List section header — Used in: TripSplitView.swift */
+"PayID (Phone or Email)" = "PayID (Phone or Email)";
+
+/* List section header — Used in: TripSplitView.swift */
+"Bank Transfer (Optional)" = "Bank Transfer (Optional)";
+
+/* List section header — Used in: TripSplitView.swift */
+"Drive history" = "Drive history";
+
+/* List section header — Used in: TripSplitView.swift */
+"Select drives to bundle into one bill" = "Select drives to bundle into one bill";
+
+/* Toggle setting label — Used in: TripSplitView.swift */
+"Auto-include in shared splits & reminders" = "Auto-include in shared splits & reminders";
+
+/* Picker label — Used in: TripSplitView.swift */
+"Method" = "Method";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"Crew name (e.g. Work Carpool)" = "Crew name (e.g. Work Carpool)";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"Drive title..." = "Drive title...";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"Add person (e.g. Sam, Mum)..." = "Add person (e.g. Sam, Mum)...";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"Item (e.g. CityLink Toll)" = "Item (e.g. CityLink Toll)";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"Note (e.g. Weekend trip to Torquay)..." = "Note (e.g. Weekend trip to Torquay)...";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"e.g. 0412 345 678" = "e.g. 0412 345 678";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"BSB (e.g. 063-000)" = "BSB (e.g. 063-000)";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"Account Number" = "Account Number";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"Account Name" = "Account Name";
+
+/* Text input placeholder — Used in: TripSplitView.swift */
+"Search drives or people..." = "Search drives or people...";
+
+/* Detail row label — Used in: TripSplitView.swift */
+"Remaining owed" = "Remaining owed";
+
+/* Detail row label — Used in: TripSplitView.swift */
+"Current balance" = "Current balance";
+
+/* Detail row label — Used in: TripSplitView.swift */
+"Shared drives" = "Shared drives";
+
+/* Detail row label — Used in: TripSplitView.swift */
+"Total fuel split together" = "Total fuel split together";
+
+/* Navigation bar title — Used in: TripSplitView.swift */
+"Split Fuel Bill" = "Split Fuel Bill";
+
+/* Navigation bar title — Used in: TripSplitView.swift */
+"Record Payment" = "Record Payment";
+
+/* Navigation bar title — Used in: TripSplitView.swift */
+"Payment Details" = "Payment Details";
+
+/* Navigation bar title — Used in: TripSplitView.swift */
+"Splits & Balances" = "Splits & Balances";
+
+/* Navigation bar title — Used in: TripSplitView.swift */
+"Combine Drives" = "Combine Drives";
+
+/* Alert dialog title — Used in: TripSplitView.swift */
+"Rename Person" = "Rename Person";
+
+/* Alert dialog title — Used in: TripSplitView.swift */
+"Save Passenger Crew" = "Save Passenger Crew";
+
+/* Option / tab / category label — Used in: TripSplitView.swift */
+"All" = "All";
+
+/* Option / tab / category label — Used in: TripSplitView.swift */
+"You Paid" = "You Paid";
+
+/* Option / tab / category label — Used in: TripSplitView.swift */
+"You Owe" = "You Owe";
+
+// ============================================================================
+// MARK: - 6. History & Feed (37 strings)
+// ============================================================================
+
+/* Label / text display — Used in: TripsView.swift */
+"Needs review" = "Needs review";
+
+/* Label / text display — Used in: TripsView.swift */
+"Some drives have missing measurements. Totals use available data." = "Some drives have missing measurements. Totals use available data.";
+
+/* Label / text display — Used in: TripsView.swift */
+"All vehicles" = "All vehicles";
+
+/* Label / text display — Used in: TripsView.swift */
+"Through" = "Through";
+
+/* Label / text display — Used in: TripsView.swift */
+"Total Spend" = "Total Spend";
+
+/* Label / text display — Used in: TripsView.swift */
+"Avg Economy" = "Avg Economy";
+
+/* Label / text display — Used in: TripsView.swift, ReportsView.swift */
+"L/100" = "L/100";
+
+/* Label / text display — Used in: TripsView.swift */
+"Breakdown" = "Breakdown";
+
+/* Label / text display — Used in: TripsView.swift */
+"Vehicles & sources" = "Vehicles & sources";
+
+/* Label / text display — Used in: TripsView.swift */
+"Spend Timeline" = "Spend Timeline";
+
+/* Label / text display — Used in: TripsView.swift */
+"Tap any bar to filter drives below" = "Tap any bar to filter drives below";
+
+/* Label / text display — Used in: TripsView.swift */
+"No drives recorded in this period" = "No drives recorded in this period";
+
+/* Label / text display — Used in: TripsView.swift */
+"SPLIT YOUR SHAREDRIVE" = "SPLIT YOUR SHAREDRIVE";
+
+/* Label / text display — Used in: TripsView.swift */
+"Split Now" = "Split Now";
+
+/* Label / text display — Used in: TripsView.swift */
+"Dismiss" = "Dismiss";
+
+/* Label / text display — Used in: TripsView.swift */
+"SHAREDRIVE INVITE" = "SHAREDRIVE INVITE";
+
+/* Label / text display — Used in: TripsView.swift */
+"Join ShareDrive" = "Join ShareDrive";
+
+/* Label / text display — Used in: TripsView.swift */
+"Decline" = "Decline";
+
+/* Label / text display — Used in: TripsView.swift */
+"POSSIBLE FILL-UP DETECTED" = "POSSIBLE FILL-UP DETECTED";
+
+/* Label / text display — Used in: TripsView.swift */
+"Detected a fuel stop on your active drive." = "Detected a fuel stop on your active drive.";
+
+/* Label / text display — Used in: TripsView.swift */
+"Enter Total" = "Enter Total";
+
+/* Label / text display — Used in: TripsView.swift */
+"PENDING FILL-UP TO LOG" = "PENDING FILL-UP TO LOG";
+
+/* Label / text display — Used in: TripsView.swift */
+"Fix" = "Fix";
+
+/* Label / text display — Used in: TripsView.swift */
+"BIGGEST PRICE DROP NEAR YOU" = "BIGGEST PRICE DROP NEAR YOU";
+
+/* Label / text display — Used in: TripsView.swift */
+"Show on Map" = "Show on Map";
+
+/* Label / text display — Used in: TripsView.swift */
+"PERSONAL BEST" = "PERSONAL BEST";
+
+/* Label / text display — Used in: TripsView.swift */
+"Most Efficient Drive" = "Most Efficient Drive";
+
+/* Label / text display — Used in: TripsView.swift */
+"Your First Record Awaits" = "Your First Record Awaits";
+
+/* Label / text display — Used in: TripsView.swift */
+"Complete a drive of 5 km or more to unlock your efficiency personal best." = "Complete a drive of 5 km or more to unlock your efficiency personal best.";
+
+/* Label / text display — Used in: TripsView.swift */
+"Latest Drives" = "Latest Drives";
+
+/* Label / text display — Used in: TripsView.swift */
+"Full History" = "Full History";
+
+/* Label / text display — Used in: TripsView.swift */
+"Unassigned" = "Unassigned";
+
+/* Button label — Used in: TripsView.swift */
+"Show All" = "Show All";
+
+/* Button label — Used in: TripsView.swift */
+"Show all drives in period" = "Show all drives in period";
+
+/* Button label — Used in: TripsView.swift */
+"Log a Trip" = "Log a Trip";
+
+/* Picker label — Used in: TripsView.swift, ReportsView.swift */
+"Report period" = "Report period";
+
+/* Text input placeholder — Used in: TripsView.swift */
+"Search drives or tags…" = "Search drives or tags…";
+
+// ============================================================================
+// MARK: - 7. Trip Receipt & Details (49 strings)
+// ============================================================================
+
+/* Label / text display — Used in: ReceiptSummary.swift */
+"Fuel cost" = "Fuel cost";
+
+/* Label / text display — Used in: ReceiptSummary.swift, OnboardingFlow.swift, FillUpForm.swift */
+"FuelTrax" = "FuelTrax";
+
+/* Label / text display — Used in: TripDetail.swift */
+"Enter the litres used to calculate this drive’s fuel cost." = "Enter the litres used to calculate this drive’s fuel cost.";
+
+/* Label / text display — Used in: TripDetail.swift */
+"Edit & Details" = "Edit & Details";
+
+/* Label / text display — Used in: TripDetail.swift */
+"Measurements, stats, price, vehicle & calculation" = "Measurements, stats, price, vehicle & calculation";
+
+/* Label / text display — Used in: TripDetail.swift */
+"No driving pattern was recorded. Towing fuel uses a steady-speed assumption for the entered distance." = "No driving pattern was recorded. Towing fuel uses a steady-speed assumption for the entered distance.";
+
+/* Label / text display — Used in: TripDetail.swift */
+"The original vehicle’s reading is preserved below. This car uses its own estimate or your entered litres." = "The original vehicle’s reading is preserved below. This car uses its own estimate or your entered litres.";
+
+/* Label / text display — Used in: TripDetail.swift */
+"The distance without a fuel reading is uncertain. Enter total litres to complete the cost." = "The distance without a fuel reading is uncertain. Enter total litres to complete the cost.";
+
+/* Label / text display — Used in: TripDetail.swift */
+"Location was unavailable for part of this drive. The recorded distance may be incomplete. Enter the full distance or litres if you know them." = "Location was unavailable for part of this drive. The recorded distance may be incomplete. Enter the full distance or litres if you know them.";
+
+/* Label / text display — Used in: TripDetail.swift */
+"This correction applies only to this trip." = "This correction applies only to this trip.";
+
+/* Label / text display — Used in: TripDetail.swift */
+"Choose vehicle" = "Choose vehicle";
+
+/* Label / text display — Used in: TripDetail.swift */
+"Sensor readings from the original vehicle will be excluded from this car’s estimate." = "Sensor readings from the original vehicle will be excluded from this car’s estimate.";
+
+/* Button label — Used in: TripDetail.swift */
+"Save changes" = "Save changes";
+
+/* Button label — Used in: TripDetail.swift */
+"Confirm this drive" = "Confirm this drive";
+
+/* Button label — Used in: TripDetail.swift */
+"Delete trip" = "Delete trip";
+
+/* Button label — Used in: TripDetail.swift */
+"Undo distance override" = "Undo distance override";
+
+/* Button label — Used in: TripDetail.swift */
+"Undo litres override" = "Undo litres override";
+
+/* Button label — Used in: TripDetail.swift */
+"Confirm assignment" = "Confirm assignment";
+
+/* Icon + text label — Used in: TripDetail.swift */
+"Expand map" = "Expand map";
+
+/* Icon + text label — Used in: TripDetail.swift */
+"Share receipt" = "Share receipt";
+
+/* List section header — Used in: TripDetail.swift */
+"Enter fuel used" = "Enter fuel used";
+
+/* List section header — Used in: TripDetail.swift */
+"Saved route" = "Saved route";
+
+/* List section header — Used in: TripDetail.swift */
+"Trip statistics" = "Trip statistics";
+
+/* List section header — Used in: TripDetail.swift */
+"Trip measurements" = "Trip measurements";
+
+/* List section header — Used in: TripDetail.swift */
+"Trip actions" = "Trip actions";
+
+/* List section header — Used in: TripDetail.swift */
+"Review change" = "Review change";
+
+/* Picker label — Used in: TripDetail.swift */
+"Assign to" = "Assign to";
+
+/* Text input placeholder — Used in: TripDetail.swift, TripsView.swift */
+"Optional" = "Optional";
+
+/* Detail row label — Used in: TripDetail.swift, TripsView.swift */
+"Trip tag" = "Trip tag";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Assign vehicle" = "Assign vehicle";
+
+/* Detail row label — Used in: TripDetail.swift, TripsView.swift */
+"Distance" = "Distance";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Vehicle fuel" = "Vehicle fuel";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Entered fuel" = "Entered fuel";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Recorded vehicle" = "Recorded vehicle";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Distance source" = "Distance source";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Fuel source" = "Fuel source";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Driving mode" = "Driving mode";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Saved average" = "Saved average";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Driving pattern used" = "Driving pattern used";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Estimated portion" = "Estimated portion";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Estimated idling" = "Estimated idling";
+
+/* Detail row label — Used in: TripDetail.swift */
+"Previous cost" = "Previous cost";
+
+/* Detail row label — Used in: TripDetail.swift */
+"New cost" = "New cost";
+
+/* Expandable group title — Used in: TripDetail.swift */
+"Calculation details" = "Calculation details";
+
+/* Expandable group title — Used in: TripDetail.swift */
+"Original measurements" = "Original measurements";
+
+/* Empty state title — Used in: TripDetail.swift */
+"Trip unavailable" = "Trip unavailable";
+
+/* Navigation bar title — Used in: TripDetail.swift */
+"Trip receipt" = "Trip receipt";
+
+/* Navigation bar title — Used in: TripDetail.swift */
+"Trip price" = "Trip price";
+
+/* Confirmation dialog title — Used in: TripDetail.swift */
+"Delete this trip from your history?" = "Delete this trip from your history?";
+
+// ============================================================================
+// MARK: - 8. Fill-Up Log, Reports & Tools (72 strings)
+// ============================================================================
+
+/* Label / text display — Used in: DriveTools.swift */
+"Choose a car and enter the distance you plan to drive. The estimate uses its saved fuel average and pump price." = "Choose a car and enter the distance you plan to drive. The estimate uses its saved fuel average and pump price.";
+
+/* Label / text display — Used in: DriveTools.swift */
+"Choose a car or the whole garage, then set a monthly fuel limit to follow your spending." = "Choose a car or the whole garage, then set a monthly fuel limit to follow your spending.";
+
+/* Label / text display — Used in: DriveTools.swift */
+"This limit applies each calendar month to the selected vehicle or household." = "This limit applies each calendar month to the selected vehicle or household.";
+
+/* Label / text display — Used in: DriveTools.swift */
+"Give repeated journeys the same trip tag to compare their average fuel costs." = "Give repeated journeys the same trip tag to compare their average fuel costs.";
+
+/* Label / text display — Used in: DriveTools.swift */
+"Give two or more trips the same tag in their trip receipts." = "Give two or more trips the same tag in their trip receipts.";
+
+/* Label / text display — Used in: DriveTools.swift */
+"Choose a car to measure its fuel average between two full tanks with odometer readings." = "Choose a car to measure its fuel average between two full tanks with odometer readings.";
+
+/* Label / text display — Used in: DriveTools.swift */
+"This also adjusts your saved city and freeway averages by the same proportion. Earlier trips keep their original estimates." = "This also adjusts your saved city and freeway averages by the same proportion. Earlier trips keep their original estimates.";
+
+/* Label / text display — Used in: DriveTools.swift */
+"Automatic drives will use this measured average as their baseline. Earlier trips keep their original estimates." = "Automatic drives will use this measured average as their baseline. Earlier trips keep their original estimates.";
+
+/* Label / text display — Used in: DriveTools.swift */
+"Log two full tanks with odometer readings. Record the litres at each fill-up between them, including the final full tank." = "Log two full tanks with odometer readings. Record the litres at each fill-up between them, including the final full tank.";
+
+/* Button label — Used in: DriveTools.swift */
+"Save budget" = "Save budget";
+
+/* Button label — Used in: DriveTools.swift */
+"Remove budget" = "Remove budget";
+
+/* List section header — Used in: DriveTools.swift */
+"Journey" = "Journey";
+
+/* List section header — Used in: DriveTools.swift */
+"Estimated cost" = "Estimated cost";
+
+/* List section header — Used in: DriveTools.swift */
+"Vehicle settings" = "Vehicle settings";
+
+/* List section header — Used in: DriveTools.swift */
+"Starting full tank" = "Starting full tank";
+
+/* List section header — Used in: DriveTools.swift */
+"Fill-ups in this interval" = "Fill-ups in this interval";
+
+/* Picker label — Used in: DriveTools.swift */
+"Full-to-full interval" = "Full-to-full interval";
+
+/* Text input placeholder — Used in: DriveTools.swift */
+"Amount" = "Amount";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Distance (km)" = "Distance (km)";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Fuel needed" = "Fuel needed";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Pump price" = "Pump price";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Monthly limit (AUD)" = "Monthly limit (AUD)";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Known trip spend" = "Known trip spend";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Monthly limit" = "Monthly limit";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Average priced drive" = "Average priced drive";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Measured average" = "Measured average";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Current setting" = "Current setting";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Closing odometer" = "Closing odometer";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Distance driven" = "Distance driven";
+
+/* Detail row label — Used in: DriveTools.swift */
+"Fuel added" = "Fuel added";
+
+/* Empty state title — Used in: DriveTools.swift */
+"No repeated routes" = "No repeated routes";
+
+/* Empty state title — Used in: DriveTools.swift */
+"Two full tanks needed" = "Two full tanks needed";
+
+/* Navigation bar title — Used in: DriveTools.swift, ToolsView.swift */
+"Commute Comparison" = "Commute Comparison";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Choose either **Total paid** or **L filled up**" = "Choose either **Total paid** or **L filled up**";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Editing Pump Price (c/L)" = "Editing Pump Price (c/L)";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Pump Price · Tap to edit" = "Pump Price · Tap to edit";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Auto-fill total, litres & price" = "Auto-fill total, litres & price";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Scan" = "Scan";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Loading nearby stations…" = "Loading nearby stations…";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Tap a station price pin to apply it" = "Tap a station price pin to apply it";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Recording" = "Recording";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Distance pending" = "Distance pending";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Approve fill-up?" = "Approve fill-up?";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Enter total price or L filled-up" = "Enter total price or L filled-up";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"A$" = "A$";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Enter the pump price below to calculate your fill-up." = "Enter the pump price below to calculate your fill-up.";
+
+/* Label / text display — Used in: FillUpForm.swift */
+"Grade" = "Grade";
+
+/* Button label — Used in: FillUpForm.swift */
+"Scan with Camera" = "Scan with Camera";
+
+/* Button label — Used in: FillUpForm.swift */
+"Choose Receipt Photo" = "Choose Receipt Photo";
+
+/* Icon + text label — Used in: FillUpForm.swift */
+"Change fuel grade" = "Change fuel grade";
+
+/* Icon + text label — Used in: FillUpForm.swift */
+"Approve and enter later" = "Approve and enter later";
+
+/* Icon + text label — Used in: FillUpForm.swift */
+"Save fill-up" = "Save fill-up";
+
+/* Navigation bar title — Used in: FillUpForm.swift */
+"Pick Fuel Station" = "Pick Fuel Station";
+
+/* Alert dialog title — Used in: FillUpForm.swift */
+"Couldn’t save this fill-up" = "Couldn’t save this fill-up";
+
+/* Confirmation dialog title — Used in: FillUpForm.swift */
+"Scan Fuel Receipt" = "Scan Fuel Receipt";
+
+/* Option / tab / category label — Used in: FillUpForm.swift */
+"Total paid" = "Total paid";
+
+/* Option / tab / category label — Used in: FillUpForm.swift */
+"L filled up" = "L filled up";
+
+/* Label / text display — Used in: ReportsView.swift */
+"Detailed Breakdown" = "Detailed Breakdown";
+
+/* Label / text display — Used in: ReportsView.swift */
+"From" = "From";
+
+/* Label / text display — Used in: ReportsView.swift */
+"Weighted Avg" = "Weighted Avg";
+
+/* Label / text display — Used in: ReportsView.swift */
+"Measured drives" = "Measured drives";
+
+/* Label / text display — Used in: ReportsView.swift */
+"Cost / 100 km" = "Cost / 100 km";
+
+/* Label / text display — Used in: ReportsView.swift */
+"Measurement Coverage" = "Measurement Coverage";
+
+/* Label / text display — Used in: ReportsView.swift */
+"Vehicle Comparison" = "Vehicle Comparison";
+
+/* Label / text display — Used in: ReportsView.swift */
+"Fuel Sources" = "Fuel Sources";
+
+/* Label / text display — Used in: ReportsView.swift */
+"Distance Sources" = "Distance Sources";
+
+/* Icon + text label — Used in: ReportsView.swift */
+"Some trips have missing measurements. Totals use available data." = "Some trips have missing measurements. Totals use available data.";
+
+/* Icon + text label — Used in: ReportsView.swift */
+"Export report as CSV" = "Export report as CSV";
+
+/* Label / text display — Used in: ToolsView.swift */
+"Choose your car to pair a compatible adapter and check which fuel readings it can supply." = "Choose your car to pair a compatible adapter and check which fuel readings it can supply.";
+
+/* Label / text display — Used in: ToolsView.swift */
+"Choose Pair Dongle in fuel settings." = "Choose Pair Dongle in fuel settings.";
+
+/* Navigation bar title — Used in: ToolsView.swift */
+"Dongle Tools" = "Dongle Tools";
+
+/* Option / tab / category label — Used in: ToolsView.swift */
+"Receipt Scanner" = "Receipt Scanner";
+
+// ============================================================================
+// MARK: - 9. Live Driving Mode (34 strings)
+// ============================================================================
+
+/* Label / text display — Used in: DrivingMode.swift, FuelTraxApp.swift, TripsView.swift */
+"Trip cost" = "Trip cost";
+
+/* Label / text display — Used in: DrivingMode.swift */
+"This drive" = "This drive";
+
+/* Label / text display — Used in: DrivingMode.swift */
+"Road blend" = "Road blend";
+
+/* Label / text display — Used in: DrivingMode.swift */
+"Latest moving segment" = "Latest moving segment";
+
+/* Label / text display — Used in: DrivingMode.swift */
+"This car has one saved fuel average, so the road blend currently uses the same rate for both road types." = "This car has one saved fuel average, so the road blend currently uses the same rate for both road types.";
+
+/* Label / text display — Used in: DrivingMode.swift */
+"The calculation starts with the first valid moving GPS segment." = "The calculation starts with the first valid moving GPS segment.";
+
+/* Label / text display — Used in: DrivingMode.swift */
+"The values above are modelled fuel. Vehicle readings take priority in the displayed total." = "The values above are modelled fuel. Vehicle readings take priority in the displayed total.";
+
+/* Label / text display — Used in: DrivingMode.swift */
+"— km" = "— km";
+
+/* Button label — Used in: DrivingMode.swift, SocialsViews.swift, TodayView.swift, TripDetail.swift... */
+"Done" = "Done";
+
+/* Icon + text label — Used in: DrivingMode.swift */
+"See live calculation" = "See live calculation";
+
+/* Icon + text label — Used in: DrivingMode.swift, TrackingViews.swift */
+"Stop Driving" = "Stop Driving";
+
+/* Icon + text label — Used in: DrivingMode.swift */
+"Stopped · idle fuel is updating" = "Stopped · idle fuel is updating";
+
+/* Icon + text label — Used in: DrivingMode.swift */
+"Waiting for a fresh GPS segment" = "Waiting for a fresh GPS segment";
+
+/* Icon + text label — Used in: DrivingMode.swift */
+"GPS or sensor coverage has a gap. The estimate may be less precise." = "GPS or sensor coverage has a gap. The estimate may be less precise.";
+
+/* List section header — Used in: DrivingMode.swift */
+"Live inputs" = "Live inputs";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Fuel used" = "Fuel used";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Estimate" = "Estimate";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Modelled distance" = "Modelled distance";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Speed" = "Speed";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Acceleration" = "Acceleration";
+
+/* Detail row label — Used in: DrivingMode.swift, GarageView.swift, CarAndPriceSetup.swift, DriveTools.swift */
+"Fuel average" = "Fuel average";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"City average" = "City average";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Freeway average" = "Freeway average";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Acceleration added" = "Acceleration added";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"High-speed load" = "High-speed load";
+
+/* Detail row label — Used in: DrivingMode.swift, TodayView.swift, TripDetail.swift */
+"Trailer weight" = "Trailer weight";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Vehicle baseline" = "Vehicle baseline";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"High speed" = "High speed";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Trailer load" = "Trailer load";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Idling" = "Idling";
+
+/* Detail row label — Used in: DrivingMode.swift */
+"Average-rate fallback" = "Average-rate fallback";
+
+/* Empty state title — Used in: DrivingMode.swift */
+"Waiting for movement" = "Waiting for movement";
+
+/* Empty state title — Used in: DrivingMode.swift */
+"Drive ended" = "Drive ended";
+
+/* Navigation bar title — Used in: DrivingMode.swift */
+"Live fuel estimate" = "Live fuel estimate";
+
+// ============================================================================
+// MARK: - 10. Garage, Vehicles, Alerts & Settings (153 strings)
+// ============================================================================
+
+/* Label / text display — Used in: Alerts.swift */
+"Notification settings belong to your real garage." = "Notification settings belong to your real garage.";
+
+/* Label / text display — Used in: Alerts.swift */
+"Notifications are off" = "Notifications are off";
+
+/* Label / text display — Used in: Alerts.swift */
+"Tap to allow notifications in iPhone Settings" = "Tap to allow notifications in iPhone Settings";
+
+/* Label / text display — Used in: Alerts.swift */
+"Summary time" = "Summary time";
+
+/* Label / text display — Used in: Alerts.swift, GarageView.swift, ToolsView.swift */
+"Vehicles" = "Vehicles";
+
+/* Navigation bar title — Used in: Alerts.swift, GarageView.swift */
+"Notifications" = "Notifications";
+
+/* Subtitle description — Used in: Alerts.swift */
+"Detect fill-ups when CarPlay reconnects near a servo" = "Detect fill-ups when CarPlay reconnects near a servo";
+
+/* Subtitle description — Used in: Alerts.swift */
+"Summary banner after each drive finishes" = "Summary banner after each drive finishes";
+
+/* Subtitle description — Used in: Alerts.swift */
+"Daily fuel spend recap on days you drove" = "Daily fuel spend recap on days you drove";
+
+/* Label / text display — Used in: AppThemeView.swift */
+"Home Screen Icon" = "Home Screen Icon";
+
+/* Label / text display — Used in: AppThemeView.swift */
+"Choose the icon style shown on your iPhone Home Screen." = "Choose the icon style shown on your iPhone Home Screen.";
+
+/* Label / text display — Used in: AppThemeView.swift */
+"Changing the Home Screen icon is unavailable on this device." = "Changing the Home Screen icon is unavailable on this device.";
+
+/* Navigation bar title — Used in: AppThemeView.swift, GarageView.swift */
+"App Theme & Icons" = "App Theme & Icons";
+
+/* Alert dialog title — Used in: AppThemeView.swift */
+"Couldn’t change the app icon" = "Couldn’t change the app icon";
+
+/* Label / text display — Used in: GarageView.swift */
+"Add your first vehicle" = "Add your first vehicle";
+
+/* Label / text display — Used in: GarageView.swift */
+"Estimate fuel use & costs automatically" = "Estimate fuel use & costs automatically";
+
+/* Label / text display — Used in: GarageView.swift, VehicleForm.swift, CarAndPriceSetup.swift */
+"Add Car" = "Add Car";
+
+/* Label / text display — Used in: GarageView.swift */
+"Swipe ›" = "Swipe ›";
+
+/* Label / text display — Used in: GarageView.swift */
+"Driving & CarPlay" = "Driving & CarPlay";
+
+/* Label / text display — Used in: GarageView.swift */
+"Reset Sample Garage" = "Reset Sample Garage";
+
+/* Label / text display — Used in: GarageView.swift */
+"Data & Demo" = "Data & Demo";
+
+/* Label / text display — Used in: GarageView.swift */
+"In Shortcuts, set CarPlay → Connects to run FuelTrax’s Show Start Recommendation action immediately." = "In Shortcuts, set CarPlay → Connects to run FuelTrax’s Show Start Recommendation action immediately.";
+
+/* Label / text display — Used in: GarageView.swift */
+"FuelTrax stores all data locally on your iPhone. Export a backup before switching phones or reinstalling." = "FuelTrax stores all data locally on your iPhone. Export a backup before switching phones or reinstalling.";
+
+/* Label / text display — Used in: GarageView.swift */
+"Export Garage Backup" = "Export Garage Backup";
+
+/* Label / text display — Used in: GarageView.swift */
+"Import Garage Backup" = "Import Garage Backup";
+
+/* Label / text display — Used in: GarageView.swift */
+"Delete All Garage Data" = "Delete All Garage Data";
+
+/* Label / text display — Used in: GarageView.swift */
+"All existing vehicles, trips, and fill-ups in this garage will be replaced." = "All existing vehicles, trips, and fill-ups in this garage will be replaced.";
+
+/* Label / text display — Used in: GarageView.swift */
+"Apple CarPlay Automation" = "Apple CarPlay Automation";
+
+/* Label / text display — Used in: GarageView.swift */
+"Auto-start drives & detect fill-ups" = "Auto-start drives & detect fill-ups";
+
+/* Label / text display — Used in: GarageView.swift */
+"FuelTrax detects CarPlay disconnects during an active drive automatically, and suggests the local pump price if you reconnect within 10 minutes near a fuel station. Adding Shortcuts below also enables hands-free start reminders when you plug in." = "FuelTrax detects CarPlay disconnects during an active drive automatically, and suggests the local pump price if you reconnect within 10 minutes near a fuel station. Adding Shortcuts below also enables hands-free start reminders when you plug in.";
+
+/* Label / text display — Used in: GarageView.swift */
+"1. When CarPlay Connects" = "1. When CarPlay Connects";
+
+/* Label / text display — Used in: GarageView.swift */
+"2. When CarPlay Disconnects" = "2. When CarPlay Disconnects";
+
+/* Button label — Used in: GarageView.swift */
+"Reset sample garage" = "Reset sample garage";
+
+/* Button label — Used in: GarageView.swift, TripSplitView.swift, FillUpHistoryView.swift */
+"Edit" = "Edit";
+
+/* Button label — Used in: GarageView.swift */
+"Restore Backup" = "Restore Backup";
+
+/* Button label — Used in: GarageView.swift */
+"Delete Everything" = "Delete Everything";
+
+/* Icon + text label — Used in: GarageView.swift, TodayView.swift */
+"Driving vehicle" = "Driving vehicle";
+
+/* Icon + text label — Used in: GarageView.swift */
+"Open Shortcuts App" = "Open Shortcuts App";
+
+/* List section header — Used in: GarageView.swift */
+"Archived" = "Archived";
+
+/* List section header — Used in: GarageView.swift, ToolsView.swift */
+"Tools" = "Tools";
+
+/* List section header — Used in: GarageView.swift */
+"Appearance & Alerts" = "Appearance & Alerts";
+
+/* List section header — Used in: GarageView.swift */
+"Fuel settings" = "Fuel settings";
+
+/* List section header — Used in: GarageView.swift */
+"Drive settings" = "Drive settings";
+
+/* List section header — Used in: GarageView.swift */
+"Trip history" = "Trip history";
+
+/* Detail row label — Used in: GarageView.swift, VehicleForm.swift */
+"Model" = "Model";
+
+/* Detail row label — Used in: GarageView.swift */
+"City" = "City";
+
+/* Detail row label — Used in: GarageView.swift */
+"Highway/Freeway" = "Highway/Freeway";
+
+/* Detail row label — Used in: GarageView.swift */
+"Latest price" = "Latest price";
+
+/* Detail row label — Used in: GarageView.swift, VehicleForm.swift */
+"Fuel measurement" = "Fuel measurement";
+
+/* Detail row label — Used in: GarageView.swift */
+"Trips" = "Trips";
+
+/* Detail row label — Used in: GarageView.swift */
+"Recorded distance" = "Recorded distance";
+
+/* Navigation bar title — Used in: GarageView.swift */
+"Backup & Restore" = "Backup & Restore";
+
+/* Navigation bar title — Used in: GarageView.swift */
+"CarPlay & Shortcuts" = "CarPlay & Shortcuts";
+
+/* Confirmation dialog title — Used in: GarageView.swift */
+"Replace demo trips and fill-ups with fresh examples?" = "Replace demo trips and fill-ups with fresh examples?";
+
+/* Confirmation dialog title — Used in: GarageView.swift */
+"Replace this garage with the selected backup?" = "Replace this garage with the selected backup?";
+
+/* Confirmation dialog title — Used in: GarageView.swift */
+"Delete all vehicles, trips, and fill-ups?" = "Delete all vehicles, trips, and fill-ups?";
+
+/* Settings row title — Used in: GarageView.swift */
+"Tracking & Route Privacy" = "Tracking & Route Privacy";
+
+/* Subtitle description — Used in: GarageView.swift */
+"Automations & fill-up detection" = "Automations & fill-up detection";
+
+/* Subtitle description — Used in: GarageView.swift */
+"GPS, live map & route storage" = "GPS, live map & route storage";
+
+/* Subtitle description — Used in: GarageView.swift */
+"Home Screen icon style" = "Home Screen icon style";
+
+/* Subtitle description — Used in: GarageView.swift */
+"Fill-up prompts & drive reminders" = "Fill-up prompts & drive reminders";
+
+/* Subtitle description — Used in: GarageView.swift */
+"Export or import your garage" = "Export or import your garage";
+
+/* Option / tab / category label — Used in: GarageView.swift, DriveTools.swift, ToolsView.swift */
+"Trip Planner" = "Trip Planner";
+
+/* Option / tab / category label — Used in: GarageView.swift, DriveTools.swift, ToolsView.swift */
+"Fuel Budgets" = "Fuel Budgets";
+
+/* Option / tab / category label — Used in: GarageView.swift */
+"Commutes" = "Commutes";
+
+/* Option / tab / category label — Used in: GarageView.swift, DriveTools.swift, ToolsView.swift */
+"Learn My Car" = "Learn My Car";
+
+/* Option / tab / category label — Used in: GarageView.swift */
+"Scan Receipt" = "Scan Receipt";
+
+/* Option / tab / category label — Used in: GarageView.swift */
+"OBD-II Dongle" = "OBD-II Dongle";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"My photo" = "My photo";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Studio preview" = "Studio preview";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Studio models are illustrative. Colours and details may differ from your car." = "Studio models are illustrative. Colours and details may differ from your car.";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Vehicle details" = "Vehicle details";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Your changes to this car will be discarded." = "Your changes to this car will be discarded.";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Light" = "Light";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Medium" = "Medium";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Dark" = "Dark";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Clear" = "Clear";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Smoked" = "Smoked";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Accent colour" = "Accent colour";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Black" = "Black";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Silver" = "Silver";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Bronze" = "Bronze";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Factory" = "Factory";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Five spoke" = "Five spoke";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Multi spoke" = "Multi spoke";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Off-road look" = "Off-road look";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"17 inch" = "17 inch";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"18 inch" = "18 inch";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"20 inch" = "20 inch";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Road" = "Road";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"All terrain" = "All terrain";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Standard" = "Standard";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Raised look" = "Raised look";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Accessories" = "Accessories";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Studio model" = "Studio model";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Unspecified" = "Unspecified";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Enter the average from your dash to estimate fuel use for this variant." = "Enter the average from your dash to estimate fuel use for this variant.";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Enter your city and highway averages from your dash. An empty field uses the combined average." = "Enter your city and highway averages from your dash. An empty field uses the combined average.";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"A new pump price applies from the date you choose. Saved trips keep their original price." = "A new pump price applies from the date you choose. Saved trips keep their original price.";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"Pair the adapter in Garage. Vehicle readings take priority. FuelTrax estimates gaps when it has enough data." = "Pair the adapter in Garage. Vehicle readings take priority. FuelTrax estimates gaps when it has enough data.";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"FuelTrax uses distance and your fuel average. A paired adapter can tell when the petrol engine runs at a stop." = "FuelTrax uses distance and your fuel average. A paired adapter can tell when the petrol engine runs at a stop.";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"FuelTrax uses your fuel average while moving and estimates idling fuel at GPS-detected stops." = "FuelTrax uses your fuel average while moving and estimates idling fuel at GPS-detected stops.";
+
+/* Label / text display — Used in: VehicleForm.swift */
+"FuelTrax uses distance and your fuel average." = "FuelTrax uses distance and your fuel average.";
+
+/* Button label — Used in: VehicleForm.swift */
+"Appearance & customisation" = "Appearance & customisation";
+
+/* Button label — Used in: VehicleForm.swift, CarAndPriceSetup.swift, GuidedTour.swift, FillUpForm.swift */
+"Back" = "Back";
+
+/* Button label — Used in: VehicleForm.swift, TripDetail.swift, TripSplitView.swift, TripsView.swift... */
+"Save" = "Save";
+
+/* Button label — Used in: VehicleForm.swift */
+"Keep editing" = "Keep editing";
+
+/* Button label — Used in: VehicleForm.swift */
+"Leave without saving" = "Leave without saving";
+
+/* Button label — Used in: VehicleForm.swift */
+"Restore factory accent" = "Restore factory accent";
+
+/* Icon + text label — Used in: VehicleForm.swift */
+"Add Another Car" = "Add Another Car";
+
+/* List section header — Used in: VehicleForm.swift */
+"Vehicle catalogue" = "Vehicle catalogue";
+
+/* List section header — Used in: VehicleForm.swift */
+"Paint" = "Paint";
+
+/* List section header — Used in: VehicleForm.swift */
+"Exterior details" = "Exterior details";
+
+/* List section header — Used in: VehicleForm.swift */
+"Accent finish" = "Accent finish";
+
+/* List section header — Used in: VehicleForm.swift */
+"Wheel finish" = "Wheel finish";
+
+/* List section header — Used in: VehicleForm.swift */
+"Wheels & tyres" = "Wheels & tyres";
+
+/* List section header — Used in: VehicleForm.swift, TodayView.swift */
+"Towing" = "Towing";
+
+/* List section header — Used in: VehicleForm.swift */
+"Your car" = "Your car";
+
+/* List section header — Used in: VehicleForm.swift */
+"Preview source" = "Preview source";
+
+/* List section header — Used in: VehicleForm.swift */
+"Vehicle photo" = "Vehicle photo";
+
+/* Toggle setting label — Used in: VehicleForm.swift */
+"Bonnet stripe" = "Bonnet stripe";
+
+/* Toggle setting label — Used in: VehicleForm.swift */
+"Preview towing setup" = "Preview towing setup";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Preview" = "Preview";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Customise" = "Customise";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Window tint" = "Window tint";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Headlights" = "Headlights";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Trim finish" = "Trim finish";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Wheel colour" = "Wheel colour";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Rim design" = "Rim design";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Wheel size" = "Wheel size";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Tyres" = "Tyres";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Ride height" = "Ride height";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Model year" = "Model year";
+
+/* Picker label — Used in: VehicleForm.swift */
+"Wheel rims" = "Wheel rims";
+
+/* Text input placeholder — Used in: VehicleForm.swift */
+"Nickname" = "Nickname";
+
+/* Text input placeholder — Used in: VehicleForm.swift */
+"Make" = "Make";
+
+/* Text input placeholder — Used in: VehicleForm.swift */
+"Year" = "Year";
+
+/* Text input placeholder — Used in: VehicleForm.swift */
+"Personalised plate" = "Personalised plate";
+
+/* Detail row label — Used in: VehicleForm.swift */
+"Variant" = "Variant";
+
+/* Detail row label — Used in: VehicleForm.swift */
+"Powertrain" = "Powertrain";
+
+/* Detail row label — Used in: VehicleForm.swift */
+"Exterior colour" = "Exterior colour";
+
+/* Detail row label — Used in: VehicleForm.swift */
+"Body colour" = "Body colour";
+
+/* Expandable group title — Used in: VehicleForm.swift */
+"Make, model & year" = "Make, model & year";
+
+/* Alert dialog title — Used in: VehicleForm.swift */
+"Leave without saving?" = "Leave without saving?";
+
+/* Option / tab / category label — Used in: VehicleForm.swift */
+"Finish" = "Finish";
+
+/* Label / text display — Used in: VehiclePhotoEditor.swift */
+"Drag to position your car. Pinch or use the slider to zoom." = "Drag to position your car. Pinch or use the slider to zoom.";
+
+/* Label / text display — Used in: VehiclePhotoEditor.swift */
+"Zoom" = "Zoom";
+
+/* Button label — Used in: VehiclePhotoEditor.swift */
+"Take a photo" = "Take a photo";
+
+/* Button label — Used in: VehiclePhotoEditor.swift */
+"Remove photo" = "Remove photo";
+
+/* Button label — Used in: VehiclePhotoEditor.swift */
+"Use Photo" = "Use Photo";
+
+/* Navigation bar title — Used in: VehiclePhotoEditor.swift */
+"Crop photo" = "Crop photo";
+
+/* Label / text display — Used in: VehicleStudioPreview.swift */
+"Drag to rotate" = "Drag to rotate";
+
+/* Button label — Used in: VehicleStudioPreview.swift */
+"Reset view" = "Reset view";
+
+// ============================================================================
+// MARK: - 11. Onboarding, Guided Tour & Pro (18 strings)
+// ============================================================================
+
+/* Label / text display — Used in: CarAndPriceSetup.swift */
+"Set up your car" = "Set up your car";
+
+/* Label / text display — Used in: CarAndPriceSetup.swift */
+"Your car’s fuel average helps estimate the cost of each drive." = "Your car’s fuel average helps estimate the cost of each drive.";
+
+/* Label / text display — Used in: CarAndPriceSetup.swift */
+"Add an average to estimate how much fuel this car uses." = "Add an average to estimate how much fuel this car uses.";
+
+/* Label / text display — Used in: CarAndPriceSetup.swift */
+"Use the published estimate or enter the average shown on your dash." = "Use the published estimate or enter the average shown on your dash.";
+
+/* Label / text display — Used in: CarAndPriceSetup.swift */
+"What’s the cost of fuel?" = "What’s the cost of fuel?";
+
+/* Button label — Used in: CarAndPriceSetup.swift */
+"Edit average" = "Edit average";
+
+/* Icon + text label — Used in: CarAndPriceSetup.swift */
+"Enter a price of zero or more in cents per litre." = "Enter a price of zero or more in cents per litre.";
+
+/* Text input placeholder — Used in: CarAndPriceSetup.swift */
+"Enter price" = "Enter price";
+
+/* Navigation bar title — Used in: CarAndPriceSetup.swift */
+"Edit average for this car" = "Edit average for this car";
+
+/* Label / text display — Used in: GuidedTour.swift */
+"Next" = "Next";
+
+/* Button label — Used in: GuidedTour.swift */
+"Skip Tour" = "Skip Tour";
+
+/* Label / text display — Used in: OnboardingFlow.swift */
+"Track every trip" = "Track every trip";
+
+/* Label / text display — Used in: OnboardingFlow.swift */
+"Start a drive when you leave. See your fuel cost when you park." = "Start a drive when you leave. See your fuel cost when you park.";
+
+/* Label / text display — Used in: OnboardingFlow.swift */
+"Let’s get started" = "Let’s get started";
+
+/* Label / text display — Used in: OnboardingProStep.swift */
+"You’ve unlocked 3 days of Pro." = "You’ve unlocked 3 days of Pro.";
+
+/* Label / text display — Used in: OnboardingProStep.swift */
+"In Australia, a one-time A$19.99 purchase covers the current major version and the next five. You can extend coverage by two major versions for A$5.99. Purchased features stay unlocked." = "In Australia, a one-time A$19.99 purchase covers the current major version and the next five. You can extend coverage by two major versions for A$5.99. Purchased features stay unlocked.";
+
+/* Label / text display — Used in: OnboardingProStep.swift */
+"No payment required. No subscription. After 3 days, FuelTrax automatically returns to Free unless you choose to buy Pro." = "No payment required. No subscription. After 3 days, FuelTrax automatically returns to Free unless you choose to buy Pro.";
+
+/* Expandable group title — Used in: OnboardingProStep.swift */
+"What if I buy Pro?" = "What if I buy Pro?";
+
+// ============================================================================
+// MARK: - 12. Tracking, CarPlay & Widgets (67 strings)
+// ============================================================================
+
+/* Label / text display — Used in: ProOfferView.swift, NearbyFuelStationsView.swift */
+"Price unavailable" = "Price unavailable";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"No additional coverage is available for your purchases." = "No additional coverage is available for your purchases.";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"Purchases in the demo garage are simulated and free of charge." = "Purchases in the demo garage are simulated and free of charge.";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"Weekly, monthly, yearly and custom reports with CSV export" = "Weekly, monthly, yearly and custom reports with CSV export";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"Learn My Car, receipt scanning and custom sensor profiles" = "Learn My Car, receipt scanning and custom sensor profiles";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"Drive planning, budgets and commute comparisons" = "Drive planning, budgets and commute comparisons";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"Alternate app icons" = "Alternate app icons";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"A one-time Pro purchase covers the current major release and the next five. Included features stay unlocked." = "A one-time Pro purchase covers the current major release and the next five. Included features stay unlocked.";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"Version coverage" = "Version coverage";
+
+/* Label / text display — Used in: ProOfferView.swift */
+"Patch, bug-fix and compatibility releases don’t count toward your coverage." = "Patch, bug-fix and compatibility releases don’t count toward your coverage.";
+
+/* Button label — Used in: ProOfferView.swift */
+"Reload App Store price" = "Reload App Store price";
+
+/* Button label — Used in: ProOfferView.swift */
+"Reset demo purchases" = "Reset demo purchases";
+
+/* Button label — Used in: ProOfferView.swift */
+"Restore purchases" = "Restore purchases";
+
+/* List section header — Used in: ProOfferView.swift */
+"Included in Pro" = "Included in Pro";
+
+/* Detail row label — Used in: ProOfferView.swift */
+"Purchased versions" = "Purchased versions";
+
+/* Detail row label — Used in: ProOfferView.swift */
+"Trial ends" = "Trial ends";
+
+/* Detail row label — Used in: ProOfferView.swift */
+"Demo price" = "Demo price";
+
+/* Navigation bar title — Used in: ProOfferView.swift */
+"FuelTrax Pro" = "FuelTrax Pro";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Demo" = "Demo";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"No active trip" = "No active trip";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Track distance with GPS" = "Track distance with GPS";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Allow Location Access" = "Allow Location Access";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Save route map" = "Save route map";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Keep route geometry on trip receipts" = "Keep route geometry on trip receipts";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Allow location in iPhone Settings to measure distance, or enter kilometres and litres on the saved receipt." = "Allow location in iPhone Settings to measure distance, or enter kilometres and litres on the saved receipt.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Turn on Precise Location in iPhone Settings to include more of the drive. Low-accuracy locations are skipped." = "Turn on Precise Location in iPhone Settings to include more of the drive. Low-accuracy locations are skipped.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"GPS measures distance while your iPhone is locked. With route saving off, you still see the live map during a drive and coordinates are discarded when you stop." = "GPS measures distance while your iPhone is locked. With route saving off, you still see the live map during a drive and coordinates are discarded when you stop.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Simulated adapter" = "Simulated adapter";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Each replay saves a two-minute drive in the demo garage." = "Each replay saves a two-minute drive in the demo garage.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"The adapter is measuring a different vehicle’s drive. Open its diagnostics, or stop that drive to pair this car." = "The adapter is measuring a different vehicle’s drive. Open its diagnostics, or stop that drive to pair this car.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Pair Dongle" = "Pair Dongle";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Park, plug the adapter into the OBD port and turn on the ignition. Close other OBD apps. Bluetooth access lets FuelTrax find and connect to nearby adapters." = "Park, plug the adapter into the OBD port and turn on the ignition. Close other OBD apps. Bluetooth access lets FuelTrax find and connect to nearby adapters.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Live sensor availability appears after connecting with the ignition on." = "Live sensor availability appears after connecting with the ignition on.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Sensor diagnostics" = "Sensor diagnostics";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"RPM shows when the engine is running. FuelTrax uses direct fuel readings when available and can estimate fuel from distance and idling time." = "RPM shows when the engine is running. FuelTrax uses direct fuel readings when available and can estimate fuel from distance and idling time.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Custom profiles" = "Custom profiles";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Optional manufacturer fuel reading" = "Optional manufacturer fuel reading";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Use the vehicle supplier’s documented four-digit ReadDataByIdentifier (service 22) identifier, unsigned big-endian width and scale. Confirm the result is litres or litres per hour. Leave the identifier empty to use standard OBD sensors." = "Use the vehicle supplier’s documented four-digit ReadDataByIdentifier (service 22) identifier, unsigned big-endian width and scale. Confirm the result is litres or litres per hour. Leave the identifier empty to use standard OBD sensors.";
+
+/* Label / text display — Used in: TrackingViews.swift */
+"Enter valid Bluetooth UUIDs, an optional four-digit hexadecimal identifier and a positive scale up to 100." = "Enter valid Bluetooth UUIDs, an optional four-digit hexadecimal identifier and a positive scale up to 100.";
+
+/* Button label — Used in: TrackingViews.swift */
+"Scan for adapters" = "Scan for adapters";
+
+/* Button label — Used in: TrackingViews.swift */
+"Open Settings" = "Open Settings";
+
+/* Button label — Used in: TrackingViews.swift */
+"Forget for this vehicle" = "Forget for this vehicle";
+
+/* Button label — Used in: TrackingViews.swift */
+"Edit compatible adapter profile" = "Edit compatible adapter profile";
+
+/* Button label — Used in: TrackingViews.swift */
+"Use built-in Veepeak profile" = "Use built-in Veepeak profile";
+
+/* Icon + text label — Used in: TrackingViews.swift */
+"Recording resumed with a gap. Review kilometres after saving." = "Recording resumed with a gap. Review kilometres after saving.";
+
+/* Icon + text label — Used in: TrackingViews.swift */
+"Open iPhone Settings" = "Open iPhone Settings";
+
+/* Icon + text label — Used in: TrackingViews.swift */
+"Pair " = "Pair ";
+
+/* List section header — Used in: TrackingViews.swift */
+"Paired for this vehicle" = "Paired for this vehicle";
+
+/* List section header — Used in: TrackingViews.swift */
+"ELM-compatible Bluetooth LE adapter" = "ELM-compatible Bluetooth LE adapter";
+
+/* Toggle setting label — Used in: TrackingViews.swift */
+"Track driven distance with GPS" = "Track driven distance with GPS";
+
+/* Picker label — Used in: TrackingViews.swift */
+"Returns" = "Returns";
+
+/* Text input placeholder — Used in: TrackingViews.swift */
+"Profile name" = "Profile name";
+
+/* Text input placeholder — Used in: TrackingViews.swift */
+"FFF0" = "FFF0";
+
+/* Text input placeholder — Used in: TrackingViews.swift */
+"FFF1" = "FFF1";
+
+/* Text input placeholder — Used in: TrackingViews.swift */
+"FFF2" = "FFF2";
+
+/* Text input placeholder — Used in: TrackingViews.swift */
+"Optional hex DID" = "Optional hex DID";
+
+/* Text input placeholder — Used in: TrackingViews.swift */
+"Scale" = "Scale";
+
+/* Detail row label — Used in: TrackingViews.swift */
+"Adapter profile" = "Adapter profile";
+
+/* Detail row label — Used in: TrackingViews.swift */
+"Service" = "Service";
+
+/* Detail row label — Used in: TrackingViews.swift */
+"Notify" = "Notify";
+
+/* Detail row label — Used in: TrackingViews.swift */
+"Write" = "Write";
+
+/* Detail row label — Used in: TrackingViews.swift */
+"Data identifier" = "Data identifier";
+
+/* Detail row label — Used in: TrackingViews.swift */
+"Units per count" = "Units per count";
+
+/* Expandable group title — Used in: TrackingViews.swift */
+"Recent diagnostic replies" = "Recent diagnostic replies";
+
+/* Navigation bar title — Used in: TrackingViews.swift */
+"Tracking & Privacy" = "Tracking & Privacy";
+
+/* Navigation bar title — Used in: TrackingViews.swift */
+"Adapter & Sensors" = "Adapter & Sensors";
+
+/* Navigation bar title — Used in: TrackingViews.swift */
+"Custom profile" = "Custom profile";
+
+// ============================================================================
+// MARK: - 13. Other UI Text (5 strings)
+// ============================================================================
+
+/* Label / text display — Used in: Design.swift, Alerts.swift, ReportStyle.swift */
+"All Cars" = "All Cars";
+
+/* Picker label — Used in: Design.swift, TripsView.swift, FillUpForm.swift, ReportStyle.swift */
+"Vehicle" = "Vehicle";
+
+/* Label / text display — Used in: FillUpHistoryView.swift */
+"No fill-ups recorded." = "No fill-ups recorded.";
+
+/* Navigation bar title — Used in: FillUpHistoryView.swift */
+"Fuel history" = "Fuel history";
+
+/* Label / text display — Used in: SpendTrendChart.swift */
+"No trips in this period" = "No trips in this period";

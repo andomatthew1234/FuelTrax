@@ -1,12 +1,84 @@
 # FuelTrax
 
-FuelTrax answers “What did that drive cost me?” for a household of cars. In **Today**, tap **Start Driving** before leaving and **Stop Driving** when parked. The live trip shows the travelled route, current cost, distance, fuel and elapsed time. Swipe down anywhere outside the map to minimise it, then tap or swipe up on the player above the tabs to return. Stopping opens an editable receipt, which you can share as an image. First launch guides you through optional car and price setup, a three-stop tour and a 72-hour Pro trial. You can defer the car, finish setup and record an unassigned drive.
+When I took a drive down to the local supermarket, I was left wondering: "what did that drive cost me in fuel?". We found out that our car tells us excactly how much fuel we used in L. We went through a series of calculations to find one drive to a supermarket cost us A$2.74. This eye-opening experience truly showed us how much our trips costed.
 
+So I thought *why can't we automate this?* I developed the app called FuelTrax. The idea is that an algorithm will find out how many L of fuel you used in the car and did those calculations for us to find how much we spent on that drive. You click Start Driving when you leave and Stop driving when you come back! We eventually added History, Feed, a Fuel map to see nearby fuel stations using an API, and veichle customisation along the way.
+
+**Overview**
+FuelTrax answers the real question of: “What did that drive cost me?” for a household of cars. In **Today**, tap **Start Driving** before leaving and **Stop Driving** when parked. The live trip shows the travelled route, current cost, distance, fuel used during that car and elapsed time. Swipe down anywhere outside the map to minimise it, then tap or swipe up on the player above the tabs to return. Stopping opens an editable receipt, which you can share as an image. 
+
+**Onboarding**
+The Onboarding guides you through how to use the app, how it works, and adding cars. 
+To read if you want to learn more:
 [First-launch guide](Documentation/Current-onboarding-experience.md) · [Welcome screen](Documentation/Design-audit/after/01-Welcome.webp) · [Empty garage](Documentation/Phase1.5/Screens/light/after/EmptyToday.webp) · [Demo dashboard](Documentation/Phase1.5/Screens/light/after/Today.webp)
 
 [Vehicle identity and verification](Documentation/Phase1.6/Verification.md) · [Vehicle screenshot gallery](Documentation/Phase1.6/Gallery.html) · [Prado finishes and asset sources](Documentation/Phase1.6/Vehicle-artwork.md)
 
-In **Garage → Add Vehicle**, search by make, model or year. The Australian catalogue includes the 2017–2020 Audi Q5, the 2022 Subaru Impreza hatch and sedan, HiLux, Ranger, RAV4, CX-5, Corolla Hatch and Prado. Choose the variant and exterior colour before saving. The same picker is available during onboarding. [Models and specification sources](Documentation/Vehicle-catalogue.md)
+## Garage and veichles
+
+### Veichle support
+You can add **any car you like** to FuelTrax by simply entering the name and the quoted full efficency for highway, average, and city driving. You can add some personlisation by adding a photo.
+
+We also support a list of optimised veichles. These veichles:
+* Have a **3D model** so you can see the car in an overview
+* **Support for customisation** (changing the color/finish, wheels, accessories, gear, numberplate, accent finish, ect) to truly personlise your car (or your dream car).
+* **Autofill** the values of fuel efficency so you don't have to go searching for it on every car
+* Are **preset** with your car options for the best experience
+
+We continually grow this car list overtime. If you have any cars you'd like on the list, let us know by contacting us!
+
+### Optimised/preset car list
+
+#### **Toyota**
+* Toyota Prado 250 (2025) (**full support with accessories**)
+* Toyota HiLux Double Cab (2022)
+* Toyota LandCruiser 79 Double Cab (2024)
+* Toyota Corolla Hatch (2023)
+* Toyota Land-Cruiser 300 (2023)
+* Toyota RAV-4 (2022)
+
+#### **Audi**
+* AUDI Q5 (2017, 2018, 2019, 2020 models) (**partial support**)
+
+#### **Subaru**
+* Subaru Impreza (2022) (Hatch + Sedan models)
+* Subaru Outback (2023)
+
+#### **Ford**
+* Ford Ranger (2020, 2022 models)
+* Ford Everest Next-Gen (2023)
+
+#### **IZUZU**
+* IZUZU D-MAX Dual Cab (2023)
+
+#### **Mitsubishi**
+* Mitsubishi Triton MV Double Cab (2024)
+
+#### **Kia**
+* Kia Carniaval KA4 (2023)
+
+#### **Hyundai**
+* Hyundai i30 PD Hatch (2023)
+
+#### **MINI**
+* MINI Cooper S 3-Door F56 (2022)
+
+#### **Suzuki**
+* Suzuki Jimny 3-Door 2023
+
+#### **Holden**
+* Holden Commodore (2017)
+
+#### **Voltswagen**
+* Voltswagen Golf GTI MK7.5 (2019)
+
+#### **BYD**
+* BYD Shark 6 (2025)
+
+#### **Mazda**
+* Mazda CX-5 (2022)
+
+the 2017–2020 Audi Q5, the 2022 Subaru Impreza hatch and sedan, HiLux, Ranger, RAV4, CX-5, Corolla Hatch and Prado. Choose the variant and exterior colour before saving. The same picker is available during onboarding. [Models and specification sources](Documentation/Vehicle-catalogue.md)
 
 Every catalogue vehicle has a rotatable 3D studio miniature with body proportions for its model and body style. In **Customise car**, choose the exterior colour, wheels, window tint, bonnet stripe and accent finish, and add a short plate label. The editor opens with the realistic Prado artwork or the catalogue car's side-profile illustration; the studio model remains available from Details. Your saved photo remains available as a separate preview choice. These previews are not manufacturer CAD or an accessory fitment guide; trip and fuel data are unaffected by appearance changes.
 
