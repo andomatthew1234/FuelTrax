@@ -428,6 +428,8 @@ private struct TodayHeroDriveCard: View {
 
     @State private var towingSetup = false
     @State private var pairingVehicleID: UUID?
+    @State private var isStartingDrive = false
+    @State private var startPulse = false
 
     private var selectedVehicle: Vehicle? {
         store.vehicle(runtime.todaySelectedVehicleID)
@@ -570,15 +572,48 @@ private struct TodayHeroDriveCard: View {
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
 
-            let startLabel = Label("Start Driving", systemImage: "play.fill")
-                .font(.headline.weight(.bold))
-                .frame(maxWidth: .infinity, minHeight: 52)
+            let startLabel = HStack(spacing: 8) {
+                Image(systemName: isStartingDrive ? "bolt.car.fill" : "play.fill")
+                    .font(.headline.weight(.bold))
+                    .symbolEffect(.bounce, value: isStartingDrive)
+                Text(isStartingDrive ? "Starting Drive…" : "Start Driving")
+                    .font(.headline.weight(.bold))
+            }
+            .frame(maxWidth: .infinity, minHeight: 52)
 
             if tour == nil {
-                Button(action: runtime.startFromToday) {
-                    startLabel
-                        .foregroundStyle(Color.fuelInk)
-                        .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                Button {
+                    guard !isStartingDrive else { return }
+                    UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+                    if reduceMotion {
+                        runtime.startFromToday()
+                    } else {
+                        withAnimation(.spring(response: 0.28, dampingFraction: 0.62)) {
+                            isStartingDrive = true
+                            startPulse = true
+                        }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.34) {
+                            runtime.startFromToday()
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                                isStartingDrive = false
+                                startPulse = false
+                            }
+                        }
+                    }
+                } label: {
+                    ZStack {
+                        if startPulse {
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .stroke(Color.fuelYellow.opacity(0.65), lineWidth: 2.5)
+                                .scaleEffect(startPulse ? 1.07 : 1.0)
+                                .opacity(startPulse ? 0 : 1)
+                                .animation(.easeOut(duration: 0.38), value: startPulse)
+                        }
+                        startLabel
+                            .foregroundStyle(Color.fuelInk)
+                            .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .scaleEffect(isStartingDrive ? 0.96 : 1.0)
+                    }
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("recordControl")
@@ -937,19 +972,19 @@ private struct TodayFuelMapCard: View {
             : Color(red: 0.08, green: 0.56, blue: 0.25)
 
         return VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text("BEST VALUE")
                     .font(.caption2.weight(.bold))
                     .tracking(0.8)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                Spacer(minLength: 2)
                 Text(StationPumpPrices.shortGradeLabel(for: preferredGradeID))
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 6)
+                    .padding(.horizontal, 7)
                     .padding(.vertical, 2)
                     .background(Color.primary.opacity(0.08), in: Capsule())
+                    .lineLimit(1)
             }
 
             Spacer(minLength: 2)

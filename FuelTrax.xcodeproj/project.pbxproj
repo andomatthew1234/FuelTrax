@@ -94,6 +94,7 @@
 		ED4C1DCA7112AD77A0F85EF8 /* JourneyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6FB09B6DAA067766488C36D /* JourneyMap.swift */; };
 		F199C07126BE502987B0B2B4 /* FuelIntegrations in Frameworks */ = {isa = PBXBuildFile; productRef = 2C64251FA929AE7FFB4D6473 /* FuelIntegrations */; };
 		F3D01E12A2599FF412E54BA7 /* GarageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81381A747FFC33872A3C1A3 /* GarageView.swift */; };
+		E1F2A3B4C5D6E7F8091A2B52 /* CarPlayGuidedSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F8091A2B53 /* CarPlayGuidedSetupView.swift */; };
 		FEE24A855DEA6D0CDEBB487E /* FuelCore in Frameworks */ = {isa = PBXBuildFile; productRef = CA73B2F5DED822337A012C7A /* FuelCore */; };
 /* End PBXBuildFile section */
 
@@ -197,6 +198,7 @@
 		C060EB879DEB29811CE5A8D2 /* FuelRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelRuntime.swift; sourceTree = "<group>"; };
 		C584E56613BE21682D96D0D8 /* ReportsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsView.swift; sourceTree = "<group>"; };
 		C81381A747FFC33872A3C1A3 /* GarageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageView.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F8091A2B53 /* CarPlayGuidedSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayGuidedSetupView.swift; sourceTree = "<group>"; };
 		C9E7D9FA057FEA1112C05126 /* ProOfferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProOfferView.swift; sourceTree = "<group>"; };
 		CB9BC87873A5AA3614FA621B /* OnboardingProStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingProStep.swift; sourceTree = "<group>"; };
 		DA881498FC2236F418311DCB /* OnboardingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingState.swift; sourceTree = "<group>"; };
@@ -462,6 +464,7 @@
 				453D706446C52933AD93E717 /* AppThemeView.swift */,
 				3E8B736793AE91561A29B0D2 /* GarageStore.swift */,
 				C81381A747FFC33872A3C1A3 /* GarageView.swift */,
+				E1F2A3B4C5D6E7F8091A2B53 /* CarPlayGuidedSetupView.swift */,
 				EC3DEB89405CCBB567EF4CEE /* VehicleForm.swift */,
 			);
 			path = Garage;
@@ -713,6 +716,7 @@
 				E38560444324373EE9B3A1E6 /* FuelTraxApp.swift in Sources */,
 				08CA86EA1FB0EA0219E71F3A /* GarageStore.swift in Sources */,
 				F3D01E12A2599FF412E54BA7 /* GarageView.swift in Sources */,
+				E1F2A3B4C5D6E7F8091A2B52 /* CarPlayGuidedSetupView.swift in Sources */,
 				0EC1D3928E3FA2D0BEA2081F /* GuidedTour.swift in Sources */,
 				ED4C1DCA7112AD77A0F85EF8 /* JourneyMap.swift in Sources */,
 				50D9C148654002BBB8B8CD54 /* JourneyPresentation.swift in Sources */,

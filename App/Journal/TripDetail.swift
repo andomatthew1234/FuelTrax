@@ -30,6 +30,8 @@ struct Receipt: View {
     @State private var expandedMap = false
     @State private var showEditAndDetails = false
     @State private var savedRevision = 0
+    @State private var didApplyMagicFix = false
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(trip: Trip, isExample: Bool = false) {
@@ -88,6 +90,13 @@ struct Receipt: View {
                     TripReceiptSplitCard(trip: edited, vehicleName: receipt.vehicle)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
+                }
+                if !neededFixes.isEmpty || didApplyMagicFix {
+                    Section {
+                        magicFixesCard
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
+                    }
                 }
             }
             if trip.drivingCondition == .manualInput && trip.litres == nil {
@@ -205,6 +214,138 @@ struct Receipt: View {
                 guard !isExample else { return }
                 store.delete(trip)
                 if !store.trips.contains(where: { $0.id == trip.id }) { dismiss() }
+            }
+        }
+    }
+
+    // MARK: - Magic Fixes Card (same sizing as Split this drive; hidden when not needed; green with tick when fixed)
+
+    private struct MagicFixItem: Identifiable {
+        let id: String
+        let title: String
+        let action: () -> Void
+    }
+
+    private var neededFixes: [MagicFixItem] {
+        var items: [MagicFixItem] = []
+        if trip.vehicleID == nil {
+            items.append(MagicFixItem(id: "vehicle", title: "Assign a vehicle") {
+                if store.activeVehicles.count == 1, let onlyCar = store.activeVehicles.first {
+                    var updated = edited
+                    updated.vehicleID = onlyCar.id
+                    if updated.price == nil, let carPrice = store.price(for: onlyCar.id, at: updated.start) {
+                        updated.price = carPrice
+                    }
+                    save(updated)
+                    withAnimation(.snappy(duration: 0.28)) { didApplyMagicFix = true }
+                } else {
+                    reassign = true
+                }
+            })
+        }
+        if trip.price == nil {
+            items.append(MagicFixItem(id: "price", title: "Add pump price") {
+                if let vid = trip.vehicleID, let carPrice = store.price(for: vid, at: trip.start) {
+                    var updated = edited
+                    updated.price = carPrice
+                    save(updated)
+                    withAnimation(.snappy(duration: 0.28)) { didApplyMagicFix = true }
+                } else {
+                    price = editable(trip.price.map { $0 * 100 })
+                    editingPrice = true
+                }
+            })
+        }
+        if trip.km == nil || (trip.km ?? 0) <= 0 {
+            items.append(MagicFixItem(id: "distance", title: "Add trip distance") {
+                showEditAndDetails = true
+            })
+        }
+        if trip.litres == nil && trip.drivingCondition == .manualInput {
+            items.append(MagicFixItem(id: "fuel", title: "Enter litres used") {
+                showEditAndDetails = true
+            })
+        }
+        if trip.needsReview && trip.vehicleID != nil {
+            items.append(MagicFixItem(id: "review", title: "Confirm recorded drive") {
+                var confirmed = edited
+                confirmed.needsReview = false
+                store.save(confirmed)
+                withAnimation(.snappy(duration: 0.28)) { didApplyMagicFix = true }
+            })
+        }
+        return items
+    }
+
+    private var magicFixesCard: some View {
+        let isFixed = neededFixes.isEmpty && didApplyMagicFix
+        let accentGreen: Color = colorScheme == .dark
+            ? Color(red: 0.24, green: 0.84, blue: 0.44)
+            : Color(red: 0.08, green: 0.56, blue: 0.25)
+        let cardBg = colorScheme == .dark
+            ? Color(red: 0.10, green: 0.11, blue: 0.106)
+            : Color(.secondarySystemGroupedBackground)
+        let border = isFixed
+            ? accentGreen.opacity(0.55)
+            : Color.fuelYellow.opacity(colorScheme == .dark ? 0.35 : 0.45)
+
+        return HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill((isFixed ? accentGreen : Color.fuelYellow).opacity(0.16))
+                    .frame(width: 42, height: 42)
+                Image(systemName: isFixed ? "checkmark.circle.fill" : "wand.and.stars")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(isFixed ? accentGreen : (colorScheme == .dark ? Color.fuelYellow : Color.fuelInk))
+                    .contentTransition(.symbolEffect(.replace))
+            }
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(isFixed ? "Receipt fixed" : (neededFixes.count == 1 ? "1 quick fix available" : "\(neededFixes.count) quick fixes available"))
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(isFixed ? accentGreen : .primary)
+                Text(isFixed
+                     ? "All details look complete and ready."
+                     : neededFixes.map(\.title).joined(separator: " · "))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+
+            Spacer(minLength: 4)
+
+            if isFixed {
+                Label("Fixed", systemImage: "checkmark")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Color.fuelInk)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 9)
+                    .background(accentGreen, in: Capsule())
+            } else if let firstFix = neededFixes.first {
+                Button {
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    firstFix.action()
+                } label: {
+                    Text("Fix")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.fuelInk)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 9)
+                        .background(Color.fuelYellow, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("receiptMagicFixButton")
+            }
+        }
+        .padding(16)
+        .background(isFixed ? accentGreen.opacity(colorScheme == .dark ? 0.12 : 0.08) : cardBg, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(border, lineWidth: 1))
+        .animation(reduceMotion ? nil : .snappy(duration: 0.28), value: isFixed)
+        .onChange(of: neededFixes.count) { oldCount, newCount in
+            if newCount < oldCount && newCount == 0 {
+                withAnimation(reduceMotion ? nil : .snappy(duration: 0.28)) {
+                    didApplyMagicFix = true
+                }
             }
         }
     }

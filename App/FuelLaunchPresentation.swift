@@ -1,92 +1,41 @@
 import SwiftUI
 
 struct FuelLaunchPresentation<Content: View>: View {
+    var isOnboarding: Bool = false
     @ViewBuilder var content: () -> Content
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var capsuleVisible = false
-    @State private var step = 0
-    @State private var litTicks = 0
+    @State private var started = false
+    @State private var elapsed: Double = 0
+    @State private var lastFrameDate: Date?
     @State private var revealed = false
+    @State private var didSplashHaptic = false
 
-    private let rowHeight: CGFloat = 36
+    // Exact match to FuelMark's yellow background so the icon blends seamlessly
+    private let splashYellow = Color.fuelYellow
 
     var body: some View {
         ZStack {
             content()
                 .scaleEffect(revealed || reduceMotion ? 1.0 : 0.985)
-                .animation(.easeOut(duration: 0.32), value: revealed)
+                .animation(.easeOut(duration: 0.30), value: revealed)
 
             if !revealed {
-                ZStack {
+                if reduceMotion {
                     Color("LaunchCharcoal")
-
-                    VStack(spacing: 12) {
-                        HStack(spacing: 12) {
-                            Circle()
-                                .fill(Color.fuelYellow)
-                                .frame(width: 8, height: 8)
-
-                            // Mechanical bowser counter window
-                            VStack(alignment: .leading, spacing: 0) {
-                                Text("0.00 L")
-                                    .font(.system(size: 26, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(Color.white.opacity(0.36))
-                                    .frame(height: rowHeight, alignment: .leading)
-
-                                Text("1.89 $/L")
-                                    .font(.system(size: 26, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(Color.white.opacity(0.68))
-                                    .frame(height: rowHeight, alignment: .leading)
-
-                                HStack(spacing: 0) {
-                                    Text("Fuel")
-                                        .foregroundStyle(.white)
-                                    Text("Trax")
-                                        .foregroundStyle(Color.fuelYellow)
-                                }
-                                .font(.system(size: 28, weight: .bold, design: .rounded))
-                                .tracking(-0.4)
-                                .frame(height: rowHeight, alignment: .leading)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                } else {
+                    TimelineView(.animation) { timeline in
+                        splashView(elapsed: elapsed)
+                            .onChange(of: timeline.date) { _, now in
+                                advanceClock(to: now)
                             }
-                            .offset(y: -CGFloat(step) * rowHeight)
-                            .frame(height: rowHeight, alignment: .top)
-                            .clipped()
-                        }
-
-                        // Minimal matte mechanical ticks
-                        HStack(spacing: 6) {
-                            ForEach(0..<6, id: \.self) { idx in
-                                Capsule()
-                                    .fill(idx < litTicks ? Color.fuelYellow : Color.white.opacity(0.14))
-                                    .frame(width: 18, height: 3)
-                            }
-                        }
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 18)
-                    .background(
-                        RoundedRectangle(cornerRadius: 22, style: .continuous)
-                            .fill(Color(white: 0.08))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 22, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
-                    )
-                    .scaleEffect(capsuleVisible ? 1.0 : 0.92)
-                    .opacity(capsuleVisible ? 1.0 : 0.0)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 }
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-                .transition(
-                    reduceMotion
-                        ? .opacity
-                        : .asymmetric(
-                            insertion: .identity,
-                            removal: .opacity.combined(with: .scale(scale: 1.05))
-                        )
-                )
             }
         }
         .task {
@@ -96,31 +45,110 @@ struct FuelLaunchPresentation<Content: View>: View {
                 return
             }
 
-            // Crisp mechanical entrance
-            withAnimation(.spring(response: 0.36, dampingFraction: 0.86)) {
-                capsuleVisible = true
-            }
+            // Let initial app boot settle so the 60fps splash plays with zero frame skips
+            try? await Task.sleep(nanoseconds: 220_000_000)
+            lastFrameDate = Date()
+            started = true
+        }
+    }
 
-            // Step 1: 0.00 L -> 1.89 $/L
-            try? await Task.sleep(nanoseconds: 280_000_000)
-            withAnimation(.easeOut(duration: 0.28)) {
-                step = 1
-                litTicks = 3
-            }
+    @MainActor
+    private func advanceClock(to now: Date) {
+        guard started, !revealed else { return }
+        if let last = lastFrameDate {
+            // Clamp dt so a cold-boot hitch never skips the splash wave
+            let dt = min(1.0 / 30.0, max(0, now.timeIntervalSince(last)))
+            elapsed += dt
+        }
+        lastFrameDate = now
 
-            // Step 2: 1.89 $/L -> FuelTrax lock
-            try? await Task.sleep(nanoseconds: 340_000_000)
-            withAnimation(.spring(response: 0.40, dampingFraction: 0.82)) {
-                step = 2
-                litTicks = 6
-            }
+        if elapsed >= 0.08 && !didSplashHaptic {
+            didSplashHaptic = true
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        }
+        if elapsed >= 1.58 {
+            revealed = true
+        }
+    }
 
-            // Crisp hold so FuelTrax reads cleanly, then Apple-native dissolve into Today
-            try? await Task.sleep(nanoseconds: 680_000_000)
-            withAnimation(.easeOut(duration: 0.38)) {
-                revealed = true
+    // MARK: - Easing Helpers
+
+    private func clamp01(_ v: Double) -> Double { max(0, min(1, v)) }
+    private func invLerp(_ a: Double, _ b: Double, _ v: Double) -> Double { clamp01((v - a) / (b - a)) }
+    private func easeOutCubic(_ x: Double) -> Double { 1 - pow(1 - x, 3) }
+    private func easeOutQuart(_ x: Double) -> Double { 1 - pow(1 - x, 4) }
+
+    // MARK: - 60fps Restrained Liquid Yellow Splash + Real FuelMark
+
+    @ViewBuilder
+    private func splashView(elapsed t: Double) -> some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            let cx = w / 2
+            let cy = h / 2
+            let maxR = hypot(w, h) * 0.68
+
+            // Phase 1 (0.00 -> 0.62s): Clean, physical asymmetric yellow liquid splash across black
+            let splashP = easeOutQuart(invLerp(0.0, 0.62, t))
+
+            // Phase 2 (0.42 -> 0.78s): Real FuelMark settles directly on the yellow canvas (no bounce, no box)
+            let iconP = easeOutCubic(invLerp(0.42, 0.78, t))
+
+            // Phase 3 (1.18 -> 1.56s): Clean Apple-native dissolve into the app
+            let exitP = easeOutCubic(invLerp(1.18, 1.56, t))
+            let overallOpacity = 1.0 - exitP
+
+            ZStack {
+                // Pure black base until the yellow splash fills the screen
+                Color("LaunchCharcoal")
+                    .opacity(t < 0.64 ? 1.0 : 0.0)
+
+                // Clean, bold asymmetric liquid splash wave (no cartoon droplets or ripple rings)
+                Canvas { ctx, _ in
+                    guard started && splashP > 0.001 else { return }
+                    let baseR = CGFloat(splashP) * maxR
+                    // Smooth organic fluid contour that flattens cleanly as it fills the frame
+                    let turbulence = sin(splashP * .pi) * 0.16
+                    let segments = 120
+                    var path = Path()
+
+                    for i in 0...segments {
+                        let theta = (Double(i) / Double(segments)) * 2.0 * .pi
+                        let wave =
+                            0.58 * sin(theta * 3.0 + 0.6) +
+                            0.28 * cos(theta * 5.0 - 0.9) +
+                            0.14 * sin(theta * 7.0 + 1.8)
+                        let r = baseR * CGFloat(1.0 + turbulence * wave)
+                        let px = cx + CGFloat(cos(theta)) * r
+                        let py = cy + CGFloat(sin(theta)) * r
+                        if i == 0 {
+                            path.move(to: CGPoint(x: px, y: py))
+                        } else {
+                            path.addLine(to: CGPoint(x: px, y: py))
+                        }
+                    }
+                    path.closeSubpath()
+
+                    var splashCtx = ctx
+                    splashCtx.opacity = overallOpacity
+                    splashCtx.fill(path, with: .color(splashYellow))
+                }
+                .frame(width: w, height: h)
+
+                // Seamless real FuelMark directly on matching yellow (zero box, zero shadow, zero extra text)
+                if iconP > 0.005 {
+                    Image("FuelMark")
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFit()
+                        .frame(width: 118, height: 118)
+                        .scaleEffect(0.93 + 0.07 * iconP + exitP * 0.06)
+                        .opacity(iconP * overallOpacity)
+                        .position(x: cx, y: cy)
+                }
             }
+            .frame(width: w, height: h)
         }
     }
 }

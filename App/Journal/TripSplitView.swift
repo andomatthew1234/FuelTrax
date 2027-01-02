@@ -1821,14 +1821,6 @@ struct TripSplitSheet: View {
                 .foregroundStyle(colorScheme == .dark ? Color.fuelYellow : Color.fuelAction)
             }
 
-            if existingSplit == nil {
-                Toggle(isOn: $postToSocials) {
-                    Text("Post split recap to Socials")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .tint(Color.fuelYellow)
-            }
-
             Divider()
 
             TextField("Note (e.g. Weekend trip to Torquay)...", text: $notesText)
@@ -2741,5 +2733,718 @@ private struct CombineDrivesSplitSheet: View {
                 )
             }
         }
+    }
+}
+
+// MARK: - Dedicated Splits Tab (Replaces Socials Tab in History Hub)
+
+struct SplitsTabView: View {
+    @ObservedObject private var social = SocialStore.shared
+    @EnvironmentObject private var store: GarageStore
+    @Environment(\.colorScheme) private var colorScheme
+    @Namespace private var filterPillNS
+
+    @State private var showDrivePicker = false
+    @State private var showCombineDrives = false
+    @State private var showPayIDSetup = false
+    @State private var showCustomSplit = false
+    @State private var quickSplitTrip: Trip?
+    @State private var crewToSplit: SplitCrew?
+    @State private var editingSplit: TripSplit?
+    @State private var selectedPerson: PersonSplitBalance?
+    @State private var search = ""
+    @State private var filter: SplitHistoryFilter = .all
+    @State private var toastText: String?
+
+    private var cardBackground: Color {
+        colorScheme == .dark ? Color(red: 0.10, green: 0.11, blue: 0.106) : Color(.secondarySystemGroupedBackground)
+    }
+
+    private var cardBorder: Color {
+        colorScheme == .dark ? Color.white.opacity(0.11) : Color.primary.opacity(0.09)
+    }
+
+    private var accentGreen: Color {
+        colorScheme == .dark
+            ? Color(red: 0.24, green: 0.84, blue: 0.44)
+            : Color(red: 0.08, green: 0.56, blue: 0.25)
+    }
+
+    private var unsplitRecentTrips: [Trip] {
+        Array(
+            store.trips
+                .filter { ($0.cost ?? 0) > 0.05 && social.split(for: $0.id) == nil }
+                .prefix(5)
+        )
+    }
+
+    private var filteredSplits: [TripSplit] {
+        social.splits.filter { split in
+            let matchesFilter: Bool
+            switch filter {
+            case .all: matchesFilter = true
+            case .open: matchesFilter = !split.isAllSettled
+            case .settled: matchesFilter = split.isAllSettled
+            case .youPaid: matchesFilter = split.paidByID == "me"
+            case .youOwe: matchesFilter = split.paidByID != "me" && split.unsettledIOwe > 0.005
+            }
+            let q = search.trimmingCharacters(in: .whitespacesAndNewlines)
+            if q.isEmpty { return matchesFilter }
+            let names = split.participants.map(\.name).joined(separator: " ")
+            let matchesSearch = (split.title + " " + split.category.rawValue + " " + names)
+                .localizedCaseInsensitiveContains(q)
+            return matchesFilter && matchesSearch
+        }
+    }
+
+    var body: some View {
+        let balances = social.personBalances()
+        let transfers = social.simplifiedTransfers()
+
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                heroBalanceCard
+
+                if !unsplitRecentTrips.isEmpty {
+                    quickSplitRecentStrip
+                }
+
+                if transfers.count >= 2 {
+                    simplifiedDebtsSection(transfers: transfers)
+                }
+
+                peopleBalancesSection(balances: balances)
+
+                if !social.savedCrews.isEmpty {
+                    savedCrewsSection
+                }
+
+                splitHistorySection
+            }
+            .frame(maxWidth: InstrumentLayout.readingWidth)
+            .padding(.horizontal, InstrumentLayout.pageInset)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(.systemGroupedBackground))
+        .scrollDismissesKeyboard(.interactively)
+        .overlay(alignment: .top) {
+            if let toastText {
+                Text(toastText)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.fuelInk)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(Color.fuelYellow, in: Capsule())
+                    .shadow(color: .black.opacity(0.28), radius: 10, y: 4)
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .sheet(isPresented: $showDrivePicker) {
+            SplitDrivePickerSheet(
+                onPickTrip: { trip in quickSplitTrip = trip },
+                onPickCustom: { showCustomSplit = true }
+            )
+        }
+        .sheet(isPresented: $showCustomSplit) {
+            TripSplitSheet(defaultTitle: "Fuel Split", defaultFuelCost: 0)
+        }
+        .sheet(item: $quickSplitTrip) { trip in
+            TripSplitSheet(
+                tripID: trip.id,
+                defaultTitle: trip.tag.isEmpty ? (store.vehicle(trip.vehicleID)?.name ?? "Drive") : trip.tag,
+                defaultFuelCost: trip.cost ?? 0,
+                distanceKM: trip.km,
+                existingSplit: social.split(for: trip.id)
+            )
+        }
+        .sheet(item: $crewToSplit) { crew in
+            let people = crew.members.map { (id: $0.id, name: $0.name) }
+            let latestTrip = unsplitRecentTrips.first
+            TripSplitSheet(
+                tripID: latestTrip?.id,
+                defaultTitle: crew.name,
+                defaultFuelCost: latestTrip?.cost ?? 0,
+                distanceKM: latestTrip?.km,
+                preselectedPeople: people
+            )
+        }
+        .sheet(item: $editingSplit) { split in
+            TripSplitSheet(
+                tripID: split.tripID,
+                linkedTripIDs: split.linkedTripIDs,
+                defaultTitle: split.title,
+                defaultFuelCost: split.fuelCostAUD,
+                distanceKM: split.distanceKM,
+                existingSplit: split
+            )
+        }
+        .sheet(item: $selectedPerson) { person in
+            PersonSplitLedgerSheet(person: person)
+        }
+        .sheet(isPresented: $showCombineDrives) {
+            CombineDrivesSplitSheet()
+        }
+        .sheet(isPresented: $showPayIDSetup) {
+            PayIDSetupSheet()
+        }
+    }
+
+    // MARK: 1. Dark Precision Instrument Hero Balance Card
+
+    private var heroBalanceCard: some View {
+        let owedToMe = social.totalOwedToMe
+        let iOwe = social.totalIOwe
+        let net = owedToMe - iOwe
+        let savedAll = social.totalSavedBySplitting(thisMonthOnly: false)
+        let netPrefix = net > 0.005 ? "+" : (net < -0.005 ? "-" : "")
+        let netColor: Color = net > 0.005 ? accentGreen : (net < -0.005 ? .orange : .white)
+        let netSubtitle: String = {
+            if net > 0.005 { return "Overall owed to you" }
+            if net < -0.005 { return "Overall you owe" }
+            return social.splits.isEmpty ? "Split a drive to track balances" : "All settled up"
+        }()
+
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center) {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(Color.fuelYellow)
+                        .frame(width: 7, height: 7)
+                    Text("FUEL SPLITS")
+                        .font(.system(size: 10, weight: .bold))
+                        .tracking(1.1)
+                        .foregroundStyle(Color.fuelYellow)
+                }
+                Spacer()
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    showPayIDSetup = true
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: social.payIDProfile.hasDetails ? "checkmark.circle.fill" : "creditcard.fill")
+                            .font(.caption2.weight(.bold))
+                        Text(social.payIDProfile.hasDetails ? "PayID Ready" : "Add PayID")
+                            .font(.caption2.weight(.bold))
+                    }
+                    .foregroundStyle(social.payIDProfile.hasDetails ? accentGreen : Color.fuelYellow)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Color.white.opacity(0.09), in: Capsule())
+                }
+                .buttonStyle(SplitPressButtonStyle())
+            }
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("\(netPrefix)\(FuelFormat.money(abs(net)))")
+                    .font(.fuelReading(.largeTitle, weight: .bold))
+                    .foregroundStyle(netColor)
+                    .contentTransition(.numericText())
+                Text(netSubtitle)
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.62))
+            }
+
+            // 3-Column Inline Telemetry Strip
+            HStack(spacing: 0) {
+                heroMetric(label: "OWED TO YOU", value: FuelFormat.money(owedToMe), color: accentGreen)
+                Spacer(minLength: 8)
+                heroMetric(label: "YOU OWE", value: FuelFormat.money(iOwe), color: iOwe > 0.005 ? .orange : .white.opacity(0.55))
+                Spacer(minLength: 8)
+                heroMetric(label: "SAVED", value: FuelFormat.money(savedAll), color: Color.fuelYellow, alignment: .trailing)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            // Primary Action Row: + Split a Drive | Combine
+            HStack(spacing: 10) {
+                Button {
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    showDrivePicker = true
+                } label: {
+                    Label("Split a Drive", systemImage: "plus")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.fuelInk)
+                        .frame(maxWidth: .infinity, minHeight: 46)
+                        .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .buttonStyle(SplitPressButtonStyle())
+
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    showCombineDrives = true
+                } label: {
+                    Label("Combine", systemImage: "square.stack.3d.up.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: 46)
+                        .background(Color.white.opacity(0.11), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .buttonStyle(SplitPressButtonStyle())
+            }
+        }
+        .padding(16)
+        .background(Color.fuelInk, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.13), lineWidth: 1)
+        )
+    }
+
+    private func heroMetric(label: String, value: String, color: Color, alignment: HorizontalAlignment = .leading) -> some View {
+        VStack(alignment: alignment, spacing: 2) {
+            Text(label)
+                .font(.system(size: 9, weight: .bold))
+                .tracking(0.6)
+                .foregroundStyle(.white.opacity(0.5))
+            Text(value)
+                .font(.fuelReading(.subheadline, weight: .bold))
+                .foregroundStyle(color)
+                .contentTransition(.numericText())
+        }
+    }
+
+    // MARK: 2. Quick-Split Recent Unsplit Drives Strip
+
+    private var quickSplitRecentStrip: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Ready to split")
+                    .font(.subheadline.weight(.bold))
+                Spacer()
+                Text("Recent drives")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 2)
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(unsplitRecentTrips) { trip in
+                        let carName = store.vehicle(trip.vehicleID)?.name ?? "Drive"
+                        let title = trip.tag.isEmpty ? carName : trip.tag
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            quickSplitTrip = trip
+                        } label: {
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack(spacing: 6) {
+                                    Text(title)
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(.primary)
+                                        .lineLimit(1)
+                                    Spacer(minLength: 4)
+                                    Text(trip.cost.map(FuelFormat.money) ?? "—")
+                                        .font(.fuelReading(.caption, weight: .bold))
+                                        .foregroundStyle(colorScheme == .dark ? Color.fuelYellow : Color.fuelAction)
+                                }
+                                HStack {
+                                    Text(trip.km.map { "\(FuelFormat.number($0)) km" } ?? trip.start.formatted(date: .abbreviated, time: .omitted))
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                    Spacer()
+                                    Text("Split ›")
+                                        .font(.caption2.weight(.bold))
+                                        .foregroundStyle(.primary)
+                                }
+                            }
+                            .padding(12)
+                            .frame(width: 176, alignment: .leading)
+                            .background(cardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
+                        }
+                        .buttonStyle(SplitPressButtonStyle())
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: 3. Simplified Debts
+
+    private func simplifiedDebtsSection(transfers: [SimplifiedTransfer]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label("Simplified Debts", systemImage: "wand.and.stars")
+                    .font(.subheadline.weight(.bold))
+                Spacer()
+                Text("\(transfers.count) transfers")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(transfers) { t in
+                HStack(spacing: 8) {
+                    Text("\(t.fromName) → \(t.toName)")
+                        .font(.caption.weight(.semibold))
+                    Spacer()
+                    Text(FuelFormat.money(t.amountAUD))
+                        .font(.fuelReading(.caption, weight: .bold))
+                        .foregroundStyle(accentGreen)
+                    Button {
+                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                        withAnimation(.snappy(duration: 0.24)) {
+                            social.settleTransfer(t)
+                        }
+                        showToast("Settled \(t.fromName) → \(t.toName)")
+                    } label: {
+                        Text("Settle")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(Color.fuelInk)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(Color.fuelYellow, in: Capsule())
+                    }
+                    .buttonStyle(SplitPressButtonStyle())
+                }
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(accentGreen.opacity(colorScheme == .dark ? 0.12 : 0.08), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(accentGreen.opacity(0.28), lineWidth: 1))
+    }
+
+    // MARK: 4. People Balances
+
+    private func peopleBalancesSection(balances: [PersonSplitBalance]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("People")
+                .font(.headline)
+
+            if balances.isEmpty {
+                HStack(spacing: 12) {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.title3)
+                        .foregroundStyle(accentGreen)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Everyone is settled up")
+                            .font(.subheadline.weight(.bold))
+                        Text("When you split a drive, each person's balance appears here.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.vertical, 4)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(balances.enumerated()), id: \.element.id) { idx, person in
+                        personBalanceRow(person: person)
+                        if idx < balances.count - 1 { Divider() }
+                    }
+                }
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
+    }
+
+    private func personBalanceRow(person: PersonSplitBalance) -> some View {
+        let payLine = social.payIDProfile.formattedLine.map { " \($0)" } ?? ""
+        let reminder = "Hey \(person.name), quick FuelTrax fuel split reminder: \(FuelFormat.money(abs(person.netAUD))) for our recent drive\(person.unsettledCount > 1 ? "s" : "").\(payLine)"
+        return HStack(spacing: 10) {
+            Button {
+                selectedPerson = person
+            } label: {
+                HStack(spacing: 10) {
+                    Circle()
+                        .fill(Color.fuelYellow)
+                        .frame(width: 36, height: 36)
+                        .overlay(
+                            Text(String(person.name.prefix(1)).uppercased())
+                                .font(.subheadline.weight(.bold))
+                                .foregroundStyle(Color.fuelInk)
+                        )
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(person.name)
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(.primary)
+                        Text(person.netAUD >= 0
+                             ? "owes you \(FuelFormat.money(person.netAUD))"
+                             : "you owe \(FuelFormat.money(abs(person.netAUD)))")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(person.netAUD >= 0 ? accentGreen : .orange)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+
+            Spacer()
+
+            ShareLink(item: reminder) {
+                Image(systemName: "paperplane.fill")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.primary)
+                    .frame(width: 32, height: 30)
+                    .background(Color.primary.opacity(0.08), in: Capsule())
+            }
+            .buttonStyle(SplitPressButtonStyle())
+
+            Button {
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                withAnimation(.snappy(duration: 0.24)) {
+                    social.settlePerson(personID: person.id)
+                }
+                showToast("Settled up with \(person.name)")
+            } label: {
+                Text("Settle")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.fuelInk)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Color.fuelYellow, in: Capsule())
+            }
+            .buttonStyle(SplitPressButtonStyle())
+        }
+        .padding(.vertical, 9)
+    }
+
+    // MARK: 5. Saved Crews Strip
+
+    private var savedCrewsSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Saved crews")
+                .font(.subheadline.weight(.bold))
+                .padding(.horizontal, 2)
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(social.savedCrews) { crew in
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            crewToSplit = crew
+                        } label: {
+                            HStack(spacing: 7) {
+                                Image(systemName: crew.isDefaultCarpool ? "star.fill" : "person.3.fill")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(colorScheme == .dark ? Color.fuelYellow : Color.fuelInk)
+                                Text(crew.name)
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(.primary)
+                                Text("(\(crew.members.count + 1))")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(cardBackground, in: Capsule())
+                            .overlay(Capsule().strokeBorder(cardBorder, lineWidth: 1))
+                        }
+                        .buttonStyle(SplitPressButtonStyle())
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: 6. All Split Drives Ledger
+
+    private var splitHistorySection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Split history")
+                    .font(.headline)
+                Spacer()
+                if !social.splits.isEmpty {
+                    ShareLink(
+                        item: SplitCSVExport(text: social.exportSplitsCSV()),
+                        preview: SharePreview("FuelTrax Splits.csv")
+                    ) {
+                        Label("CSV", systemImage: "square.and.arrow.up")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(.primary)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(Color.primary.opacity(0.08), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                TextField("Search drives or people...", text: $search)
+                    .font(.subheadline)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(SplitHistoryFilter.allCases) { f in
+                        let active = filter == f
+                        Button {
+                            withAnimation(.spring(response: 0.28, dampingFraction: 0.80)) {
+                                filter = f
+                            }
+                        } label: {
+                            Text(f.rawValue)
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(active ? Color.fuelInk : .primary)
+                                .padding(.horizontal, 11)
+                                .padding(.vertical, 6)
+                                .background {
+                                    if active {
+                                        Capsule()
+                                            .fill(Color.fuelYellow)
+                                            .matchedGeometryEffect(id: "splitsTabFilter", in: filterPillNS)
+                                    } else {
+                                        Capsule().fill(Color.primary.opacity(0.07))
+                                    }
+                                }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
+            if filteredSplits.isEmpty {
+                Text(social.splits.isEmpty
+                     ? "Tap Split a Drive above to divide your first fuel bill."
+                     : "No splits match this filter.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 8)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(filteredSplits.enumerated()), id: \.element.id) { idx, split in
+                        Button {
+                            editingSplit = split
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: split.category.symbol)
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(Color.fuelInk)
+                                    .frame(width: 30, height: 30)
+                                    .background(Color.fuelYellow.opacity(0.9), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(split.title)
+                                        .font(.subheadline.weight(.bold))
+                                        .foregroundStyle(.primary)
+                                        .lineLimit(1)
+                                    Text("\(split.date.formatted(date: .abbreviated, time: .shortened)) · \(split.participants.count) people · \(split.mode.rawValue)")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                VStack(alignment: .trailing, spacing: 2) {
+                                    Text(FuelFormat.money(split.totalAUD))
+                                        .font(.fuelReading(.subheadline, weight: .bold))
+                                        .foregroundStyle(.primary)
+                                    Text(split.isAllSettled ? "Settled" : "\(split.openCount) open")
+                                        .font(.caption2.weight(.bold))
+                                        .foregroundStyle(split.isAllSettled ? accentGreen : .orange)
+                                }
+                            }
+                            .padding(.vertical, 10)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+
+                        if idx < filteredSplits.count - 1 { Divider() }
+                    }
+                }
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
+    }
+
+    private func showToast(_ text: String) {
+        withAnimation(.snappy(duration: 0.22)) { toastText = text }
+        Task {
+            try? await Task.sleep(nanoseconds: 2_200_000_000)
+            await MainActor.run {
+                if toastText == text {
+                    withAnimation { toastText = nil }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Pick a Recent Drive or Custom Bill to Split
+
+private struct SplitDrivePickerSheet: View {
+    @EnvironmentObject private var store: GarageStore
+    @Environment(\.dismiss) private var dismiss
+    let onPickTrip: (Trip) -> Void
+    let onPickCustom: () -> Void
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Button {
+                        dismiss()
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                            onPickCustom()
+                        }
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "plus.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(Color.fuelYellow)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Custom Fuel Bill")
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(.primary)
+                                Text("Enter any fuel or road trip amount manually")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+
+                if !store.trips.isEmpty {
+                    Section("Pick a recent drive") {
+                        ForEach(Array(store.trips.prefix(20))) { trip in
+                            let carName = store.vehicle(trip.vehicleID)?.name ?? "Drive"
+                            Button {
+                                dismiss()
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                                    onPickTrip(trip)
+                                }
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(trip.tag.isEmpty ? carName : trip.tag)
+                                            .font(.subheadline.weight(.semibold))
+                                            .foregroundStyle(.primary)
+                                        Text(trip.start.formatted(date: .abbreviated, time: .shortened))
+                                            .font(.caption2)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Text(trip.cost.map(FuelFormat.money) ?? "—")
+                                        .font(.fuelReading(.subheadline, weight: .bold))
+                                        .foregroundStyle(.primary)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Split a Drive")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }

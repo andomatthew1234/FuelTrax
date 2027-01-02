@@ -17,12 +17,49 @@ private struct HomeScreenIcon: Identifiable {
     ]
 }
 
+enum AppAppearanceMode: String, CaseIterable, Identifiable {
+    case system = "system"
+    case light = "light"
+    case dark = "dark"
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .system: return "System"
+        case .light: return "Light"
+        case .dark: return "Dark"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .system: return "circle.lefthalf.filled"
+        case .light: return "sun.max.fill"
+        case .dark: return "moon.stars.fill"
+        }
+    }
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: return nil
+        case .light: return .light
+        case .dark: return .dark
+        }
+    }
+}
+
 struct AppThemeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("fueltrax.appearanceMode") private var appearanceModeRaw = AppAppearanceMode.system.rawValue
     @State private var selectedName = UIApplication.shared.alternateIconName
     @State private var pendingID: String?
     @State private var changeError: String?
+
+    private var appearanceMode: AppAppearanceMode {
+        AppAppearanceMode(rawValue: appearanceModeRaw) ?? .system
+    }
 
     private var cardBackground: Color {
         colorScheme == .dark ? Color(red: 0.10, green: 0.11, blue: 0.106) : Color(.secondarySystemGroupedBackground)
@@ -36,7 +73,54 @@ struct AppThemeView: View {
         let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 18) {
+                // Appearance (Light / Dark / System)
+                VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Appearance")
+                            .font(.headline)
+                        Text("Manually switch between Light and Dark mode, or follow your iPhone.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 4)
+
+                    HStack(spacing: 10) {
+                        ForEach(AppAppearanceMode.allCases) { mode in
+                            let isSelected = appearanceMode == mode
+                            Button {
+                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                withAnimation(.snappy(duration: 0.22)) {
+                                    appearanceModeRaw = mode.rawValue
+                                }
+                            } label: {
+                                VStack(spacing: 8) {
+                                    Image(systemName: mode.symbol)
+                                        .font(.title3.weight(.semibold))
+                                        .foregroundStyle(isSelected ? Color.fuelInk : .primary)
+                                        .frame(width: 40, height: 40)
+                                        .background(
+                                            isSelected ? Color.fuelYellow : Color.primary.opacity(0.08),
+                                            in: Circle()
+                                        )
+                                    Text(mode.title)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(isSelected ? (colorScheme == .dark ? Color.fuelYellow : .primary) : .secondary)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 14)
+                                .background(cardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                        .strokeBorder(isSelected ? Color.fuelYellow : cardBorder, lineWidth: isSelected ? 1.8 : 1)
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("appearanceMode." + mode.rawValue)
+                        }
+                    }
+                }
+
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Home Screen Icon")
                         .font(.headline)

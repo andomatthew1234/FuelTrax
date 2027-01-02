@@ -17,11 +17,11 @@ struct ReportsView: View {
     @EnvironmentObject private var store: GarageStore
     @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var vehicleID: UUID?
-    @State private var period = ReportPeriod.day
+    @State private var period = ReportPeriod.week
     @State private var anchor = Date()
     @State private var through = Date()
 
-    init(vehicleID: Binding<UUID?>, initialDate: Date = .now, initialPeriod: ReportPeriod = .day) {
+    init(vehicleID: Binding<UUID?>, initialDate: Date = .now, initialPeriod: ReportPeriod = .week) {
         _vehicleID = vehicleID
         _period = State(initialValue: initialPeriod)
         _anchor = State(initialValue: initialDate)

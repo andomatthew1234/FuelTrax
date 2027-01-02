@@ -196,26 +196,26 @@ Scan your fuel reciet to auto-fill the pump price, L filled up, and total price.
 ### OBD-II Dongle
 Pair your OBD-II Dongle for your car if you wish to use one.
 
+## App Customisation/icon
+Choose your Home Screen icon in **Me → Settings → App theme**. All six icons have previews. [See the icon picker](Documentation/App-theme.webp)
 
+## Let's use FuelTrax!
 
+### App Store app
+We will release an App Store app for everyone to use with price TBC. It will be paid to support development, and this is the easiest route but not currently availible.
 
+### Compile it yourself!
+You can compile and run FuelTrax yourself.
+Download the project and open **FuelTrax.xcodeproj** in Xcode.
 
-
-Every other catalogue car also has a Gear page. HiLux and Ranger offer eight options; Q5, RAV4 and CX-5 offer six; Impreza and Corolla offer five. Choices appear on the side-profile illustration and in the optional studio model, with the same short addition animation. The saved accessory IDs continue to use the original garage encoding so existing Prado selections remain intact. Check real-world fitment and towing limits separately.
-
-Choose your Home Screen icon in **Me → Settings → App theme**. All six icons have previews. Alternate icons require FuelTrax Pro or its active trial; Classic remains available for everyone, and a previously selected icon is preserved if Pro access ends. [See the icon picker](Documentation/App-theme.webp)
-
-Open a drive in **Trips** to see its FuelTrax receipt. The total leads, followed by the car, date, distance, litres and duration. The short receipt reference stays with the trip after corrections. **Share receipt** exports the same design as an image and keeps the route and private tag out of the export. [See a sample receipt](Documentation/Signature-receipt.png)
-
-[Phase 1.5 overview and verification](Documentation/Phase1.5/Verification.md) · [Light and dark comparisons](Documentation/Phase1.5/Gallery.html) · [Earlier design audit](Documentation/Design-audit/Audit.md)
-
-## Launch on an iPhone simulator
-
+#### Launch on an iPhone simulator
+**Compile and run**
 1. Open **FuelTrax.xcodeproj** in Xcode. Select **FuelTrax**, choose an iPhone running iOS 26 or later, and press **⌘R**. The checked-in project uses local Swift packages and includes its widget extension.
-2. On a fresh installation, tap **Let’s get started → Add Car → LandCruiser Prado 250**. Choose a trim and exterior colour, then tap **Add to My Garage**. Tap **Continue** to review Toyota’s published **7.6 L/100 km** estimate or enter your dash average. **Add Another Car** opens the custom vehicle editor. [Toyota Australia](https://www.toyota.com.au/discover/news/all-new-landcruiser-prado-improves-off-road-capability)
-3. Enter the pump price in **c/L** on the next screen. **195 c/L** displays as **A$1.95/L**. Each car has its own optional price. Follow or skip the Today, Trips and Garage tour, then tap **Start Using FuelTrax** to reach Today and begin 72 hours of Pro. To defer car setup, choose **Set up later**. Existing garages with saved data open the regular app.
+**Use the app**
+2. On a fresh installation, tap **Let’s get started → Add Car → LandCruiser Prado 250**. Choose a trim and exterior colour, then tap **Add to My Garage**. Tap **Continue** to review the fuel estimate or enter your dash average. **Add Another Car**  allows you to add another.
+3. Enter the pump price in **c/L** on the next screen. **195 c/L** displays as **A$1.95/L**. Each car has its own optional price. Follow or skip the Today, Trips and Garage tour, then tap **Start Using FuelTrax** to reach Today. To defer car setup, choose **Set up later**. Existing garages with saved data open the regular app.
 4. To check a receipt, enter **9 L/100 km** when creating the car and **195 c/L** on the price screen. Choose **Log a Trip** and enter **24 km** for a drive after the price took effect. The receipt shows **2.16 L** and **A$4.21**. Save **2.40 L** and then change the distance to **24.1 km**. The cost stays **A$4.68**. Undo either correction independently.
-5. Choose **Garage → Try Demo**, or run the **FuelTrax Demo** scheme, for a separate sample garage. Select a driving vehicle on Today and tap **Start Driving** to watch simulated measurements arrive while you explore. Open **Garage → Prado → Pairing & sensor diagnostics** to replay a supported, unsupported or interrupted drive. **Garage → FuelTrax Pro & restore** simulates purchases in demo mode. **Reset sample garage** restores the examples with dates relative to today.
+5. Choose **Garage → Try Demo**, or run the **FuelTrax Demo** scheme, for a separate sample garage. Select a driving vehicle on Today and tap **Start Driving** to watch simulated measurements arrive while you explore. Open **Garage → Prado → Pairing & sensor diagnostics** to replay a supported, unsupported or interrupted drive. **Reset sample garage** restores the examples with dates relative to today.
 
 Run the tests from this directory. Substitute an installed simulator name from the device list.
 
@@ -230,19 +230,17 @@ xcodebuild -project FuelTrax.xcodeproj -scheme FuelTrax \
 
 XcodeGen is optional. Maintainers can regenerate the project with `xcodegen generate` after changing `project.yml`.
 
-## Sign and set up an iPhone
+#### Sign and install to your own iPhone!
 
 Under **Signing & Capabilities**, select your team for **FuelTrax** and **FuelTraxWidget**. Choose unique bundle IDs, keeping the widget ID prefixed with the app ID. Register a shared App Group, enable it for both identifiers, and set the project's **FUELTRAX_APP_GROUP** build setting to its name. Use matching profiles. Enable Developer Mode on the iPhone, select it in Xcode and run **FuelTrax**.
 
 On the first **Start Driving**, FuelTrax asks for **While Using the App** location access to measure kilometres. You can manage GPS under **Garage → Tracking & route privacy**. With **Save route map** off, the app draws the active route in memory and clears those coordinates when the drive ends. Measured distance stays on the receipt. You can also enter kilometres and litres directly on the trip receipt or use **Log a Trip** afterward.
 
-FuelTrax preselects your car if there is only one active vehicle. In a multi-car garage, choose **Driving vehicle** on Today. FuelTrax remembers that choice across drives. If the car is uncertain, you can start unassigned and choose it on the receipt. The vehicle filter on Today controls the totals you see. Use **Start Driving** and **Stop Driving** for each journey, including journeys with CarPlay or a paired adapter.
 
-Before tapping **Start Driving**, choose a mode from the dropdown on Today. **Average accuracy** uses the car’s combined average. **City** and **Freeway** use the car’s city and highway averages where entered under **Garage → vehicle → Edit Vehicle**, falling back to its combined average. **Dynamic** blends those rates using the observed speed and acceleration of each GPS segment and estimates fuel at stops. The selected mode and drive estimate are saved with the trip. Direct fuel readings take priority. **Manual input** waits for litres on the trip receipt. **Pair a dongle** appears as a disabled coming-soon choice in the dropdown.
+## Fuel usage documentation
 
-**Learn My Car** measures a combined average from full-tank fill-ups. Choosing **Use for future trips** updates that baseline and scales any saved city and freeway averages by the same proportion, so future Dynamic drives use the measured result. Existing trips retain their recorded inputs. Dynamic remains an estimate rather than a direct fuel reading; the receipt identifies its source and flags location gaps that may leave distance and fuel incomplete.
-
-**Towing** starts from Dynamic and asks for a loaded trailer weight before the drive. The Prado 250 pre-fills Toyota Australia's published 3,500 kg braked tow limit; other cars need their exact rated limit entered first. Light, Medium and Heavy presets use 20%, 45% and 85% of that limit, rounded to 25 kg. The selected weight is saved on the trip. Extra estimated fuel comes from rolling resistance, positive acceleration and an assumed trailer aerodynamic profile at the observed speed. A direct vehicle fuel reading still takes priority. Trailer shape, wind, gradients and drivetrain behaviour cannot be inferred from weight and GPS alone, so this remains an unvalidated estimate. Check the vehicle, towbar and trailer limits independently. [Toyota Australia Prado specification table](https://www.toyota.com.au/-/media/toyota/main-site/vehicle-hubs/prado/files/20250924_landcruiser_prado_spec_table_gto009429.pdf)
+ ### Towing mode
+ Towing starts from Dynamic and asks for a loaded trailer weight before the drive. The Prado 250 pre-fills Toyota Australia's published 3,500 kg braked tow limit; other cars need their exact rated limit entered first. Light, Medium and Heavy presets use 20%, 45% and 85% of that limit, rounded to 25 kg. The selected weight is saved on the trip. Extra estimated fuel comes from rolling resistance, positive acceleration and an assumed trailer aerodynamic profile at the observed speed. A direct vehicle fuel reading still takes priority. Trailer shape, wind, gradients and drivetrain behaviour cannot be inferred from weight and GPS alone, so this remains an unvalidated estimate. Check the vehicle, towbar and trailer limits independently.
 
 ### Fuel at a stop
 
@@ -250,45 +248,37 @@ During a recorded drive, FuelTrax uses stationary GPS fixes to estimate idling, 
 
 Without engine data, FuelTrax assumes a conventional petrol or diesel engine stays on during an observed stop. Direct fuel readings take priority, and a paired adapter reporting zero RPM indicates the engine has stopped. For a known hybrid, FuelTrax needs evidence that the engine is running to estimate idling. The trip receipt shows estimated idling separately in its calculation details. [Stationary drive in Simulator](Documentation/Idling-drive.webp)
 
-## Verify the Veepeak and Prado
+## OBD-II direct access fuel readings
+For the most accurate fuel readings, you can purchase an OBD-II device that gets the readings from the engine directly and reports it to the app. Every car (usally when made in 2001 or later) is required to have this port. 
 
-1. Park, plug in the **Veepeak OBDCheck BLE**, turn on the ignition and close competing adapter apps. Choose **Pair Dongle** in the Prado's fuel settings. Open **Pairing & sensor diagnostics → Scan for adapters**, grant Bluetooth access and select the adapter inside FuelTrax. [Veepeak instructions](https://veepeak.com/pages/obdcheck-ble-user-instructions)
-2. With the engine running, check the advertised sensors and live data. RPM confirms connectivity. Direct fuel-rate support on the Australian 2025 Prado still needs verification. A custom cumulative counter requires a documented vehicle-specific read-only sensor and adequate resolution.
-3. Tap **Start Driving** while parked. With a passenger monitoring the phone, follow a known route that includes idling, a brief adapter disconnect and a locked-screen interval. After parking, verify that the drive is still open, then tap **Stop Driving**. Compare the saved distance and litres with independent readings and check the receipt for gaps. Use the saved dash average or enter trip litres when fuel readings are unavailable.
+### Setup OBD-II
+1. Park, plug in the **Veepeak OBDCheck BLE** (or other supported OBD-II adaptors) to your car (with the ignition on). Make sure you haven't got any other apps using OBD-II sensors (close them if you have any).
 
-## CarPlay and purchases
+On the Today page of FuelTrax, switch from **Dynamic** or any other modes you are on to "Pair Dongle" mode. Simply select "Scan for adaptor", select your aaptor, and you're done! Select "Start Driving" and use the adaptor as normal.
 
-In **Me → Settings** or during car setup, enable automatic starting to record with the last driven available vehicle in Automatic mode. Drivers with one car can use it from their first trip. With multiple cars and no previous trip, FuelTrax asks which car to use. The preference starts off.
+###
+[Veepeak instructions](https://veepeak.com/pages/obdcheck-ble-user-instructions)
 
-For **Start Recommendations** or automatic starting in the standard build, create an iPhone Shortcuts personal automation for **CarPlay → Connects → Run Immediately** and choose FuelTrax’s **Show Start Recommendation** action. Pair it with **CarPlay → Disconnects → End Start Recommendation** to remove the card when leaving the car. Allow Live Activities for FuelTrax. The CarPlay-enabled app also requests the reminder when its CarPlay scene connects. Tap the vehicle name on iPhone to cycle through three recent cars, **More** to choose from the garage, **Play** to start recording or **Dismiss** to clear the card.
+### Compatiblity and support
 
-To add **Fuel Today** to a vehicle’s CarPlay widget stack, open **Settings → General → CarPlay → your car → Widgets → Add Widgets** on the iPhone and choose FuelTrax’s **Fuel Today**. Select a vehicle or leave the selection empty for all cars. When parked, the widget shows today’s spend and distance. During a drive, it shows the active car and cost with **Stop Driving**. The button works on touchscreen CarPlay displays; the system disables widget controls on displays without touch. [Preview the parked widget layout](Documentation/Fuel-Today-glance.png) · [Apple’s CarPlay widget guide](https://support.apple.com/guide/iphone/iphb4d6a0bbb/ios)
+We suport most OBD-II adaptors that you can buy from anywhere! It must, however:
+* Support Bluetooth-LE connection
+* Support connection to iOS and direct access to apps
+* Support your car
 
-During a drive, **Show Active Trip** can activate its Live Activity. The CarPlay Dashboard tile shows the vehicle, trip cost and elapsed time. It labels estimates and stale readings, and shows the car’s artwork when there is room. Apple disables buttons in CarPlay Live Activities, so the Stop control lives in the separate **Fuel Today** widget and the entitlement-enabled CarPlay app screen. [Compare the previous and updated Dashboard tile](Documentation/CarPlay-active-drive-comparison.webp)
+If you wish to use our optimised adaptor that we know works, you can buy it from Amazon.
+[Get it from Amazon](https://www.amazon.com.au/s?k=Veepeak+OBDCheck+BLE+OBD2+Scanner)
 
-The Lock Screen and expanded Dynamic Island show the latest available readings and a **Stop Driving** button. Tap the activity body to reopen Driving Mode. iOS can defer measurement updates while the app is suspended. Both displays use coordinate-free summaries.
+# Pricing, objectives, advertising, and App Store release
 
-For the full CarPlay icon, request Apple's **Driving Task** approval for your app ID. Enable the approved capability and generate a development provisioning profile containing **com.apple.developer.carplay-driving-task** and the shared App Group. Assign that profile to the app's **CarPlay** configuration and an App Group profile to the widget. Install with the **FuelTrax CarPlay** scheme and check **Start Driving**, **Stop Driving** and the saved trip on the parked Prado. Approval is required for personal device testing. [Apple entitlement request](https://developer.apple.com/contact/carplay/)
+- The app will cost between $1.99 and $9.99 on the App Store (excact price TBC).
+- A LITE version will release free with only the main Home page, missing out on Fuel Map, Feed, Splits, History, garage customisation, and more.
+- There will be **no sponsorships or advertising** whatsoever in the app as a goodwill guesture.
+- Community feedback is appreciated.
+- In later releases, diagnostics about the app **may be collected** to improve the app.
 
-The onboarding trial is an app-granted 72-hour preview. Finishing setup records its original dates locally. Paid entitlements take priority, and trial expiry keeps the garage and history intact. A purchase is a separate, optional action under **Garage → FuelTrax Pro & restore**.
 
-The **FuelTrax** Run action selects **Configuration/StoreKit/FuelTrax.storekit**. Use the real garage for Xcode's local StoreKit purchase sheet and **Debug → StoreKit → Manage Transactions** for refunds. AU Pro is **A$19.99** for v1–v6, with an optional **A$5.99** extension for v7–v8. A new v4 buyer owns through v9. **Sources/FuelIntegrations/ProCoverage.swift** defines release numbers, feature introductions and immutable product windows. Existing unlocked features continue in later binaries. [Apple StoreKit testing](https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode)
-
-Before release, the owner must configure the matching non-consumables, storefront prices and agreements in App Store Connect, verify sandbox purchases and restore, and submit the app and products. Add new coverage windows for future major releases and retain the original product IDs.
-
-## Verification
-
-The [Phase 1 verification report and simulator screenshots](Documentation/Phase1/Verification.md) cover Driving Mode, the native Live Activity and the shareable receipt. The earlier onboarding release passed 36 Swift package tests and 21 distinct iPhone simulator tests.
-
-| Environment | Result |
-| --- | --- |
-| Swift package tests on this Mac | Covered the exact 72-hour boundary, repeat grants, paid access, pricing, trip corrections, sensor and GPS handling, reports and OCR. |
-| iPhone 17 and iPhone 17e simulators, iOS 27.2 | Exercised the five steps, the Prado preset, independent averages and prices for two cars, deferred setup, the read-only example, large accessibility text, resuming setup and returning after completion. Manual Start/Stop, GPS acceptance and denial, editable receipts, trial expiry while open and on foreground wake, StoreKit purchase and restore, and CSV export were also checked. |
-| Upgrade from an earlier simulator garage | Opened Today without a trial. The existing vehicle, fill-up and trip records matched their pre-upgrade contents. |
-| Device SDK, deployment target iOS 26 | Built the normal Release app and the optional CarPlay configuration, including the widget extension, with signing disabled. |
-| Physical iPhone and Prado | Field verification is outstanding for Veepeak sensors, locked/background tracking, camera capture and the CarPlay head unit. Actual storefront purchases require owner configuration. |
-
-# AI usage declaration
+# AI usage declaration for Hackatime
 I used Google Antigravity as a coding assistant to build some parts of the FuelTrax app, including some app sections, features, text, and code throughout the app. Most of the main features (eg. the algorithm) were partly generated by AI agents.
 
 This is a continuation of an existing project, and only new tracked hours are submitted. I personally designed the app features, tested and debugged the code on device/simulator, and made manual edits to the UI layout, readme, text, and changes to the app (eg. the fuel map and APIs). I am unable to have an entire list of the things that were partly generated by AI, but I can guarentee that I understand how the app works, I brainstormed, understood, planned, and partly implemented the changes (it was not autonomous AI or vibecoding), and the design and text are almost entirely my own. Use of AI did **not** change the output of what was made in the app, and AI text and features are gradually being replaced by me and rolled out.

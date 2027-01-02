@@ -881,22 +881,11 @@ struct HistoryFeedView: View {
         let unassignedTrips = store.trips.filter { $0.vehicleID == nil }
         let activeStop = (runtime.activeFuelStop?.phase != .approved) ? runtime.activeFuelStop : nil
         let deferredStop = runtime.deferredFillUps.first
+        let unsettledSplits = social.splits.filter { !$0.isAllSettled }
         let recentPreview = Array(store.trips.prefix(2))
 
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                // DYNAMIC WIDGET 0: Incoming ShareDrive Invite Banner
-                if let invite = social.pendingShareDriveInvite {
-                    shareDriveInviteBanner(invite: invite)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                }
-
-                // DYNAMIC WIDGET 0B: Post-ShareDrive Auto Split Prompt
-                if let prompt = social.pendingShareDriveSplit {
-                    shareDriveSplitBanner(prompt: prompt)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                }
-
                 // DYNAMIC WIDGET 1: Possible Fill-Up Detected
                 if let stop = activeStop {
                     detectedFillUpWidget(stop: stop)
@@ -912,14 +901,23 @@ struct HistoryFeedView: View {
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
 
-                // DYNAMIC WIDGET 3: Biggest Fuel Price Drop Near You
+                // DYNAMIC WIDGET 3: Unsettled Splits Card
+                if !unsettledSplits.isEmpty {
+                    unsettledSplitsWidget(splits: unsettledSplits)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
+
+                // DYNAMIC WIDGET 4: Biggest Fuel Price Drop Near You
                 if let drop = biggestDrop {
                     biggestPriceDropWidget(drop: drop)
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
 
-                // F4 MILESTONES & JOURNAL
+                // F4 CARD 1: Personal Best
                 personalBestCard
+
+                // F4 CARD 2: Quick Navigation Hub (Splits / My History / Log fill up)
+                quickHubNavigationCard
 
                 garageMilestoneCard
 
@@ -930,8 +928,6 @@ struct HistoryFeedView: View {
                 if !recentPreview.isEmpty {
                     recentPreviewCard(trips: recentPreview)
                 }
-
-                quickFooterCard
             }
             .frame(maxWidth: InstrumentLayout.readingWidth)
             .padding(.horizontal, InstrumentLayout.pageInset)
@@ -1634,38 +1630,178 @@ struct HistoryFeedView: View {
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
     }
 
-    // MARK: Quick Footer Card
+    // MARK: Unsettled Splits Feed Card
 
-    private var quickFooterCard: some View {
-        HStack(spacing: 10) {
-            Button { showFillUp = true } label: {
-                Label("Log Fill-Up", systemImage: "fuelpump.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .frame(maxWidth: .infinity, minHeight: 46)
-                    .background(cardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
+    private func unsettledSplitsWidget(splits: [TripSplit]) -> some View {
+        let owedToMe = social.totalOwedToMe
+        let iOwe = social.totalIOwe
+        let openPeopleCount = splits.reduce(0) { $0 + $1.openCount }
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: "person.2.fill")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.fuelInk)
+                    .frame(width: 24, height: 24)
+                    .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                Text("UNSETTLED SPLITS")
+                    .font(.caption2.weight(.bold))
+                    .tracking(0.8)
+                    .foregroundStyle(colorScheme == .dark ? Color.fuelYellow : Color.fuelAction)
+                Spacer()
+                Text("\(splits.count) \(splits.count == 1 ? "drive" : "drives") · \(openPeopleCount) open")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
             }
-            .buttonStyle(.plain)
 
-            Button {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(owedToMe > 0.01 ? "Owed to you" : "You owe")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text(FuelFormat.money(owedToMe > 0.01 ? owedToMe : iOwe))
+                        .font(.fuelReading(.title3, weight: .bold))
+                        .foregroundStyle(owedToMe > 0.01 ? accentGreen : .orange)
+                }
+
+                Spacer(minLength: 6)
+
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    withAnimation(reduceMotion ? nil : .snappy(duration: 0.30, extraBounce: 0.04)) {
+                        runtime.historySection = .splits
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text("Settle up")
+                        Image(systemName: "arrow.right")
+                            .font(.caption2.weight(.bold))
+                    }
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.fuelInk)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 9)
+                    .background(Color.fuelYellow, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+
+            VStack(spacing: 6) {
+                ForEach(splits.prefix(2)) { split in
+                    Button {
+                        withAnimation(reduceMotion ? nil : .snappy(duration: 0.30, extraBounce: 0.04)) {
+                            runtime.historySection = .splits
+                        }
+                    } label: {
+                        HStack {
+                            Text(split.title)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+                            Spacer()
+                            Text("\(split.openCount) unpaid · \(FuelFormat.money(split.totalAUD))")
+                                .font(.caption2.weight(.semibold).monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .padding(16)
+        .background(cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.fuelYellow.opacity(0.35), lineWidth: 1))
+    }
+
+    // MARK: Quick Navigation Hub Card (Second Card in Feed)
+
+    private var quickHubNavigationCard: some View {
+        VStack(spacing: 0) {
+            quickHubRow(
+                icon: "person.2.fill",
+                tint: Color.fuelYellow,
+                iconForeground: Color.fuelInk,
+                title: "Splits",
+                subtitle: "Split fuel price funds."
+            ) {
+                withAnimation(reduceMotion ? nil : .snappy(duration: 0.30, extraBounce: 0.04)) {
+                    runtime.historySection = .splits
+                }
+            }
+
+            Divider().padding(.leading, 54)
+
+            quickHubRow(
+                icon: "clock.arrow.circlepath",
+                tint: Color.blue,
+                iconForeground: .white,
+                title: "My History",
+                subtitle: "History of your trips."
+            ) {
                 withAnimation(reduceMotion ? nil : .snappy(duration: 0.30, extraBounce: 0.04)) {
                     runtime.historySection = .history
                 }
-            } label: {
-                HStack(spacing: 4) {
-                    Text("Full History")
-                    Image(systemName: "arrow.right")
-                        .font(.caption.weight(.bold))
-                }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(colorScheme == .dark ? Color.fuelYellow : Color.fuelAction)
-                .frame(maxWidth: .infinity, minHeight: 46)
-                .background(cardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
             }
-            .buttonStyle(.plain)
+
+            Divider().padding(.leading, 54)
+
+            quickHubRow(
+                icon: "fuelpump.fill",
+                tint: accentGreen,
+                iconForeground: Color.fuelInk,
+                title: "Log fill up",
+                subtitle: "Log a fill-up now."
+            ) {
+                showFillUp = true
+            }
         }
+        .padding(.vertical, 4)
+        .background(cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
+    }
+
+    private func quickHubRow(
+        icon: String,
+        tint: Color,
+        iconForeground: Color,
+        title: String,
+        subtitle: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            action()
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(iconForeground)
+                    .frame(width: 34, height: 34)
+                    .background(tint, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.primary)
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 6)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 11)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: Load Biggest Nearby Fuel Price Drop

@@ -16,9 +16,15 @@ struct FuelTraxApp: App {
     @UIApplicationDelegateAdaptor(FuelAppDelegate.self) private var appDelegate
     @StateObject private var runtime = FuelRuntime.shared
     @Environment(\.scenePhase) private var phase
+    @AppStorage("fueltrax.appearanceMode") private var appearanceModeRaw = AppAppearanceMode.system.rawValue
+
+    private var preferredScheme: ColorScheme? {
+        (AppAppearanceMode(rawValue: appearanceModeRaw) ?? .system).colorScheme
+    }
+
     var body: some Scene {
         WindowGroup {
-            FuelLaunchPresentation {
+            FuelLaunchPresentation(isOnboarding: !runtime.demo && runtime.onboarding.step == .ignition && runtime.tracker.active == nil) {
                 HomeShell(runtime: runtime, store: runtime.store, tracking: runtime.tracker, onboarding: runtime.onboarding)
                     .id(runtime.demo).environmentObject(runtime.store).environmentObject(runtime)
                     .environment(\.locale, Locale(identifier: "en_AU"))
@@ -28,6 +34,7 @@ struct FuelTraxApp: App {
                         if value == .active { runtime.refresh(); Task { await DriveAlerts.shared.refresh() } }
                     }
             }
+            .preferredColorScheme(preferredScheme)
         }
     }
 }
@@ -162,37 +169,17 @@ struct HomeTabs: View {
 private struct HistoryHubView<DemoToolbar: ToolbarContent>: View {
     @ObservedObject var runtime: FuelRuntime
     @ObservedObject var tracking: TrackingController
-    @ObservedObject private var social = SocialStore.shared
     let arrival: TabArrival?
     let demoControl: DemoToolbar
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private let primarySections: [FuelRuntime.HistorySection] = [.feed, .socials, .history]
-
-    private var pickerBinding: Binding<FuelRuntime.HistorySection> {
-        Binding(
-            get: {
-                runtime.historySection == .shareDrive ? .socials : runtime.historySection
-            },
-            set: { next in
-                if reduceMotion {
-                    runtime.historySection = next
-                } else {
-                    withAnimation(.snappy(duration: 0.30, extraBounce: 0.04)) {
-                        runtime.historySection = next
-                    }
-                }
-            }
-        )
-    }
-
     private var sectionBinding: Binding<FuelRuntime.HistorySection> {
         Binding(
             get: {
-                if runtime.historySection == .shareDrive && social.activeShareDrive == nil {
-                    return .socials
+                if FuelRuntime.HistorySection.activeTabs.contains(runtime.historySection) {
+                    return runtime.historySection
                 }
-                return runtime.historySection
+                return .splits
             },
             set: { next in
                 if reduceMotion {
@@ -207,63 +194,25 @@ private struct HistoryHubView<DemoToolbar: ToolbarContent>: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            if let session = social.activeShareDrive {
-                let viewingConvoy = runtime.historySection == .shareDrive
-                Button {
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                    withAnimation(reduceMotion ? nil : .snappy(duration: 0.28)) {
-                        runtime.historySection = viewingConvoy ? .socials : .shareDrive
-                    }
-                } label: {
-                    HStack(spacing: 8) {
-                        Circle()
-                            .fill(Color.green)
-                            .frame(width: 7, height: 7)
-                        Text("ShareDrive Live · \(session.participantIDs.count + 1) people")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(.white)
-                        Spacer()
-                        Text(viewingConvoy ? "Back to Socials" : "Open Convoy ›")
-                            .font(.caption2.weight(.bold))
-                            .foregroundStyle(Color.fuelYellow)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(Color.fuelInk, in: Capsule())
-                    .overlay(Capsule().strokeBorder(Color.white.opacity(0.14), lineWidth: 1))
-                    .padding(.horizontal, InstrumentLayout.pageInset)
-                    .padding(.top, 6)
-                    .padding(.bottom, 4)
-                }
-                .buttonStyle(.plain)
-                .transition(.move(edge: .top).combined(with: .opacity))
-            }
-
-            TabView(selection: sectionBinding) {
-                HistoryFeedView(tracking: tracking)
-                    .tag(FuelRuntime.HistorySection.feed)
-                SocialsTabView(social: social, tracking: tracking)
-                    .tag(FuelRuntime.HistorySection.socials)
-                if social.activeShareDrive != nil {
-                    ShareDriveTabView(social: social, tracking: tracking)
-                        .tag(FuelRuntime.HistorySection.shareDrive)
-                }
-                MergedHistoryView(vehicleID: $runtime.filter,
-                                  initialDate: runtime.dashboardReport?.day ?? .now,
-                                  initialPeriod: runtime.dashboardReport?.period ?? .week)
-                    .id(runtime.dashboardReport?.id)
-                    .tag(FuelRuntime.HistorySection.history)
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
+        TabView(selection: sectionBinding) {
+            HistoryFeedView(tracking: tracking)
+                .tag(FuelRuntime.HistorySection.feed)
+            SplitsTabView()
+                .tag(FuelRuntime.HistorySection.splits)
+            MergedHistoryView(vehicleID: $runtime.filter,
+                              initialDate: runtime.dashboardReport?.day ?? .now,
+                              initialPeriod: runtime.dashboardReport?.period ?? .week)
+                .id(runtime.dashboardReport?.id)
+                .tag(FuelRuntime.HistorySection.history)
         }
+        .tabViewStyle(.page(indexDisplayMode: .never))
         .background(Color(.systemGroupedBackground))
         .animation(reduceMotion ? nil : .snappy(duration: 0.30, extraBounce: 0.04), value: runtime.historySection)
         .modifier(TabArrivalMotion(tab: 2, arrival: arrival))
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Picker("History section", selection: pickerBinding) {
-                    ForEach(primarySections) { section in
+                Picker("History section", selection: sectionBinding) {
+                    ForEach(FuelRuntime.HistorySection.activeTabs) { section in
                         Text(section.rawValue).tag(section)
                     }
                 }

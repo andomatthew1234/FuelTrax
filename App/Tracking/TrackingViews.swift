@@ -230,9 +230,12 @@ struct PairingView: View {
     @ObservedObject private var adapter: BluetoothAdapter
     @State private var profile: AdapterProfile
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
     @State private var editing = false
     @State private var showSource = false
-    @Environment(\.openURL) private var openURL
+    @State private var showLearnMore = false
+
+    private static let amazonOBDURL = URL(string: "https://www.amazon.com.au/s?k=Veepeak+OBDCheck+BLE+OBD2+Scanner")!
 
     init(controller: TrackingController, vehicleID: UUID) {
         self.controller = controller
@@ -240,7 +243,7 @@ struct PairingView: View {
         _adapter = ObservedObject(wrappedValue: controller.adapter)
         let previous = controller.adapter.bindings.values.first { $0.vehicles.contains(vehicleID) }?.sensorProfile(for: vehicleID)
         let saved = UserDefaults.standard.data(forKey: Self.profileKey(controller, vehicleID))
-            .flatMap {try? JSONDecoder().decode(AdapterProfile.self, from: $0)}
+            .flatMap { try? JSONDecoder().decode(AdapterProfile.self, from: $0) }
         _profile = State(initialValue: saved ?? previous ?? .veepeak)
     }
 
@@ -248,77 +251,304 @@ struct PairingView: View {
         "FuelTrax.profile." + (controller.isDemo ? "demo." : "garage.") + id.uuidString
     }
 
+    private var boundAdapters: [(key: UUID, value: AdapterBinding)] {
+        adapter.bindings
+            .filter { $0.value.vehicles.contains(vehicleID) }
+            .sorted { $0.key.uuidString < $1.key.uuidString }
+    }
+
+    private var isScanning: Bool {
+        adapter.status.localizedCaseInsensitiveContains("scan")
+    }
+
+    private var isConnected: Bool {
+        !adapter.readings.isEmpty || adapter.status.localizedCaseInsensitiveContains("connected")
+    }
+
     var body: some View {
-        Form {
+        List {
+            // Quiet, native Apple-style header
+            Section {
+                VStack(spacing: 12) {
+                    Image(systemName: isConnected ? "checkmark.circle.fill" : "cable.connector.horizontal")
+                        .font(.system(size: 36, weight: .light))
+                        .foregroundStyle(isConnected ? .green : .primary)
+                        .padding(.top, 8)
+
+                    VStack(spacing: 8) {
+                        Text(isConnected ? "Adaptor Connected" : "Pair OBD-II Adaptor")
+                            .font(.title3.weight(.semibold))
+
+                        if controller.isDemo {
+                            Text("Replay a simulated OBD-II drive below to preview live sensor readings.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        } else {
+                            VStack(spacing: 8) {
+                                Text("If you want the best fuel accuracy possible, you can purchase and use an **OBD-II adaptor** to get the fuel readings directly from the car. Instead of guessing your fuel usage using an algorithm, we can see exactly how many L of fuel were used on your car.")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.center)
+
+                                Button("Learn more") {
+                                    showLearnMore = true
+                                }
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Color.fuelAction)
+
+                                Text("Plug a supported OBD-II device into your car’s OBD-II port and turn on the ignition. Then, scan for nearby adaptors.")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.center)
+                                    .padding(.top, 2)
+                            }
+                        }
+                    }
+
+                    if !controller.isDemo && adapter.canInspect(vehicleID) {
+                        Button {
+                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                            adapter.scan(profile: profile)
+                        } label: {
+                            HStack(spacing: 8) {
+                                if isScanning {
+                                    ProgressView()
+                                        .controlSize(.small)
+                                        .tint(Color.fuelInk)
+                                }
+                                Text(isScanning ? "Scanning…" : "Scan for Adapter")
+                                    .font(.subheadline.weight(.semibold))
+                            }
+                            .foregroundStyle(Color.fuelInk)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.top, 4)
+
+                        if !adapter.status.isEmpty {
+                            Text(adapter.status)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
+            }
+
             if controller.isDemo {
                 Section {
                     ForEach(DriveTrace.allCases, id: \.self) { trace in
-                        Button(trace.rawValue) { controller.replay(trace, vehicleID: vehicleID) }
-                            .disabled(controller.active != nil)
-                    }
-                } header: { Text("Simulated adapter") }
-                  footer: { Text("Each replay saves a two-minute drive in the demo garage.") }
-            } else if !adapter.canInspect(vehicleID) {
-                Text("The adapter is measuring a different vehicle’s drive. Open its diagnostics, or stop that drive to pair this car.")
-            } else {
-                Section {
-                    LabeledContent("Adapter profile", value: profile.name)
-                    Button("Scan for adapters", systemImage: "antenna.radiowaves.left.and.right") { adapter.scan(profile: profile) }
-                    Text(adapter.status).font(.callout).foregroundStyle(.secondary)
-                    ForEach(adapter.nearby) { nearby in
                         Button {
-                            adapter.pair(nearby.id, vehicle: vehicleID, profile: profile)
-                        } label: { Label("Pair " + nearby.name, systemImage: "link") }
-                    }
-                    Button("Open Settings") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
-                } header: { Text("Pair Dongle") }
-                  footer: { Text("Park, plug the adapter into the OBD port and turn on the ignition. Close other OBD apps. Bluetooth access lets FuelTrax find and connect to nearby adapters.") }
-                let bound = adapter.bindings.filter { $0.value.vehicles.contains(vehicleID) }.sorted { $0.key.uuidString < $1.key.uuidString }
-                if !bound.isEmpty {
-                    Section("Paired for this vehicle") {
-                        ForEach(bound, id: \.key) { id, binding in
-                            VStack(alignment: .leading) {
-                                Text(binding.name)
-                                Text(binding.vehicles.count == 1 ? "Dedicated to this vehicle" : "Shared · uses the vehicle selected on Today")
-                                    .font(.caption).foregroundStyle(.secondary)
+                            controller.replay(trace, vehicleID: vehicleID)
+                        } label: {
+                            HStack {
+                                Text(trace.rawValue)
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                Image(systemName: "play.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
                             }
-                            Button("Forget for this vehicle", role: .destructive) { adapter.forget(vehicleID, id: id) }
+                        }
+                        .disabled(controller.active != nil)
+                    }
+                } header: {
+                    Text("Simulated Adapter")
+                } footer: {
+                    Text("Each replay saves a two-minute drive in the demo garage.")
+                }
+            } else if !adapter.canInspect(vehicleID) {
+                Section {
+                    Text("The adapter is currently measuring another vehicle’s drive. Stop that drive first to pair this car.")
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                // Discovered nearby adapters
+                if !adapter.nearby.isEmpty {
+                    Section("Nearby Adapters") {
+                        ForEach(adapter.nearby) { nearby in
+                            Button {
+                                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                                adapter.pair(nearby.id, vehicle: vehicleID, profile: profile)
+                            } label: {
+                                HStack {
+                                    Text(nearby.name)
+                                        .foregroundStyle(.primary)
+                                    Spacer()
+                                    Text("Pair")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(Color.fuelAction)
+                                }
+                            }
                         }
                     }
                 }
+
+                // Already paired adapters for this car
+                if !boundAdapters.isEmpty {
+                    Section("Paired Adapter") {
+                        ForEach(boundAdapters, id: \.key) { id, binding in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(binding.name)
+                                        .font(.body)
+                                    Text(binding.vehicles.count == 1 ? "Dedicated to this vehicle" : "Shared across vehicles")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Button("Forget", role: .destructive) {
+                                    adapter.forget(vehicleID, id: id)
+                                }
+                                .font(.subheadline)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Clean, understated Amazon AU buy link
+            Section {
+                Button {
+                    openURL(Self.amazonOBDURL)
+                } label: {
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Veepeak OBDCheck BLE")
+                                .font(.body.weight(.medium))
+                                .foregroundStyle(.primary)
+                            Text("Recommended Bluetooth LE adapter for iPhone")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        HStack(spacing: 3) {
+                            Text("Amazon")
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption2.weight(.semibold))
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.fuelAction)
+                    }
+                }
+                .accessibilityIdentifier("obdAmazonBuyButton")
+            } header: {
+                Text("Need an Adapter?")
+            }
+
+            // Live sensor readings (only when not demo and can inspect)
+            if !controller.isDemo && adapter.canInspect(vehicleID) {
                 Section {
-                    if adapter.readings.isEmpty { Text("Live sensor availability appears after connecting with the ignition on.") }
-                    ForEach(adapter.readings.keys.sorted(), id: \.self) { key in
-                        LabeledContent(key, value: adapter.readings[key] ?? "")
+                    if adapter.readings.isEmpty {
+                        Text("Waiting for ignition…")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(adapter.readings.keys.sorted(), id: \.self) { key in
+                            LabeledContent(key, value: adapter.readings[key] ?? "")
+                        }
                     }
                     if !adapter.log.isEmpty {
-                        DisclosureGroup("Recent diagnostic replies", isExpanded: $showSource) {
+                        DisclosureGroup("Diagnostic log", isExpanded: $showSource) {
                             ForEach(Array(adapter.log.enumerated()), id: \.offset) { _, entry in
-                                Text(entry).font(.caption.monospaced())
+                                Text(entry)
+                                    .font(.caption.monospaced())
+                                    .foregroundStyle(.secondary)
                             }
                         }
                     }
-                } header: { Text("Sensor diagnostics") }
-                  footer: { Text("RPM shows when the engine is running. FuelTrax uses direct fuel readings when available and can estimate fuel from distance and idling time.") }
-            }
-            Section {
-                Button("Edit compatible adapter profile", systemImage: "slider.horizontal.3") { editing = true }
-                if profile != .veepeak {
-                    Button("Use built-in Veepeak profile") { select(.veepeak) }
+                } header: {
+                    Text("Live Sensors")
+                } footer: {
+                    Text("RPM appears when the engine is running. FuelTrax uses direct fuel readings when supported by your car.")
                 }
-            } header: { Text("Custom profiles") }
+            }
+
+            // Troubleshooting Steps
+            Section("Troubleshooting") {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("1. Confirm the OBD-II adaptor is supported")
+                        .font(.subheadline.weight(.semibold))
+                    Text("Please use the recommended adaptor or a supported Bluetooth-LE adaptor for best compatibility.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 2)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("2. Close other apps")
+                        .font(.subheadline.weight(.semibold))
+                    Text("If any other apps are using the OBD-II adaptor, close them before using FuelTrax.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 2)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("3. Turn on the ignition")
+                        .font(.subheadline.weight(.semibold))
+                    Text("Your car’s ignition must be on for the OBD-II adaptor to function.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 2)
+            }
+
+            // Settings & Custom Profile
+            Section("Advanced") {
+                Button {
+                    editing = true
+                } label: {
+                    HStack {
+                        Text("Adapter Profile")
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Text(profile.name)
+                            .foregroundStyle(.secondary)
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                    }
+                }
+
+                if profile != .veepeak {
+                    Button("Reset to Veepeak Profile") {
+                        select(.veepeak)
+                    }
+                }
+
+                if !controller.isDemo {
+                    Button("Bluetooth Settings") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            openURL(url)
+                        }
+                    }
+                }
+            }
         }
-        .navigationTitle("Adapter & Sensors")
-        .onAppear { if scenePhase == .active { adapter.openDiagnostics(for: vehicleID) } }
+        .listStyle(.insetGrouped)
+        .navigationTitle("OBD-II Adapter")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            if scenePhase == .active { adapter.openDiagnostics(for: vehicleID) }
+        }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active { adapter.openDiagnostics(for: vehicleID) }
             if newPhase == .background { adapter.closeDiagnostics() }
         }
-        .onDisappear { if !controller.isDemo { adapter.closeDiagnostics() } }
+        .onDisappear {
+            if !controller.isDemo { adapter.closeDiagnostics() }
+        }
         .sheet(isPresented: $editing) {
             CustomAdapterEditor(profile: profile) { select($0) }
+        }
+        .sheet(isPresented: $showLearnMore) {
+            OBDLearnMoreSheet(amazonURL: Self.amazonOBDURL)
         }
     }
 
@@ -327,6 +557,82 @@ struct PairingView: View {
         if let data = try? JSONEncoder().encode(value) {
             UserDefaults.standard.set(data, forKey: Self.profileKey(controller, vehicleID))
         }
+    }
+}
+
+private struct OBDLearnMoreSheet: View {
+    let amazonURL: URL
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("What is an OBD-II adaptor?")
+                            .font(.headline)
+                        Text("Every modern car has a diagnostic port (usually tucked beneath the steering wheel). A small Bluetooth-LE OBD-II adaptor plugs into that port and lets FuelTrax read live engine data while you drive.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 4)
+                }
+
+                Section("Why use one?") {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Direct fuel measurements")
+                            .font(.subheadline.weight(.semibold))
+                        Text("When supported by your car, FuelTrax reads exact litres used instead of estimating from GPS speed and road blend.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 2)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Accurate stop & idle tracking")
+                            .font(.subheadline.weight(.semibold))
+                        Text("Live RPM lets FuelTrax tell whether your engine is idling or switched off at traffic lights.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 2)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Read-only & completely optional")
+                            .font(.subheadline.weight(.semibold))
+                        Text("FuelTrax only reads standard diagnostic sensors and never modifies vehicle settings. Without a dongle, Dynamic mode still estimates every trip automatically.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 2)
+                }
+
+                Section {
+                    Button {
+                        openURL(amazonURL)
+                    } label: {
+                        HStack {
+                            Text("View Veepeak OBDCheck BLE on Amazon")
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Color.fuelAction)
+                        }
+                    }
+                }
+            }
+            .listStyle(.insetGrouped)
+            .navigationTitle("About OBD-II Adaptors")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
 

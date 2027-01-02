@@ -142,8 +142,8 @@ struct GarageView: View {
                     }
                     .id("garageSettings")
                     NavigationLink { CarPlaySetupGuideView() } label: {
-                        settingsRow(title: "CarPlay & Shortcuts",
-                                    subtitle: "Automations & fill-up detection",
+                        settingsRow(title: "CarPlay and Shortcuts guided tour",
+                                    subtitle: "Guided setup & fill-up detection",
                                     symbol: "bolt.car.fill", color: .indigo)
                     }
                     NavigationLink {
@@ -161,7 +161,7 @@ struct GarageView: View {
                 Section("Appearance & Alerts") {
                     NavigationLink { AppThemeView() } label: {
                         settingsRow(title: "App Theme & Icons",
-                                    subtitle: "Home Screen icon style",
+                                    subtitle: "Light, Dark & Home Screen icons",
                                     symbol: "paintbrush.fill", color: .orange)
                     }
                     .accessibilityIdentifier("appThemeSettings")
@@ -471,7 +471,7 @@ struct CarPlayAutoStartToggle: View {
                     .accessibilityIdentifier("carPlayAutoStart")
             }
             if enabled && !hasCarPlayScene {
-                Text("In Shortcuts, set CarPlay → Connects to run FuelTrax’s Show Start Recommendation action immediately.")
+                Text("We’ll automatically start a FuelTrax trip when Apple CarPlay connects. Set up the automation with the CarPlay and Shortcuts guided tour.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }
@@ -690,107 +690,7 @@ struct GarageBackupView: View {
 }
 
 struct CarPlaySetupGuideView: View {
-    @Environment(\.openURL) private var openURL
-    @Environment(\.colorScheme) private var colorScheme
-
-    private var cardBackground: Color {
-        colorScheme == .dark ? Color(red: 0.10, green: 0.11, blue: 0.106) : Color(.secondarySystemGroupedBackground)
-    }
-
-    private var cardBorder: Color {
-        colorScheme == .dark ? Color.white.opacity(0.11) : Color.primary.opacity(0.09)
-    }
-
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                // Hero Overview Card
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "bolt.car.fill")
-                            .font(.title3.weight(.bold))
-                            .foregroundStyle(Color.fuelInk)
-                            .frame(width: 38, height: 38)
-                            .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text("Apple CarPlay Automation")
-                                .font(.headline)
-                                .foregroundStyle(.white)
-                            Text("Auto-start drives & detect fill-ups")
-                                .font(.caption)
-                                .foregroundStyle(.white.opacity(0.7))
-                        }
-                    }
-                    Text("FuelTrax detects CarPlay disconnects during an active drive automatically, and suggests the local pump price if you reconnect within 10 minutes near a fuel station. Adding Shortcuts below also enables hands-free start reminders when you plug in.")
-                        .font(.caption)
-                        .foregroundStyle(.white.opacity(0.78))
-                }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.fuelInk, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.fuelYellow.opacity(0.32), lineWidth: 1))
-
-                // Step Card 1
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("1. When CarPlay Connects")
-                        .font(.subheadline.weight(.bold))
-                    stepRow("1", "Open the Apple Shortcuts app and tap Automation.")
-                    stepRow("2", "Tap + and choose CarPlay → Connects.")
-                    stepRow("3", "Select Run Immediately so it runs without asking.")
-                    stepRow("4", "Add the FuelTrax action: Show Start Recommendation.")
-                }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
-
-                // Step Card 2
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("2. When CarPlay Disconnects")
-                        .font(.subheadline.weight(.bold))
-                    stepRow("1", "In Shortcuts → Automation, tap + and choose CarPlay → Disconnects.")
-                    stepRow("2", "Select Run Immediately.")
-                    stepRow("3", "Add the FuelTrax action: End Start Recommendation.")
-                }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(cardBorder, lineWidth: 1))
-
-                Button {
-                    if let url = URL(string: "shortcuts://") { openURL(url) }
-                } label: {
-                    Label("Open Shortcuts App", systemImage: "arrow.up.forward.app")
-                        .font(.headline.weight(.bold))
-                        .foregroundStyle(Color.fuelInk)
-                        .frame(maxWidth: .infinity, minHeight: 52)
-                        .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                }
-                .buttonStyle(.plain)
-            }
-            .frame(maxWidth: InstrumentLayout.readingWidth)
-            .padding(.horizontal, InstrumentLayout.pageInset)
-            .padding(.top, 10)
-            .padding(.bottom, 28)
-            .frame(maxWidth: .infinity)
-        }
-        .background(Color(.systemGroupedBackground))
-        .navigationTitle("CarPlay & Shortcuts")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private func stepRow(_ number: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Text(number)
-                .font(.caption.weight(.bold))
-                .frame(width: 24, height: 24)
-                .background(Color.fuelYellow, in: Circle())
-                .foregroundStyle(Color.fuelInk)
-            Text(text)
-                .font(.subheadline)
-                .foregroundStyle(.primary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.vertical, 2)
+        CarPlayGuidedSetupView()
     }
 }

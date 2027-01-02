@@ -1,6 +1,9 @@
 import SwiftUI
+import MapKit
+import CoreLocation
 import FuelCore
 import FuelTracking
+import FuelIntegrations
 
 /// The full-screen presentation and tab accessory project the same manual recording.
 struct DrivingMode: View {
@@ -15,8 +18,7 @@ struct DrivingMode: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .largeTitle) private var costSize: CGFloat = 52
-    @State private var showingLiveEstimate = false
-    @State private var estimateDetent: PresentationDetent = .large
+    @State private var showingFuelFinder = false
 
     var body: some View {
         ZStack {
@@ -51,11 +53,13 @@ struct DrivingMode: View {
             }
         }
         .environment(\.colorScheme, .dark)
-        .sheet(isPresented: $showingLiveEstimate) {
-            DynamicEstimateSheet(tracking: tracking, driveID: driveID)
-                .presentationDetents([.medium, .large], selection: $estimateDetent)
-                .presentationDragIndicator(.visible)
-                .presentationBackground(Color.fuelInstrument)
+        .sheet(isPresented: $showingFuelFinder) {
+            DriveFuelStationFinderSheet(
+                tracking: tracking,
+                vehicle: tracking.active.flatMap { runtime.store.vehicle($0.vehicleID) }
+            )
+            .presentationDetents([.large])
+            .presentationDragIndicator(.visible)
         }
     }
 
@@ -144,16 +148,36 @@ struct DrivingMode: View {
                 metric("Duration") { Text(trip.start, style: .timer) }
                 metric("Avg. consumption") { measurement(trip.efficiency, unit: "L/100 km", digits: 1) }
             }
-            if trip.drivingCondition == .dynamic || trip.drivingCondition == .towing {
-                Button { showingLiveEstimate = true } label: {
-                    Label("See live calculation", systemImage: "chart.xyaxis.line")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, alignment: .leading)
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                showingFuelFinder = true
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "fuelpump.fill")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.fuelInk)
+                        .frame(width: 32, height: 32)
+                        .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Find fuel station")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(.white)
+                        Text("Nearest stations sorted by Best Value")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.secondary)
                 }
-                .buttonStyle(.bordered)
-                .tint(.fuelYellow)
-                .accessibilityIdentifier("driveLiveCalculation")
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 1))
             }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("driveFindFuelStation")
             if let adapterState = tracking.dongleStatusLabel {
                 Text(adapterState)
                     .font(.footnote).foregroundStyle(.secondary)
@@ -464,5 +488,249 @@ struct DriveAccessory<Banner: View>: ViewModifier {
                 }
             }
         }
+    }
+}
+
+// MARK: - In-Drive Fuel Station Finder (List sorted by Best Value + Map Toggle)
+
+private struct DriveFuelStationFinderSheet: View {
+    @ObservedObject var tracking: TrackingController
+    let vehicle: Vehicle?
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var stations: [StationPumpPrices.NearbyStation] = []
+    @State private var isLoading = true
+    @State private var showMap = false
+    @State private var cameraPosition: MapCameraPosition = .automatic
+    @State private var directionsStation: StationPumpPrices.NearbyStation?
+
+    private static let melbourneCenter = CLLocationCoordinate2D(latitude: -37.8136, longitude: 144.9631)
+
+    private var preferredGradeID: String {
+        guard let fuel = vehicle?.fuelType.lowercased() else { return "U91" }
+        if fuel == "diesel" { return StationPumpPrices.allDieselGradeID }
+        return StationPumpPrices.preferredGradeID(for: fuel)
+    }
+
+    private func driveCostAUD(for station: StationPumpPrices.NearbyStation) -> Double? {
+        guard let quote = station.quote(for: preferredGradeID) else { return nil }
+        let lPer100 = vehicle?.average ?? 8.5
+        let roadKm = (station.distanceMeters / 1_000.0) * 1.25
+        return (roadKm / 100.0) * lPer100 * (quote.cents / 100.0)
+    }
+
+    private func totalValueScore(for station: StationPumpPrices.NearbyStation) -> Double {
+        guard let quote = station.quote(for: preferredGradeID) else { return .greatestFiniteMagnitude }
+        let driveCost = driveCostAUD(for: station) ?? 0
+        return (50.0 * (quote.cents / 100.0)) + driveCost
+    }
+
+    private var sortedByBestValue: [StationPumpPrices.NearbyStation] {
+        stations.sorted { lhs, rhs in
+            let l = totalValueScore(for: lhs)
+            let r = totalValueScore(for: rhs)
+            if l != r { return l < r }
+            return lhs.distanceMeters < rhs.distanceMeters
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if isLoading && stations.isEmpty {
+                    VStack(spacing: 12) {
+                        ProgressView()
+                            .tint(Color.fuelYellow)
+                        Text("Finding best value stations nearby…")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if showMap {
+                    mapView
+                } else {
+                    listView
+                }
+            }
+            .navigationTitle("Find Fuel Station")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Done") { dismiss() }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        withAnimation(.snappy(duration: 0.25)) {
+                            showMap.toggle()
+                        }
+                    } label: {
+                        Image(systemName: showMap ? "list.bullet" : "map.fill")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Color.fuelYellow)
+                    }
+                    .accessibilityLabel(showMap ? "Show station list" : "Show stations on map")
+                }
+            }
+            .task { await loadStations() }
+            .confirmationDialog(
+                directionsStation.map { "Directions to \($0.name)" } ?? "Directions",
+                isPresented: Binding(get: { directionsStation != nil }, set: { if !$0 { directionsStation = nil } }),
+                titleVisibility: .visible
+            ) {
+                if let station = directionsStation {
+                    Button("Apple Maps") {
+                        directionsStation = nil
+                        let item = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: station.latitude, longitude: station.longitude)))
+                        item.name = station.name
+                        item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDriving])
+                    }
+                    Button("Google Maps") {
+                        directionsStation = nil
+                        if let url = URL(string: "comgooglemaps://?daddr=\(station.latitude),\(station.longitude)&directionsmode=driving"),
+                           UIApplication.shared.canOpenURL(url) {
+                            UIApplication.shared.open(url)
+                        } else if let web = URL(string: "https://www.google.com/maps/dir/?api=1&destination=\(station.latitude),\(station.longitude)") {
+                            UIApplication.shared.open(web)
+                        }
+                    }
+                    Button("Waze") {
+                        directionsStation = nil
+                        if let url = URL(string: "waze://?ll=\(station.latitude),\(station.longitude)&navigate=yes"),
+                           UIApplication.shared.canOpenURL(url) {
+                            UIApplication.shared.open(url)
+                        } else if let web = URL(string: "https://waze.com/ul?ll=\(station.latitude),\(station.longitude)&navigate=yes") {
+                            UIApplication.shared.open(web)
+                        }
+                    }
+                    Button("Cancel", role: .cancel) { directionsStation = nil }
+                }
+            }
+        }
+    }
+
+    private var listView: some View {
+        let ranked = sortedByBestValue
+        let bestID = ranked.first?.id
+        return List {
+            Section {
+                ForEach(ranked) { station in
+                    let isBest = station.id == bestID
+                    HStack(spacing: 10) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack(spacing: 6) {
+                                Text(station.name)
+                                    .font(.headline)
+                                    .lineLimit(1)
+                                if isBest {
+                                    Text("Best Value")
+                                        .font(.caption2.weight(.bold))
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 2)
+                                        .background(Color.green, in: Capsule())
+                                        .foregroundStyle(.white)
+                                }
+                            }
+                            HStack(spacing: 5) {
+                                if let brand = station.brand, !brand.isEmpty {
+                                    Text(brand)
+                                    Text("·")
+                                }
+                                Text(formatDistance(station.distanceMeters))
+                            }
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+
+                            if let cost = driveCostAUD(for: station) {
+                                Text("~\(FuelFormat.money(cost)) to drive there")
+                                    .font(.caption2.weight(.bold).monospacedDigit())
+                                    .foregroundStyle(Color.green)
+                            }
+                        }
+                        Spacer(minLength: 6)
+                        if let quote = station.quote(for: preferredGradeID) {
+                            VStack(alignment: .trailing, spacing: 1) {
+                                Text(String(format: "%.1f", quote.cents))
+                                    .font(.title3.weight(.bold).monospacedDigit())
+                                    .foregroundStyle(isBest ? Color.green : .primary)
+                                Text("c/L")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            directionsStation = station
+                        } label: {
+                            Image(systemName: "arrow.triangle.turn.up.right.diamond.fill")
+                                .font(.subheadline.weight(.bold))
+                                .foregroundStyle(Color.fuelInk)
+                                .frame(width: 36, height: 36)
+                                .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.vertical, 4)
+                }
+            } header: {
+                Text("Sorted by Best Value · \(StationPumpPrices.shortGradeLabel(for: preferredGradeID))")
+            }
+        }
+        .listStyle(.insetGrouped)
+    }
+
+    private var mapView: some View {
+        let ranked = sortedByBestValue
+        let bestID = ranked.first?.id
+        return Map(position: $cameraPosition) {
+            UserAnnotation()
+            ForEach(ranked.prefix(30)) { station in
+                let isBest = station.id == bestID
+                let priceText = station.quote(for: preferredGradeID).map { String(format: "%.1f", $0.cents) } ?? "—"
+                Annotation(
+                    station.brand ?? station.name,
+                    coordinate: CLLocationCoordinate2D(latitude: station.latitude, longitude: station.longitude)
+                ) {
+                    Button {
+                        directionsStation = station
+                    } label: {
+                        Text(priceText)
+                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .monospacedDigit()
+                            .foregroundStyle(isBest ? .white : Color.fuelInk)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(isBest ? Color.green : Color.fuelYellow))
+                            .overlay(Capsule().strokeBorder(.white, lineWidth: 1.5))
+                            .shadow(color: .black.opacity(0.28), radius: 4, y: 1)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .ignoresSafeArea(edges: .bottom)
+    }
+
+    private func formatDistance(_ meters: Double) -> String {
+        if meters < 1_000 { return "\(Int(meters.rounded())) m" }
+        return String(format: "%.1f km", meters / 1_000)
+    }
+
+    @MainActor
+    private func loadStations() async {
+        isLoading = true
+        let center = (!tracking.isDemo ? tracking.latestAvailableLocation?.coordinate : nil) ?? Self.melbourneCenter
+        cameraPosition = .region(MKCoordinateRegion(center: center, latitudinalMeters: 8_000, longitudinalMeters: 8_000))
+        do {
+            stations = try await StationPumpPrices.nearbyStations(
+                latitude: center.latitude,
+                longitude: center.longitude,
+                radiusMeters: 10_000,
+                maxResults: 50
+            )
+        } catch {
+            stations = []
+        }
+        isLoading = false
     }
 }

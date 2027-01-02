@@ -65,6 +65,7 @@ struct NearbyFuelStationsView: View {
     @State private var showFillUpSheet = false
     @State private var navigatingStation: StationPumpPrices.NearbyStation?
     @State private var pendingNavigationStation: StationPumpPrices.NearbyStation?
+    @State private var quickDirectionsStation: StationPumpPrices.NearbyStation?
     @State private var navigationVehicle: Vehicle?
     @State private var hasLoadedOnce = false
 
@@ -430,10 +431,16 @@ struct NearbyFuelStationsView: View {
                                 }
                             } label: {
                                 HStack(spacing: 6) {
-                                    Circle()
-                                        .fill(Color.fuelApproveGreen)
-                                        .frame(width: 7, height: 7)
-                                        .accessibilityHidden(true)
+                                    if let car = activeVehicle {
+                                        VehicleArtwork(vehicle: car, size: 22, style: .thumbnail)
+                                            .frame(width: 28, height: 18)
+                                            .accessibilityHidden(true)
+                                    } else {
+                                        Image(systemName: "car.fill")
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(.secondary)
+                                            .accessibilityHidden(true)
+                                    }
                                     Text(activeVehicle?.name ?? "Vehicle")
                                         .font(.subheadline.weight(.bold))
                                         .foregroundStyle(.primary)
@@ -442,8 +449,8 @@ struct NearbyFuelStationsView: View {
                                         .font(.caption2.weight(.bold))
                                         .foregroundStyle(.secondary)
                                 }
-                                .padding(.horizontal, 13)
-                                .padding(.vertical, 9)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
                                 .background(.regularMaterial, in: Capsule())
                                 .overlay(Capsule().strokeBorder(.primary.opacity(0.12), lineWidth: 1))
                                 .shadow(color: .black.opacity(0.16), radius: 8, y: 2)
@@ -776,9 +783,13 @@ struct NearbyFuelStationsView: View {
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
+                    Text("~\(FuelFormat.money(best.driveCostAUD)) to drive there")
+                        .font(.system(size: 10, weight: .bold).monospacedDigit())
+                        .foregroundStyle(green)
+                        .lineLimit(1)
                 }
                 .padding(12)
-                .frame(maxWidth: .infinity, minHeight: 74, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: 86, alignment: .leading)
                 .background(green.opacity(colorScheme == .dark ? 0.14 : 0.10), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(green.opacity(0.48), lineWidth: 1))
                 .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -813,7 +824,7 @@ struct NearbyFuelStationsView: View {
                         .lineLimit(1)
                 }
                 .padding(12)
-                .frame(maxWidth: .infinity, minHeight: 74, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: 86, alignment: .leading)
                 .background(Color.fuelYellow.opacity(colorScheme == .dark ? 0.14 : 0.16), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.fuelYellow.opacity(0.50), lineWidth: 1))
                 .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -835,6 +846,17 @@ struct NearbyFuelStationsView: View {
             cameraPosition = .region(region)
             visibleRegion = region
         }
+    }
+
+    private func estimatedDriveCostAUD(for station: StationPumpPrices.NearbyStation) -> Double? {
+        guard let quote = station.quote(for: selectedGrade) else { return nil }
+        if bestValueResult?.station.id == station.id, let best = bestValueResult {
+            return best.driveCostAUD
+        }
+        let lPer100 = activeVehicle?.average ?? 8.5
+        let roadKm = (station.distanceMeters / 1_000.0) * 1.25
+        let litres = (roadKm / 100.0) * lPer100
+        return litres * (quote.cents / 100.0)
     }
 
     private var listContent: some View {
@@ -871,12 +893,55 @@ struct NearbyFuelStationsView: View {
                 }
                 .padding(.horizontal, 16)
 
-                gradeFilterStrip
+                // Unified Filter & Sort Controls (same pill style for Grade + Sort)
+                VStack(spacing: 7) {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 4) {
+                            ForEach(availableGrades, id: \.self) { grade in
+                                let active = selectedGrade == grade
+                                Button {
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    withAnimation(.spring(response: 0.30, dampingFraction: 0.78)) {
+                                        selectedGrade = grade
+                                    }
+                                } label: {
+                                    Text(StationPumpPrices.shortGradeLabel(for: grade))
+                                        .font(.caption.weight(.bold))
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 7)
+                                        .frame(minWidth: 68)
+                                        .foregroundStyle(active ? Color.fuelInk : .primary)
+                                        .background(active ? Color.fuelYellow : Color.clear, in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(4)
+                        .background(Color.primary.opacity(0.08), in: Capsule())
+                    }
 
-                Picker("Sort by", selection: $listSort) {
-                    ForEach(ListSort.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    HStack(spacing: 4) {
+                        ForEach(ListSort.allCases, id: \.self) { sort in
+                            let active = listSort == sort
+                            Button {
+                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                withAnimation(.spring(response: 0.30, dampingFraction: 0.78)) {
+                                    listSort = sort
+                                }
+                            } label: {
+                                Text(sort.rawValue)
+                                    .font(.caption.weight(.bold))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 7)
+                                    .foregroundStyle(active ? Color.fuelInk : .primary)
+                                    .background(active ? Color.fuelYellow : Color.clear, in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(4)
+                    .background(Color.primary.opacity(0.08), in: Capsule())
                 }
-                .pickerStyle(.segmented)
                 .padding(.horizontal, 16)
             }
             .padding(.bottom, 10)
@@ -915,10 +980,10 @@ struct NearbyFuelStationsView: View {
                 )
             } else {
                 List(sortedStations) { station in
-                    Button {
-                        focusOnStation(station)
-                    } label: {
-                        HStack(alignment: .center, spacing: 12) {
+                    HStack(alignment: .center, spacing: 10) {
+                        Button {
+                            focusOnStation(station)
+                        } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack(spacing: 6) {
                                     Text(station.name)
@@ -941,61 +1006,61 @@ struct NearbyFuelStationsView: View {
                                             .foregroundStyle(Color.fuelInk)
                                     }
                                 }
-                                HStack(spacing: 6) {
+                                HStack(spacing: 5) {
                                     if let brand = station.brand, !brand.isEmpty {
                                         Text(brand)
                                         Text("·")
                                     }
                                     Text(formatDistance(station.distanceMeters))
-                                    Text("·")
-                                    Text("Show on map")
-                                        .foregroundStyle(Color.fuelAction)
                                 }
-                                .font(.subheadline)
+                                .font(.caption)
                                 .foregroundStyle(.secondary)
+                                .lineLimit(1)
 
-                                if !station.quotes.isEmpty {
-                                    ScrollView(.horizontal, showsIndicators: false) {
-                                        HStack(spacing: 6) {
-                                            ForEach(station.quotes) { quote in
-                                                Text("\(quote.shortGrade) \(String(format: "%.1f", quote.cents))")
-                                                    .font(.caption2.weight(.semibold).monospacedDigit())
-                                                    .padding(.horizontal, 6)
-                                                    .padding(.vertical, 2)
-                                                    .background(
-                                                        quote.id == station.quote(for: selectedGrade)?.id
-                                                            ? Color.fuelYellow.opacity(0.28)
-                                                            : Color(.tertiarySystemFill),
-                                                        in: Capsule()
-                                                    )
-                                                    .foregroundStyle(.primary)
-                                            }
-                                        }
-                                    }
+                                if listSort == .bestValue, let driveCost = estimatedDriveCostAUD(for: station) {
+                                    Text("~\(FuelFormat.money(driveCost)) to drive there")
+                                        .font(.caption2.weight(.bold).monospacedDigit())
+                                        .foregroundStyle(Color.fuelApproveGreen)
+                                        .lineLimit(1)
                                 }
                             }
-                            Spacer(minLength: 8)
-                            if let quote = station.quote(for: selectedGrade) {
-                                let isBest = bestValueResult?.station.id == station.id
-                                let isCheapest = cheapestStationInView?.id == station.id
-                                VStack(alignment: .trailing, spacing: 1) {
-                                    Text(String(format: "%.1f", quote.cents))
-                                        .font(.title3.weight(.bold).monospacedDigit())
-                                        .foregroundStyle(isBest ? Color.fuelApproveGreen : (isCheapest ? Color.fuelAction : .primary))
-                                    Text("c/L")
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
-                                }
-                            } else {
-                                Text("-")
-                                    .font(.headline)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+
+                        if let quote = station.quote(for: selectedGrade) {
+                            let isBest = bestValueResult?.station.id == station.id
+                            let isCheapest = cheapestStationInView?.id == station.id
+                            VStack(alignment: .trailing, spacing: 1) {
+                                Text(String(format: "%.1f", quote.cents))
+                                    .font(.title3.weight(.bold).monospacedDigit())
+                                    .foregroundStyle(isBest ? Color.fuelApproveGreen : (isCheapest ? Color.fuelAction : .primary))
+                                Text("c/L")
+                                    .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }
+                        } else {
+                            Text("-")
+                                .font(.headline)
+                                .foregroundStyle(.secondary)
                         }
-                        .padding(.vertical, 4)
-                        .contentShape(Rectangle())
+
+                        // Quick Directions button
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            quickDirectionsStation = station
+                        } label: {
+                            Image(systemName: "arrow.triangle.turn.up.right.diamond.fill")
+                                .font(.subheadline.weight(.bold))
+                                .foregroundStyle(Color.fuelInk)
+                                .frame(width: 36, height: 36)
+                                .background(Color.fuelYellow, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Directions to \(station.name)")
                     }
-                    .buttonStyle(.plain)
+                    .padding(.vertical, 4)
                 }
                 .listStyle(.insetGrouped)
             }
@@ -1004,11 +1069,58 @@ struct NearbyFuelStationsView: View {
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .strokeBorder(.primary.opacity(0.12), lineWidth: 1)
+                .strokeBorder(.primary.opacity(0.14), lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.28), radius: 18, y: -4)
-        .padding(.top, 18)
+        .shadow(color: .black.opacity(0.32), radius: 20, y: 2)
+        .padding(.horizontal, 12)
+        .padding(.top, 14)
+        .padding(.bottom, 16)
         .offset(y: max(0, listDragOffset))
+        .confirmationDialog(
+            quickDirectionsStation.map { "Directions to \($0.name)" } ?? "Directions",
+            isPresented: Binding(get: { quickDirectionsStation != nil }, set: { if !$0 { quickDirectionsStation = nil } }),
+            titleVisibility: .visible
+        ) {
+            if let station = quickDirectionsStation {
+                if station.distanceMeters <= 5_000 {
+                    Button("FuelTrax Turn-by-Turn") {
+                        quickDirectionsStation = nil
+                        if store.activeVehicles.count > 1 {
+                            pendingNavigationStation = station
+                        } else {
+                            navigationVehicle = activeVehicle
+                            navigatingStation = station
+                        }
+                    }
+                }
+                Button("Apple Maps") {
+                    quickDirectionsStation = nil
+                    let placemark = MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: station.latitude, longitude: station.longitude))
+                    let item = MKMapItem(placemark: placemark)
+                    item.name = station.name
+                    item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDriving])
+                }
+                Button("Google Maps") {
+                    quickDirectionsStation = nil
+                    if let url = URL(string: "comgooglemaps://?daddr=\(station.latitude),\(station.longitude)&directionsmode=driving"),
+                       UIApplication.shared.canOpenURL(url) {
+                        UIApplication.shared.open(url)
+                    } else if let web = URL(string: "https://www.google.com/maps/dir/?api=1&destination=\(station.latitude),\(station.longitude)") {
+                        UIApplication.shared.open(web)
+                    }
+                }
+                Button("Waze") {
+                    quickDirectionsStation = nil
+                    if let url = URL(string: "waze://?ll=\(station.latitude),\(station.longitude)&navigate=yes"),
+                       UIApplication.shared.canOpenURL(url) {
+                        UIApplication.shared.open(url)
+                    } else if let web = URL(string: "https://waze.com/ul?ll=\(station.latitude),\(station.longitude)&navigate=yes") {
+                        UIApplication.shared.open(web)
+                    }
+                }
+                Button("Cancel", role: .cancel) { quickDirectionsStation = nil }
+            }
+        }
     }
 
     private var gradeFilterStrip: some View {

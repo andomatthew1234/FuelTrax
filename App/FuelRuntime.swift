@@ -180,10 +180,14 @@ final class FuelRuntime: ObservableObject {
     }
     enum HistorySection: String, CaseIterable, Identifiable {
         case feed = "Feed"
+        case splits = "Splits"
+        case history = "History"
+        // Archived Socials sections (kept for future re-enabling; hidden from UI)
         case socials = "Socials"
         case shareDrive = "ShareDrive"
-        case history = "History"
         var id: Self { self }
+
+        static let activeTabs: [HistorySection] = [.feed, .splits, .history]
     }
 
     @Published var tab = 0
@@ -292,7 +296,7 @@ final class FuelRuntime: ObservableObject {
         }
         #endif
     }
-    func openDashboardReport(period: ReportPeriod = .day) {
+    func openDashboardReport(period: ReportPeriod = .week) {
         dashboardReport = DashboardReportRequest(day: dashboardDay, period: period)
         historySection = .history
         tab = 2
